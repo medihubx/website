@@ -12,6 +12,16 @@ const imageHosts = (process.env.CONTENT_IMAGE_HOSTS ?? "")
 const isDev = process.env.NODE_ENV !== "production";
 
 /**
+ * STATIC_EXPORT=true (set by `npm run build:hostinger`) produces a static site
+ * in /out for plain web hosting such as Hostinger shared hosting:
+ * - no Node server: redirects and security headers move to hosting/hostinger/.htaccess
+ * - images are served as the pre-optimised WebP files (no image server)
+ * - the Node inquiry route (route.node.ts) is excluded; the form posts to
+ *   NEXT_PUBLIC_INQUIRY_ENDPOINT (the PHP handler) instead
+ */
+const isStaticExport = process.env.STATIC_EXPORT === "true";
+
+/**
  * Content Security Policy.
  * - Scripts: Next.js App Router injects inline bootstrap scripts, so 'unsafe-inline'
  *   is required unless you move to a nonce-based CSP via proxy/middleware.
@@ -34,39 +44,48 @@ const csp = [
   ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
-const nextConfig: NextConfig = {
-  poweredByHeader: false,
-  images: {
-    formats: ["image/avif", "image/webp"],
-    remotePatterns: imageHosts.map((hostname) => ({ protocol: "https" as const, hostname })),
-  },
-  /** Old URLs from the first version of the site. */
-  async redirects() {
-    return [
-      { source: "/services", destination: "/solutions", permanent: true },
-      { source: "/solutions/healthcare", destination: "/solutions/pharmaceutical-distribution", permanent: true },
-      { source: "/solutions/technology", destination: "/technology", permanent: true },
-      { source: "/media", destination: "/insights", permanent: true },
-      { source: "/media/:slug", destination: "/insights/:slug", permanent: true },
-      { source: "/privacy", destination: "/privacy-policy", permanent: true },
-      { source: "/terms", destination: "/terms-and-conditions", permanent: true },
-    ];
-  },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "Content-Security-Policy", value: csp },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
-          ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }]),
-        ],
+/** Old URLs from the first version of the site (mirrored in hosting/hostinger/.htaccess). */
+const legacyRedirects = [
+  { source: "/services", destination: "/solutions", permanent: true },
+  { source: "/solutions/healthcare", destination: "/solutions/pharmaceutical-distribution", permanent: true },
+  { source: "/solutions/technology", destination: "/technology", permanent: true },
+  { source: "/media", destination: "/insights", permanent: true },
+  { source: "/media/:slug", destination: "/insights/:slug", permanent: true },
+  { source: "/privacy", destination: "/privacy-policy", permanent: true },
+  { source: "/terms", destination: "/terms-and-conditions", permanent: true },
+];
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }]),
+];
+
+const nextConfig: NextConfig = isStaticExport
+  ? {
+      output: "export",
+      trailingSlash: true,
+      poweredByHeader: false,
+      // Route files named route.node.ts (the Node-only inquiry API) are not routes in this mode.
+      pageExtensions: ["tsx", "ts"],
+      images: { unoptimized: true },
+    }
+  : {
+      poweredByHeader: false,
+      pageExtensions: ["tsx", "ts", "node.ts"],
+      images: {
+        formats: ["image/avif", "image/webp"],
+        remotePatterns: imageHosts.map((hostname) => ({ protocol: "https" as const, hostname })),
       },
-    ];
-  },
-};
+      async redirects() {
+        return legacyRedirects;
+      },
+      async headers() {
+        return [{ source: "/:path*", headers: securityHeaders }];
+      },
+    };
 
 export default nextConfig;

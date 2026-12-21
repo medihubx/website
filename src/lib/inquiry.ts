@@ -66,11 +66,14 @@ export interface InquiryInput {
   consent: boolean;
   /** Honeypot — must stay empty. */
   website: string;
-  /** Epoch ms when the form was first rendered (spam timing check). */
-  startedAt: number;
+  /**
+   * Milliseconds between the form becoming interactive and submission, measured
+   * on the visitor's own clock (so clock differences with the server don't matter).
+   */
+  fillMs: number;
 }
 
-export type InquiryField = Exclude<keyof InquiryInput, "website" | "startedAt">;
+export type InquiryField = Exclude<keyof InquiryInput, "website" | "fillMs">;
 export type InquiryErrors = Partial<Record<InquiryField, string>>;
 
 export const emptyInquiry: InquiryInput = {
@@ -84,7 +87,7 @@ export const emptyInquiry: InquiryInput = {
   message: "",
   consent: false,
   website: "",
-  startedAt: 0,
+  fillMs: 0,
 };
 
 const LIMITS = { name: 120, organization: 160, email: 254, phone: 40, interest: 200, message: 5000 } as const;
@@ -142,7 +145,7 @@ export function parseInquiry(body: unknown): InquiryInput {
     message: s("message"),
     consent: r.consent === true,
     website: s("website"),
-    startedAt: typeof r.startedAt === "number" && Number.isFinite(r.startedAt) ? r.startedAt : 0,
+    fillMs: typeof r.fillMs === "number" && Number.isFinite(r.fillMs) ? r.fillMs : 0,
   };
 }
 

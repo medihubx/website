@@ -1,4 +1,5 @@
 import "server-only";
+import { publicInquiryEndpoint } from "./public-env";
 
 /**
  * Server-side environment configuration. Read once, typed, and validated.
@@ -22,4 +23,5 @@ export const serverEnv = {
   allowIndexing: bool(process.env.ALLOW_INDEXING, false),
 };
 
-export const inquirySubmissionEnabled = Boolean(serverEnv.inquiryWebhookUrl);
+/** True when a real submission path exists: the Node webhook route, or a static-host endpoint (PHP handler). */
+export const inquirySubmissionEnabled = Boolean(serverEnv.inquiryWebhookUrl) || Boolean(publicInquiryEndpoint);

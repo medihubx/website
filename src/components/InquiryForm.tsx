@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { inquiryEndpoint } from "@/config/public-env";
 import {
   emptyInquiry,
   inquiryFieldOrder,
@@ -108,10 +109,10 @@ export function InquiryForm({
 
     setStatus({ kind: "submitting" });
     try {
-      const res = await fetch("/api/inquiry", {
+      const res = await fetch(inquiryEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, startedAt: startedAt.current }),
+        body: JSON.stringify({ ...values, fillMs: Date.now() - startedAt.current }),
       });
       const data = (await res.json().catch(() => ({}))) as { message?: string; errors?: InquiryErrors; mode?: string };
       if (res.ok) {

@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { CompanyFacts } from "@/components/CompanyFacts";
 import { CtaBand } from "@/components/CtaBand";
-import { DirectorCard } from "@/components/DirectorCard";
 import { Icon } from "@/components/Icon";
+import { LeadershipShowcase } from "@/components/LeadershipShowcase";
 import { OfficeMap } from "@/components/OfficeMap";
 import { PageHeader } from "@/components/PageHeader";
 import { siteConfig } from "@/config/site";
@@ -175,18 +175,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="leadership" className="section" aria-labelledby="leadership-title">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">Board of directors</p>
-            <h2 id="leadership-title">{leadership.title}</h2>
-            <p className="lead">{leadership.body}</p>
+      <section id="leadership" className="section section--dark leadership" aria-labelledby="leadership-title">
+        <div className="container stack-lg">
+          <div className="section-head section-head--row">
+            <div className="stack">
+              <p className="eyebrow">Board of directors</p>
+              <h2 id="leadership-title">{leadership.title}</h2>
+              <p className="lead">{leadership.body}</p>
+            </div>
+            <p className="small leadership__hint">Select a director to read their message.</p>
           </div>
-          <div className="directors">
-            {directors.map((d) => (
-              <DirectorCard key={d.id} director={d} />
-            ))}
-          </div>
+          <LeadershipShowcase directors={directors} companyName={siteConfig.legalName} />
         </div>
       </section>
 

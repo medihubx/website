@@ -1,11 +1,13 @@
 import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
-import { inquirySubmissionEnabled, serverEnv } from "@/config/env";
+import { serverEnv } from "@/config/env";
 import { inquiryTypes, organizationTypes, MIN_FILL_TIME_MS, parseInquiry, validateInquiry } from "@/lib/inquiry";
 
 /**
- * INQUIRY INTEGRATION POINT
+ * INQUIRY INTEGRATION POINT (Node hosting only)
  * -------------------------------------------------------------------------
+ * File is named route.node.ts so it is excluded from the static export used
+ * for Hostinger; there, hosting/hostinger/inquiry.php does the same job.
  * Validates the inquiry and forwards it as JSON to INQUIRY_WEBHOOK_URL
  * (e.g. a CRM, helpdesk, Zapier/Make/n8n webhook, or your own service).
  *
@@ -26,7 +28,7 @@ export const dynamic = "force-dynamic";
 const MAX_BODY_BYTES = 20_000;
 
 export async function POST(request: Request) {
-  if (!inquirySubmissionEnabled || !serverEnv.inquiryWebhookUrl) {
+  if (!serverEnv.inquiryWebhookUrl) {
     return NextResponse.json(
       { mode: "demo", message: "Inquiry submission is not configured on this website. Nothing was sent." },
       { status: 503 },
@@ -106,7 +108,6 @@ export async function POST(request: Request) {
  */
 async function verifySpamProtection(input: ReturnType<typeof parseInquiry>): Promise<boolean> {
   if (input.website) return false;
-  const elapsed = Date.now() - input.startedAt;
-  if (!input.startedAt || elapsed < MIN_FILL_TIME_MS) return false;
+  if (input.fillMs < MIN_FILL_TIME_MS) return false;
   return true;
 }

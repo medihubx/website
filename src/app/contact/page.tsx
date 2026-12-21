@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
-import { InquiryForm } from "@/components/InquiryForm";
+import { UrlInquiryForm } from "@/components/UrlInquiryForm";
 import { OfficeMap } from "@/components/OfficeMap";
 import { PageHeader } from "@/components/PageHeader";
 import { inquirySubmissionEnabled } from "@/config/env";
 import { mapLinks, siteConfig, telHref } from "@/config/site";
 import { contactCopy, homeCopy } from "@/content/pages";
-import { isInquiryType, isOrganizationType } from "@/lib/inquiry";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -17,20 +16,14 @@ export const metadata: Metadata = pageMetadata({
   image: { src: "/images/contact-office.webp", alt: "Conference table with office chairs" },
 });
 
-const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
-
-export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
-  const params = await searchParams;
-  const type = first(params.type);
-  const orgType = first(params.org);
-  const interest = first(params.interest)?.slice(0, 200);
+export default function ContactPage() {
   const { contact, address, legalName, company } = siteConfig;
 
   return (
     <>
       <PageHeader
         eyebrow="Contact Us"
-        title={type === "partnership" ? "Become a supply partner" : "Let’s talk about your supply requirements"}
+        title="Let’s talk about your supply requirements"
         lead={contactCopy.intro.body}
         breadcrumbs={[{ label: "Contact Us" }]}
         image={{ src: "/images/contact-office.webp", position: "center 60%" }}
@@ -123,11 +116,8 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           </aside>
 
           <div className="form-panel">
-            <InquiryForm
+            <UrlInquiryForm
               submissionEnabled={inquirySubmissionEnabled}
-              initialType={isInquiryType(type) ? type : undefined}
-              initialInterest={interest}
-              initialOrganizationType={isOrganizationType(orgType) ? orgType : undefined}
               contactEmail={contact.email}
             />
           </div>

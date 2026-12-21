@@ -55,6 +55,7 @@ npm run dev                  # http://localhost:3000
 | `npm run build` | Production build |
 | `npm start` | Serves the production build |
 | `npm run check` | Lint, type check and build |
+| `npm run build:hostinger` | Static build for Hostinger: writes `out/` and **`deploy/medihubx-hostinger.zip`** (see [DEPLOY-HOSTINGER.md](DEPLOY-HOSTINGER.md)) |
 
 ## Folder structure
 
@@ -72,7 +73,7 @@ src/
     insights/ [slug]/       Media & Insights listing and article detail
     contact/                Contact Us / inquiry form / map
     privacy-policy/  terms-and-conditions/
-    api/inquiry/            Inquiry submission route (webhook integration point)
+    api/inquiry/            Inquiry route for Node hosting (route.node.ts → webhook)
     sitemap.ts robots.ts opengraph-image.tsx icon.svg
   components/               Reusable UI (header, footer, cards, form, banners…)
   config/                   site.ts (company facts, nav), categories.ts, env
@@ -107,6 +108,8 @@ See `.env.example` for the full annotated list. None are required for local demo
 | `CONTENT_IMAGE_HOSTS` | — | Comma-separated hostnames allowed for remote images (also added to the CSP). |
 | `INQUIRY_WEBHOOK_URL` | — | Where inquiries are forwarded. If empty, the form runs in demo mode. **Server-only.** |
 | `INQUIRY_WEBHOOK_SECRET` | — | Optional. Signs the payload with HMAC-SHA256 (`X-MedihubX-Signature` header). **Server-only secret.** |
+| `NEXT_PUBLIC_INQUIRY_ENDPOINT` | — | Static hosting: URL the form posts to instead of `/api/inquiry` (Hostinger build: `/inquiry.php`). Setting it turns off demo mode. |
+| `STATIC_EXPORT` | — | `true` builds a static site into `out/` (set automatically by `npm run build:hostinger`). |
 
 Secrets are never exposed through `NEXT_PUBLIC_*` variables. `NEXT_PUBLIC_*` values and the indexing/editorial flags are read at **build time**, so rebuild after changing them. The structured office address is edited in `src/config/site.ts`, not set through an environment variable.
 
@@ -117,7 +120,7 @@ Secrets are never exposed through `NEXT_PUBLIC_*` variables. `NEXT_PUBLIC_*` val
 | `src/config/site.ts` | Brand name, tagline, legal name, **statutory details (CIN, incorporation date, RoC)**, **office address and map query**, contact channels, social links, operating regions, navigation, header CTA, footer links |
 | `src/content/solutions.ts` | The 4 solution areas (header, overview, services, workflow, technology support, capabilities, CTA), supply-chain ecosystem and flows, platform modules with confirmation status |
 | `src/content/pages.ts` | Page copy: home, about (mission, vision, philosophy, values), solution page intros, services, partners, contact |
-| `src/content/leadership.ts` | Directors, designations, photos and their (draft) messages |
+| `src/content/leadership.ts` | Directors, designations, photos (`public/team/`) and their (draft) messages; shown in the interactive Leadership section (`LeadershipShowcase`) |
 | `src/config/categories.ts` | Product categories (enable/disable, regional-review flag) and Insights categories |
 | `src/content/legal.ts` | Privacy and Terms structure (drafts) |
 | `src/data/demo/*` | Demo products, placeholder articles and (empty) partners. **Demo only.** |
@@ -162,9 +165,10 @@ The Contact page (`/contact`) and Supply Partners page (`/partners`) share one a
 
 - **Organization types:** Hospital, Pharmacy, Healthcare institution, Pharmaceutical distributor, Manufacturer/supplier, Other.
 - **Inquiry categories:** Pharmaceutical supply, Medical supplies, Hospital procurement, Pharmacy supply, Warehouse/inventory solutions, Technology platform, Supply partnership, General inquiry.
+- **Where it posts:** `NEXT_PUBLIC_INQUIRY_ENDPOINT` if set (Hostinger: `/inquiry.php`, which emails `info@medihubx.com`; see [DEPLOY-HOSTINGER.md](DEPLOY-HOSTINGER.md)), otherwise the Node route `/api/inquiry`.
 - **Pre-filling:** product pages link to `/contact?type=<category for the product>&interest=<product name (code)>`. Service "Inquire" buttons link to `/contact?type=<category>&interest=<service>`. `?org=hospital|pharmacy|healthcare-institution|distributor|manufacturer-supplier|other` pre-selects the organization type.
-- **Demo mode (no `INQUIRY_WEBHOOK_URL`):** the form shows a "Demo mode — inquiries are not being sent" notice. A valid submission shows "Your inquiry was not sent" and keeps the entries. Nothing is discarded silently and success is never faked. The API route returns `503 { mode: "demo" }`.
-- **Live mode:** `POST /api/inquiry` validates the input, applies spam checks, and forwards JSON to the webhook:
+- **Demo mode (neither `INQUIRY_WEBHOOK_URL` nor `NEXT_PUBLIC_INQUIRY_ENDPOINT` set):** the form shows a "Demo mode — inquiries are not being sent" notice. A valid submission shows "Your inquiry was not sent" and keeps the entries. Nothing is discarded silently and success is never faked. The API route returns `503 { mode: "demo" }`.
+- **Live mode (Node hosting):** `POST /api/inquiry` validates the input, applies spam checks, and forwards JSON to the webhook:
 
   ```json
   {
@@ -178,7 +182,7 @@ The Contact page (`/contact`) and Supply Partners page (`/partners`) share one a
   ```
 
   Point it at a CRM, helpdesk, email-sending function or automation tool (Zapier, Make, n8n…). Success is shown only if the webhook responds with a 2xx status. The route neither stores nor logs personal data.
-- **Spam protection:** a hidden honeypot field and a minimum fill time (2.5 s) are built in. `verifySpamProtection()` in `src/app/api/inquiry/route.ts` is the integration point for a CAPTCHA (Cloudflare Turnstile, hCaptcha, reCAPTCHA): add the widget to the form, send its token, verify it there with a server-side secret, and add the provider to the CSP in `next.config.ts`. Add **rate limiting** at your host, CDN or WAF.
+- **Spam protection:** a hidden honeypot field and a minimum fill time (2.5 s) are built in. `verifySpamProtection()` in `src/app/api/inquiry/route.node.ts` (and the top of `hosting/hostinger/inquiry.php`) is the integration point for a CAPTCHA (Cloudflare Turnstile, hCaptcha, reCAPTCHA): add the widget to the form, send its token, verify it there with a server-side secret, and add the provider to the CSP in `next.config.ts`. Add **rate limiting** at your host, CDN or WAF.
 
 ## Pages
 
@@ -247,13 +251,22 @@ The Contact and About pages embed a Google Map of the office (`mapQuery` in `src
 
 ## Deployment
 
-The site needs a Node.js host that supports Next.js, such as Vercel, Netlify, AWS Amplify, or a container/VM running `npm start` behind HTTPS. No hosting provider has been configured, and **the site has not been deployed**.
+### Hostinger (chosen host): static site + PHP form
 
-1. Set environment variables on the host: at minimum `NEXT_PUBLIC_SITE_URL` (your real domain), plus content and inquiry settings when ready.
-2. Run `npm ci && npm run build`, then `npm start` (or let the platform do it). The default port is 3000; use `-p` to change it.
-3. A purely static export (`output: "export"`) is **not** used, because the inquiry route handler and ISR content refresh need a server.
-4. Serve over HTTPS (HSTS is sent in production).
-5. If you add analytics, a CAPTCHA or a CMS image host, add its domains to the CSP in `next.config.ts`.
+```bash
+npm run build:hostinger
+```
+
+Upload `deploy/medihubx-hostinger.zip` and extract it into `public_html`. **Step-by-step instructions, Hostinger settings and post-launch checks: [DEPLOY-HOSTINGER.md](DEPLOY-HOSTINGER.md).**
+
+- Production settings (domain `https://medihubx.com`, indexing on, editorial labels on, form → `/inquiry.php`) are set in `scripts/build-hostinger.mjs`.
+- `hosting/hostinger/.htaccess` handles HTTPS and `www` redirects, the old-URL redirects, the 404 page, security headers (CSP, HSTS…), caching and compression. Keep it in step with `next.config.ts`.
+- `hosting/hostinger/inquiry.php` validates and emails inquiries (honeypot, fill-time check, same-origin check, 5 per 10 minutes per IP).
+- Images are served as the pre-optimised WebP files; CMS content (if connected) is fetched at build time, so rebuild and re-upload to publish changes.
+
+### Node.js hosting (alternative)
+
+On a Node host (Vercel, Netlify, a VPS running `npm start`), run `npm ci && npm run build && npm start` with `NEXT_PUBLIC_SITE_URL` set. The form then uses `/api/inquiry` with `INQUIRY_WEBHOOK_URL`, images are resized on the fly, and CMS content refreshes automatically. Redirects and security headers come from `next.config.ts`.
 
 ## Production launch checklist
 
@@ -263,7 +276,8 @@ The site needs a Node.js host that supports Next.js, such as Vercel, Netlify, AW
 - [ ] Mission and vision wording approved by the directors
 - [ ] Product categories reviewed per operating region
 - [ ] Page and service copy approved; services MedihubX does not offer removed
-- [ ] Director messages approved (`messageApproved: true`); director photos added to `public/team/`
+- [ ] Director messages approved (`messageApproved: true`); director list matches the current MCA register (Abhijeet Santosh Runwal is shown in place of Santosh Suganchand Runwal)
+- [x] Director photos added (`public/team/`, originals in `logo/`)
 - [ ] Business hours and official social links added (`src/config/site.ts`), if any
 - [ ] Real catalog connected (`CONTENT_SOURCE=api`), or demo products removed
 - [ ] Placeholder articles replaced with approved content, or removed
