@@ -1,3 +1,4 @@
+import type { IconName } from "@/components/Icon";
 /**
  * ===========================================================================
  *  MEDIHUBX COMPANY CONFIGURATION — the single place for company-specific facts.
@@ -10,7 +11,7 @@
  *  Empty contact fields are simply not rendered anywhere on the site.
  *
  *  Optional environment overrides (set at build time, see .env.example):
- *    NEXT_PUBLIC_COMPANY_NAME, NEXT_PUBLIC_COMPANY_EMAIL, NEXT_PUBLIC_COMPANY_PHONE
+ *    NEXT_PUBLIC_COMPANY_NAME, NEXT_PUBLIC_COMPANY_EMAIL, NEXT_PUBLIC_COMPANY_PHONE, NEXT_PUBLIC_COMPANY_PHONE_2
  *  The structured address is edited here, not through an environment variable.
  */
 
@@ -22,7 +23,10 @@ function publicEnv(value: string | undefined): string | undefined {
 
 export interface ContactDetails {
   email?: string;
+  /** Main phone number (display format). */
   phone?: string;
+  /** Second phone number (display format), shown alongside the main one. */
+  phone2?: string;
   businessHours?: string;
 }
 
@@ -90,6 +94,7 @@ export const siteConfig = {
     email: publicEnv(process.env.NEXT_PUBLIC_COMPANY_EMAIL) ?? "info@medihubx.com",
     /** Display format. The tel: link is derived from it. */
     phone: publicEnv(process.env.NEXT_PUBLIC_COMPANY_PHONE) ?? "+91 70406 36354",
+    phone2: publicEnv(process.env.NEXT_PUBLIC_COMPANY_PHONE_2) ?? "+91 94200 05362",
     businessHours: undefined,
   } satisfies ContactDetails as ContactDetails,
 
@@ -109,6 +114,11 @@ export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
 
+/** All configured phone numbers, main number first. */
+export function phoneNumbers(contact: ContactDetails = siteConfig.contact): string[] {
+  return [contact.phone, contact.phone2].filter((p): p is string => Boolean(p));
+}
+
 /** Google Maps links for the office address (no API key required). */
 export function mapLinks(address: PostalAddress) {
   const q = encodeURIComponent(address.mapQuery);
@@ -124,57 +134,57 @@ export interface NavLink {
   label: string;
   /** Short description shown in dropdown menus. */
   description?: string;
+  /** Icon shown in the Solutions menu. */
+  icon?: IconName;
+  /** Shorter label used in the desktop bar on narrower laptop screens. */
+  shortLabel?: string;
 }
 
 export interface NavItem extends NavLink {
   /** Dropdown entries. The parent href is used for active-state matching. */
   children?: NavLink[];
+  /** Hidden in the desktop bar (the logo already links home). Still in the mobile menu. */
+  mobileOnly?: boolean;
 }
 
 export const navigation: NavItem[] = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Home", mobileOnly: true },
   { href: "/about", label: "About Us" },
   {
     href: "/solutions",
     label: "Solutions",
     children: [
-      { href: "/solutions/pharmaceutical-distribution", label: "Pharmaceutical Distribution", description: "Medicine sourcing and distribution coordination" },
-      { href: "/solutions/medical-supplies", label: "Medical & Surgical Supplies", description: "Consumables, surgical products and equipment" },
-      { href: "/solutions/hospitals-pharmacies", label: "Hospital & Pharmacy Solutions", description: "Procurement, ordering and supply coordination" },
-      { href: "/solutions/warehouse-inventory", label: "Warehouse & Inventory Management", description: "Stock records, allocation and replenishment" },
+      { href: "/solutions/pharmaceutical-distribution", label: "Pharmaceutical Distribution", description: "Medicine sourcing and distribution coordination", icon: "pill" },
+      { href: "/solutions/medical-supplies", label: "Medical & Surgical Supplies", description: "Consumables, surgical products and equipment", icon: "box" },
+      { href: "/solutions/hospitals-pharmacies", label: "Hospital & Pharmacy Solutions", description: "Procurement, ordering and supply coordination", icon: "hospital" },
+      { href: "/solutions/warehouse-inventory", label: "Warehouse & Inventory Management", description: "Stock records, allocation and replenishment", icon: "warehouse" },
     ],
   },
-  { href: "/technology", label: "Technology Platform" },
+  { href: "/technology", label: "Technology Platform", shortLabel: "Technology" },
   { href: "/products", label: "Products" },
   { href: "/partners", label: "Supply Partners" },
   { href: "/insights", label: "Insights" },
-  { href: "/contact", label: "Contact Us" },
+  { href: "/contact", label: "Contact Us", mobileOnly: true },
 ];
 
 /** Primary call to action (header button). */
-export const primaryCta = { href: "/partners#partner-inquiry", label: "Become a Supply Partner" } as const;
+export const primaryCta = { href: "/partners#partner-inquiry", label: "Become a Supply Partner", shortLabel: "Become a Partner" } as const;
 /** Secondary call to action (top bar, mobile menu). */
 export const secondaryCta = { href: "/contact?type=general", label: "Request an Inquiry" } as const;
 
 export const footerNavigation = {
-  company: [
-    { href: "/about", label: "About Us" },
-    { href: "/technology", label: "Technology Platform" },
-    { href: "/products", label: "Products" },
-    { href: "/insights", label: "Insights" },
-    { href: "/contact", label: "Contact Us" },
-  ],
   solutions: [
     { href: "/solutions/pharmaceutical-distribution", label: "Pharmaceutical Distribution" },
     { href: "/solutions/medical-supplies", label: "Medical & Surgical Supplies" },
-    { href: "/solutions/hospitals-pharmacies", label: "Hospital & Pharmacy Solutions" },
-    { href: "/solutions/warehouse-inventory", label: "Warehouse & Inventory Management" },
+    { href: "/solutions/hospitals-pharmacies", label: "Hospitals & Pharmacies" },
+    { href: "/solutions/warehouse-inventory", label: "Warehouse & Inventory" },
   ],
-  work: [
-    { href: "/partners", label: "Become a Supply Partner" },
-    { href: "/contact?type=general", label: "Request an Inquiry" },
-    { href: "/contact?type=hospital-procurement", label: "Hospital procurement" },
-    { href: "/contact?type=pharmacy-supply", label: "Pharmacy supply" },
+  company: [
+    { href: "/about", label: "About Us" },
+    { href: "/technology", label: "Technology Platform", shortLabel: "Technology" },
+    { href: "/products", label: "Products" },
+    { href: "/partners", label: "Supply Partners" },
+    { href: "/insights", label: "Insights" },
   ],
   legal: [
     { href: "/privacy-policy", label: "Privacy Policy" },

@@ -4,7 +4,7 @@ import { UrlInquiryForm } from "@/components/UrlInquiryForm";
 import { OfficeMap } from "@/components/OfficeMap";
 import { PageHeader } from "@/components/PageHeader";
 import { inquirySubmissionEnabled } from "@/config/env";
-import { mapLinks, siteConfig, telHref } from "@/config/site";
+import { mapLinks, phoneNumbers, siteConfig, telHref } from "@/config/site";
 import { contactCopy, homeCopy } from "@/content/pages";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Contact MedihubX: call +91 70406 36354, email info@medihubx.com, or visit our office at Gera Imperium Gateway, Kasarwadi, Pune. Business inquiries about pharmaceutical supply, medical supplies, hospital and pharmacy procurement, and supply partnerships.",
   path: "/contact",
-  image: { src: "/images/contact-office.webp", alt: "Conference table with office chairs" },
+  image: { src: "/images/contact-support-team.webp", alt: "Customer support team members wearing headsets at their desks" },
 });
 
 export default function ContactPage() {
@@ -26,7 +26,7 @@ export default function ContactPage() {
         title="Let’s talk about your supply requirements"
         lead={contactCopy.intro.body}
         breadcrumbs={[{ label: "Contact Us" }]}
-        image={{ src: "/images/contact-office.webp", position: "center 60%" }}
+        image={{ src: "/images/contact-support-team.webp", position: "center 30%" }}
       />
 
       {/* Primary contact channels */}
@@ -39,9 +39,11 @@ export default function ContactPage() {
                   <Icon name="phone" size={22} />
                 </span>
                 <h2>Call us</h2>
-                <a className="contact-card__value" href={telHref(contact.phone)}>
-                  {contact.phone}
-                </a>
+                {phoneNumbers(contact).map((p) => (
+                  <a key={p} className="contact-card__value" href={telHref(p)}>
+                    {p}
+                  </a>
+                ))}
                 {contact.businessHours && <p className="small muted">{contact.businessHours}</p>}
               </li>
             )}

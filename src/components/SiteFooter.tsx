@@ -1,87 +1,116 @@
 import Link from "next/link";
-import { footerNavigation, mapLinks, siteConfig, telHref } from "@/config/site";
+import { footerNavigation, mapLinks, phoneNumbers, primaryCta, secondaryCta, siteConfig, telHref } from "@/config/site";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
+/**
+ * Site footer: brand column with actions, two balanced link columns
+ * (Solutions, Company) and a contact column; then a legal bar.
+ * Mobile: brand → links side by side → contact → legal, all left-aligned.
+ */
 export function SiteFooter() {
   const { contact, social, legalName, company, address } = siteConfig;
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer">
+    <footer className="ftr">
+      <div className="ftr__accent" aria-hidden="true" />
       <div className="container">
-        <div className="footer-grid">
-          <div className="stack">
+        <div className="ftr__grid">
+          <div className="ftr__brand">
             <Logo onDark />
-            <p style={{ maxWidth: "26rem" }}>{siteConfig.description}</p>
-            {address && (
-              <address className="address">
-                <strong className="footer-label">Office</strong>
-                {address.lines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-                <a href={mapLinks(address).view} target="_blank" rel="noopener noreferrer" style={{ marginTop: "0.35rem" }}>
-                  View on Google Maps<span className="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              </address>
-            )}
-            {(contact.email || contact.phone) && (
-              <ul className="footer-contact">
-                {contact.phone && (
-                  <li>
-                    <Icon name="phone" />
-                    <a href={telHref(contact.phone)}>{contact.phone}</a>
-                  </li>
-                )}
-                {contact.email && (
-                  <li>
-                    <Icon name="mail" />
-                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                  </li>
-                )}
-              </ul>
-            )}
+            <p className="ftr__about">{siteConfig.description}</p>
+            <div className="ftr__actions">
+              <Link href={primaryCta.href} className="btn btn--primary">
+                {primaryCta.label}
+              </Link>
+              <Link href={secondaryCta.href} className="btn btn--on-dark">
+                {secondaryCta.label}
+              </Link>
+            </div>
           </div>
 
-          <nav aria-labelledby="footer-company">
-            <h2 id="footer-company">Company</h2>
+          <div className="ftr__links">
+            <nav aria-labelledby="ftr-solutions" className="ftr__col">
+              <h2 id="ftr-solutions" className="ftr__title">
+                Solutions
+              </h2>
+              <ul>
+                {footerNavigation.solutions.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-labelledby="ftr-company" className="ftr__col">
+              <h2 id="ftr-company" className="ftr__title">
+                Company
+              </h2>
+              <ul>
+                {footerNavigation.company.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          <div className="ftr__col ftr__contact">
+            <h2 className="ftr__title">Contact</h2>
             <ul>
-              {footerNavigation.company.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href}>{l.label}</Link>
+              {address && (
+                <li>
+                  <span className="ftr__icon" aria-hidden="true">
+                    <Icon name="pin" size={16} />
+                  </span>
+                  <span>
+                    <address>
+                      {address.lines.map((line) => (
+                        <span key={line} className="ftr__line">
+                          {line}
+                        </span>
+                      ))}
+                    </address>
+                    <a href={mapLinks(address).directions} target="_blank" rel="noopener noreferrer" className="ftr__more">
+                      Get directions<span className="visually-hidden"> (opens Google Maps in a new tab)</span>
+                    </a>
+                  </span>
                 </li>
-              ))}
-            </ul>
-          </nav>
-          <nav aria-labelledby="footer-solutions">
-            <h2 id="footer-solutions">
-              <Link href="/solutions">Solutions</Link>
-            </h2>
-            <ul>
-              {footerNavigation.solutions.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href}>{l.label}</Link>
+              )}
+              {contact.phone && (
+                <li>
+                  <span className="ftr__icon" aria-hidden="true">
+                    <Icon name="phone" size={16} />
+                  </span>
+                  <span className="ftr__phones">
+                    {phoneNumbers(contact).map((p) => (
+                      <a key={p} href={telHref(p)}>
+                        {p}
+                      </a>
+                    ))}
+                  </span>
                 </li>
-              ))}
-            </ul>
-          </nav>
-          <nav aria-labelledby="footer-work">
-            <h2 id="footer-work">Work with us</h2>
-            <ul>
-              {footerNavigation.work.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href}>{l.label}</Link>
+              )}
+              {contact.email && (
+                <li>
+                  <span className="ftr__icon" aria-hidden="true">
+                    <Icon name="mail" size={16} />
+                  </span>
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 </li>
-              ))}
+              )}
             </ul>
-          </nav>
+          </div>
         </div>
 
-        <div className="footer-bottom">
-          <p>
-            © {year} {legalName}. All rights reserved. CIN: {company.cin}
+        <div className="ftr__bottom">
+          <p className="ftr__legal-name">
+            © {year} {legalName}. All rights reserved.
+            <span className="ftr__cin">CIN {company.cin}</span>
           </p>
-          <ul className="footer-legal">
+          <ul className="ftr__legal">
             {footerNavigation.legal.map((l) => (
               <li key={l.href}>
                 <Link href={l.href}>{l.label}</Link>
@@ -97,7 +126,7 @@ export function SiteFooter() {
             ))}
           </ul>
         </div>
-        <p className="footer-disclaimer">
+        <p className="ftr__disclaimer">
           Information on this website is not medical advice. Product availability, scope and terms are confirmed directly by MedihubX.
         </p>
       </div>

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 
 export interface BannerImage {
-  /** Path under /public, e.g. "/images/about-meeting-room.webp". */
+  /** Path under /public, e.g. "/images/about-team-meeting.webp". */
   src: string;
   /** CSS object-position for art direction, e.g. "center 40%". */
   position?: string;

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { serverEnv } from "@/config/env";
 import { siteUrl } from "@/config/public-env";
-import { siteConfig } from "@/config/site";
+import { phoneNumbers, siteConfig } from "@/config/site";
 import { BackToTop } from "@/components/BackToTop";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -61,6 +61,16 @@ const organizationJsonLd = {
     : {}),
   ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
   ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
+  ...(phoneNumbers().length
+    ? {
+        contactPoint: phoneNumbers().map((telephone) => ({
+          "@type": "ContactPoint",
+          telephone,
+          contactType: "customer service",
+          areaServed: "IN",
+        })),
+      }
+    : {}),
   ...(siteConfig.social.length ? { sameAs: siteConfig.social.map((s) => s.href) } : {}),
 };
 

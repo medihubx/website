@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Pharmaceutical manufacturers, medicine distributors, medical supply manufacturers, wholesalers, healthcare product vendors and logistics partners: start a supply partnership conversation with MedihubX.",
   path: "/partners",
-  image: { src: "/images/partners-manufacturing.webp", alt: "Industrial machinery in a modern manufacturing facility" },
+  image: { src: "/images/partners-handshake.webp", alt: "Two business partners shaking hands across a meeting table" },
 });
 
 export default async function PartnersPage() {
@@ -28,7 +28,7 @@ export default async function PartnersPage() {
         title={intro.title}
         lead={intro.body}
         breadcrumbs={[{ label: "Supply Partners" }]}
-        image={{ src: "/images/partners-manufacturing.webp", position: "center 50%" }}
+        image={{ src: "/images/partners-handshake.webp", position: "center 35%" }}
         actions={
           <a href="#partner-inquiry" className="btn btn--primary">
             Start a partner inquiry

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { siteConfig, telHref } from "@/config/site";
+import { phoneNumbers, siteConfig, telHref } from "@/config/site";
 import { homeCopy } from "@/content/pages";
 import { Icon } from "./Icon";
 
@@ -14,7 +14,7 @@ export function CtaBand({
   body = homeCopy.partnership.body,
   primary = { href: "/partners#partner-inquiry", label: "Become a Partner" },
   secondary = { href: "/contact?type=general", label: "Request a Business Inquiry" },
-  image = "/images/hero-warehouse.webp",
+  image = "/images/partners-handshake.webp",
 }: {
   title?: string;
   body?: string;
@@ -35,11 +35,11 @@ export function CtaBand({
           <p>{body}</p>
           {(contact.phone || contact.email) && (
             <p className="cta-contact">
-              {contact.phone && (
-                <a href={telHref(contact.phone)}>
-                  <Icon name="phone" /> {contact.phone}
+              {phoneNumbers(contact).map((p) => (
+                <a key={p} href={telHref(p)}>
+                  <Icon name="phone" /> {p}
                 </a>
-              )}
+              ))}
               {contact.email && (
                 <a href={`mailto:${contact.email}`}>
                   <Icon name="mail" /> {contact.email}

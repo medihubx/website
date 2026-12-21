@@ -40,7 +40,7 @@ export const demoArticles: Article[] = [
     excerpt: "A placeholder article for a healthcare procurement topic. No claims or recommendations are made.",
     body: placeholderBody("how hospitals and institutions can structure procurement requirements"),
     category: "healthcare-procurement",
-    image: { src: "/images/healthcare-hospital-corridor.webp", alt: "Hospital corridor with staff moving equipment" },
+    image: { src: "/images/hospital-clinicians-tablet.webp", alt: "Two clinicians reviewing information on a tablet" },
   },
   {
     id: "demo-article-004",
@@ -67,7 +67,7 @@ export const demoArticles: Article[] = [
     excerpt: "Placeholder for a medical supply distribution article. Not a MedihubX announcement.",
     body: placeholderBody("how hospitals can consolidate recurring consumable and surgical supply lines"),
     category: "medical-supply-distribution",
-    image: { src: "/images/healthcare-surgical-consumables.webp", alt: "Sterile packs and surgical scissors arranged on a tray" },
+    image: { src: "/images/surgical-instrument-tray.webp", alt: "Surgical scissors laid out on a stainless-steel instrument tray" },
   },
   {
     id: "demo-article-007",

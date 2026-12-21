@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "MedihubX (Medihubx Private Limited) is a Pune-based pharmaceutical distribution and healthcare supply-chain company. Our focus, mission, vision, values and directors.",
   path: "/about",
-  image: { src: "/images/about-meeting-room.webp", alt: "Meeting room with glass walls" },
+  image: { src: "/images/about-team-meeting.webp", alt: "Business team in discussion around a meeting table" },
 });
 
 export default function AboutPage() {
@@ -32,7 +32,7 @@ export default function AboutPage() {
         title={intro.title}
         lead={intro.body}
         breadcrumbs={[{ label: "About Us" }]}
-        image={{ src: "/images/about-meeting-room.webp", position: "center 45%" }}
+        image={{ src: "/images/about-team-meeting.webp", position: "center 35%" }}
         actions={
           <>
             <a href="#leadership" className="btn btn--on-dark">

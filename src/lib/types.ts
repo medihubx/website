@@ -10,6 +10,11 @@ export interface MediaImage {
   alt: string;
   width?: number;
   height?: number;
+  /**
+   * True for a stock photo that illustrates the product type rather than
+   * showing the actual product. A "Representative image" label is shown.
+   */
+  representative?: boolean;
 }
 
 export interface ProductCategory {

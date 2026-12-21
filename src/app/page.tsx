@@ -6,7 +6,7 @@ import { Ecosystem } from "@/components/Ecosystem";
 import { Icon } from "@/components/Icon";
 import { PlatformMockup } from "@/components/PlatformMockup";
 import { SupplyFlow } from "@/components/SupplyFlow";
-import { siteConfig, telHref } from "@/config/site";
+import { phoneNumbers, siteConfig, telHref } from "@/config/site";
 import { homeCopy } from "@/content/pages";
 import { platformHighlights, solutionAreas, solutionHref, supplyFlowOverview } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
@@ -49,7 +49,14 @@ export default function HomePage() {
               {contact.phone && (
                 <li>
                   <Icon name="phone" />
-                  <a href={telHref(contact.phone)}>{contact.phone}</a>
+                  <span>
+                    {phoneNumbers(contact).map((p, i) => (
+                      <span key={p}>
+                        {i > 0 && " / "}
+                        <a href={telHref(p)}>{p}</a>
+                      </span>
+                    ))}
+                  </span>
                 </li>
               )}
               {contact.email && (
@@ -65,7 +72,14 @@ export default function HomePage() {
           <ul className="hero__collage" aria-label="Featured solutions">
             <li className="hero__tile hero__tile--a">
               <Link href="/solutions/pharmaceutical-distribution">
-                <Image src="/images/pharmacy-storeroom.webp" alt="" fill priority sizes="(min-width: 960px) 320px, 50vw" />
+                <Image
+                  src="/images/hero-pharma-storeroom.webp"
+                  alt=""
+                  fill
+                  priority
+                  sizes="(min-width: 960px) 320px, 50vw"
+                  style={{ objectPosition: "68% center" }}
+                />
                 <span className="hero__tile-label">
                   <Icon name="pill" /> Pharmaceutical Distribution
                 </span>

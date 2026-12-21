@@ -98,7 +98,8 @@ See `.env.example` for the full annotated list. None are required for local demo
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Canonical URLs, sitemap and Open Graph. **Set this in production.** |
 | `NEXT_PUBLIC_COMPANY_NAME` | `MedihubX` | Optional override of the brand name |
 | `NEXT_PUBLIC_COMPANY_EMAIL` | `info@medihubx.com` | Optional override of the public email |
-| `NEXT_PUBLIC_COMPANY_PHONE` | `+91 70406 36354` | Optional override of the public phone number |
+| `NEXT_PUBLIC_COMPANY_PHONE` | `+91 70406 36354` | Optional override of the main phone number |
+| `NEXT_PUBLIC_COMPANY_PHONE_2` | `+91 94200 05362` | Optional override of the second phone number |
 | `ALLOW_INDEXING` | `false` | When not `true`, `robots.txt` disallows everything and pages send `noindex`. |
 | `NEXT_PUBLIC_SHOW_EDITORIAL_NOTES` | `true` | Shows the on-page "Draft" and "Needs confirmation" labels. |
 | `CONTENT_SOURCE` | `demo` | `demo` = bundled sample data; `api` = your CMS/API. |

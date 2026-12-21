@@ -64,11 +64,16 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
         <div className="container detail">
           <div>
             <ProductImage image={primary} name={product.name} priority sizes="(min-width: 900px) 50vw, 100vw" />
+            {primary?.representative && (
+              <p className="small muted" style={{ marginTop: "var(--space-2)" }}>
+                Representative photo of the product type, not of a specific product. Actual products and packaging are confirmed with MedihubX.
+              </p>
+            )}
             {rest.length > 0 && (
               <ul className="thumb-row" style={{ listStyle: "none" }} aria-label="More images">
                 {rest.map((img) => (
                   <li key={img.src}>
-                    <ProductImage image={img} name={product.name} ratio="1 / 1" sizes="120px" />
+                    <ProductImage image={img} name={product.name} ratio="1 / 1" sizes="120px" hideLabel />
                   </li>
                 ))}
               </ul>
