@@ -76,7 +76,7 @@ export function validateInquiry(input: InquiryInput): InquiryErrors {
   else if (message.length < 10) e.message = "Add a little more detail (at least 10 characters).";
   else if (message.length > LIMITS.message) e.message = `Message must be ${LIMITS.message} characters or fewer.`;
 
-  if (!input.consent) e.consent = "Confirm that BX may use these details to respond to your inquiry.";
+  if (!input.consent) e.consent = "Confirm that MedihubX may use these details to respond to your inquiry.";
 
   return e;
 }

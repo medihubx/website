@@ -1,33 +1,35 @@
 import Link from "next/link";
-import { footerNavigation, siteConfig } from "@/config/site";
-import { Wordmark } from "./Wordmark";
+import { footerNavigation, mapLinks, siteConfig } from "@/config/site";
+import { Logo } from "./Logo";
 
 export function SiteFooter() {
-  const { contact, social, legalName } = siteConfig;
+  const { contact, social, legalName, company, address } = siteConfig;
   const year = new Date().getFullYear();
-  const hasContact = Boolean(contact.email || contact.phone || contact.address?.length);
 
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-grid">
           <div className="stack">
-            <Wordmark light />
+            <Logo onDark />
             <p style={{ maxWidth: "26rem" }}>{siteConfig.description}</p>
-            {hasContact && (
-              <address style={{ fontStyle: "normal" }} className="stack">
-                {contact.email && (
-                  <p>
-                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                  </p>
-                )}
-                {contact.phone && (
-                  <p>
-                    <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>
-                  </p>
-                )}
-                {contact.address?.length ? <p>{contact.address.join(", ")}</p> : null}
+            {address && (
+              <address className="address">
+                <strong className="footer-label">Office</strong>
+                {address.lines.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+                <a href={mapLinks(address).view} target="_blank" rel="noopener noreferrer" style={{ marginTop: "0.35rem" }}>
+                  View on Google Maps<span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
               </address>
+            )}
+            {(contact.email || contact.phone) && (
+              <p>
+                {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+                {contact.email && contact.phone && " · "}
+                {contact.phone && <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>}
+              </p>
             )}
           </div>
 
@@ -42,7 +44,7 @@ export function SiteFooter() {
             </ul>
           </nav>
           <nav aria-labelledby="footer-work">
-            <h2 id="footer-work">Work with BX</h2>
+            <h2 id="footer-work">Work with us</h2>
             <ul>
               {footerNavigation.work.map((l) => (
                 <li key={l.href}>
@@ -73,9 +75,9 @@ export function SiteFooter() {
 
         <div className="footer-bottom">
           <p>
-            © {year} {legalName || siteConfig.name}
+            © {year} {legalName}. CIN: {company.cin}
           </p>
-          <p>Information on this website is not medical advice. Product availability and terms are confirmed directly by BX.</p>
+          <p>Information on this website is not medical advice. Product availability and terms are confirmed directly by MedihubX.</p>
         </div>
       </div>
     </footer>

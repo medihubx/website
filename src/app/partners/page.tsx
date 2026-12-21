@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Become a supply partner",
-  description: "Manufacturers, distributors and other supply-chain organisations: start a partnership conversation with BX.",
+  description: "Manufacturers, distributors and other supply-chain organisations: start a partnership conversation with MedihubX.",
   path: "/partners",
 });
 
@@ -53,7 +53,7 @@ export default async function PartnersPage() {
         <section className="section section--alt" aria-labelledby="current-partners-title">
           <div className="container">
             <div className="section-head">
-              <h2 id="current-partners-title">Organisations BX works with</h2>
+              <h2 id="current-partners-title">Organisations MedihubX works with</h2>
             </div>
             <ul className="grid grid--3" style={{ listStyle: "none" }}>
               {partners.map((p) => (

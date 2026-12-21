@@ -11,7 +11,7 @@ import { CatalogSkeleton } from "./loading";
 
 export const metadata: Metadata = pageMetadata({
   title: "Product catalog",
-  description: "Browse the medical product categories BX sources: medicines, surgical supplies, medical equipment and consumables.",
+  description: "Browse the medical product categories MedihubX sources: medicines, surgical supplies, medical equipment and consumables.",
   path: "/products",
 });
 
@@ -26,7 +26,7 @@ export default async function ProductsPage() {
       <PageHeader
         eyebrow="Catalog"
         title="Product catalog"
-        lead="Search and filter the products BX can source. Availability, specifications and terms are confirmed directly by BX — nothing is sold through this website."
+        lead="Search and filter the products MedihubX can source. Availability, specifications and terms are confirmed directly by MedihubX — nothing is sold through this website."
         breadcrumbs={[{ label: "Products" }]}
       />
       <section className="section section--tight">
@@ -36,7 +36,7 @@ export default async function ProductsPage() {
             <ProductCatalog products={products} categories={categories} isSample={source === "demo"} />
           </Suspense>
           <Notice tone="info" title="How purchasing works">
-            BX does not sell products online. To check availability or receive a quote, <Link href="/contact?type=quote">send an inquiry</Link>.
+            MedihubX does not sell products online. To check availability or receive a quote, <Link href="/contact?type=quote">send an inquiry</Link>.
             Product information on this site is not medical advice.
           </Notice>
         </div>

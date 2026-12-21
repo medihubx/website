@@ -52,7 +52,7 @@ export async function POST(request: Request) {
 
   const payload = JSON.stringify({
     submittedAt: new Date().toISOString(),
-    source: "bx-website",
+    source: "medihubx-website",
     inquiry: {
       name: input.name.trim(),
       organization: input.organization.trim(),
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
 
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (serverEnv.inquiryWebhookSecret) {
-    headers["X-BX-Signature"] = createHmac("sha256", serverEnv.inquiryWebhookSecret).update(payload).digest("hex");
+    headers["X-MedihubX-Signature"] = createHmac("sha256", serverEnv.inquiryWebhookSecret).update(payload).digest("hex");
   }
 
   try {

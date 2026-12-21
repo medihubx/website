@@ -143,7 +143,7 @@ export function InquiryForm({
     return (
       <div ref={resultRef} tabIndex={-1} className="stack">
         <Notice tone="success" title="Thank you — your inquiry has been submitted." role="status">
-          BX has received your details and will respond using the contact information you provided. Submitting an inquiry does not
+          MedihubX has received your details and will respond using the contact information you provided. Submitting an inquiry does not
           confirm availability, pricing or an order.
         </Notice>
         <button type="button" className="btn" onClick={() => setStatus({ kind: "idle" })}>
@@ -157,7 +157,7 @@ export function InquiryForm({
     <form className="form" noValidate onSubmit={onSubmit} aria-busy={submitting} aria-describedby={!submissionEnabled ? id("demo") : undefined}>
       {!submissionEnabled && (
         <Notice title="Demo mode — inquiries are not being sent" id={id("demo")}>
-          This website is not yet connected to a submission service, so this form cannot deliver messages to BX.
+          This website is not yet connected to a submission service, so this form cannot deliver messages to MedihubX.
           {contactEmail ? (
             <>
               {" "}
@@ -331,7 +331,7 @@ export function InquiryForm({
               onChange={(e) => update("consent", e.target.checked)}
             />
             <span>
-              I agree that BX may use these details to respond to my inquiry, as described in the{" "}
+              I agree that MedihubX may use these details to respond to my inquiry, as described in the{" "}
               <Link href="/privacy">privacy policy</Link>.
             </span>
           </label>
@@ -349,7 +349,7 @@ export function InquiryForm({
         {status.kind === "demo" && (
           <Notice tone="warning" title="Your inquiry was not sent" role="alert">
             Your details passed validation, but this site is running in demo mode and has no submission service configured, so
-            nothing was delivered to BX. Your entries are still in the form.
+            nothing was delivered to MedihubX. Your entries are still in the form.
             {contactEmail && (
               <>
                 {" "}

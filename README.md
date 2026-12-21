@@ -1,17 +1,18 @@
-# BX — marketing website
+# MedihubX — marketing website
 
-Multi-page marketing and inquiry website for **BX**, a medical supply-chain company that connects medical product manufacturers, distributors and supply partners with clinics, hospitals, pharmacies and other healthcare buyers.
+Multi-page marketing and inquiry website for **MedihubX** (Medihubx Private Limited, CIN U86100PN2026PTC260375, Pune), a medical supply-chain company that connects medical product manufacturers, distributors and supply partners with clinics, hospitals, pharmacies and other healthcare buyers.
 
 The site is for information and business inquiries only. It has **no checkout, no prices, no stock levels**, and it never presents demo content as live data.
 
 > ## ⚠️ Before launch: required review
 >
-> 1. **Privacy policy and Terms of use** (`src/content/legal.ts`) are *structural drafts only*. They are not legal advice and do not describe BX's real practices. Have them written or reviewed by a qualified legal adviser for every jurisdiction BX operates in, then set `approved: true` and `lastUpdated`.
-> 2. **Product categories and claims per region.** Confirm with BX's regulatory/compliance adviser which categories (especially medicines) may be marketed publicly in each operating region. Configure `src/config/categories.ts` and `operatingRegions` in `src/config/site.ts`.
-> 3. **All copy** in `src/content/pages.ts` is neutral placeholder copy. Items flagged `needsConfirmation: true` describe capabilities BX must confirm.
-> 4. **Contact details** in `src/config/site.ts` are intentionally empty.
-> 5. **Inquiry delivery**: configure `INQUIRY_WEBHOOK_URL` and send a real test inquiry end-to-end.
-> 6. Set `NEXT_PUBLIC_SHOW_EDITORIAL_NOTES=false` and `ALLOW_INDEXING=true` only after the above is done.
+> 1. **Privacy policy and Terms of use** (`src/content/legal.ts`) are *structural drafts only*. They are not legal advice and do not describe MedihubX's real practices. Have them written or reviewed by a qualified legal adviser for every jurisdiction MedihubX operates in, then set `approved: true` and `lastUpdated`.
+> 2. **Product categories and claims per region.** Confirm with MedihubX's regulatory/compliance adviser which categories (especially medicines) may be marketed publicly in each operating region. Configure `src/config/categories.ts` and `operatingRegions` in `src/config/site.ts`.
+> 3. **All copy** in `src/content/pages.ts` is neutral copy for review. Items flagged `needsConfirmation: true` describe capabilities MedihubX must confirm.
+> 4. **Director messages** in `src/content/leadership.ts` are drafts. Each director must approve their own message (then set `messageApproved: true`).
+> 5. **Email and phone** in `src/config/site.ts` are intentionally empty. The office address is configured; confirm whether it is also the registered office.
+> 6. **Inquiry delivery**: configure `INQUIRY_WEBHOOK_URL` and send a real test inquiry end-to-end.
+> 7. Set `NEXT_PUBLIC_SHOW_EDITORIAL_NOTES=false` and `ALLOW_INDEXING=true` only after the above is done.
 
 ---
 
@@ -64,7 +65,7 @@ See `.env.example` for the full annotated list. None are required for local demo
 | `CONTENT_REVALIDATE_SECONDS` | `300` | How often API content is refreshed (ISR). |
 | `CONTENT_IMAGE_HOSTS` | — | Comma-separated hostnames allowed for remote images (CMS/CDN). |
 | `INQUIRY_WEBHOOK_URL` | — | Where inquiries are forwarded. Empty = demo mode. |
-| `INQUIRY_WEBHOOK_SECRET` | — | Optional; signs the payload (`X-BX-Signature`, HMAC-SHA256 hex). |
+| `INQUIRY_WEBHOOK_SECRET` | — | Optional; signs the payload (`X-MedihubX-Signature`, HMAC-SHA256 hex). |
 
 `NEXT_PUBLIC_*` values and the indexing/editorial flags are read at **build time** for statically rendered pages — rebuild after changing them.
 
@@ -72,7 +73,8 @@ See `.env.example` for the full annotated list. None are required for local demo
 
 | File | Contains |
 | --- | --- |
-| `src/config/site.ts` | Company name, tagline, description, legal name, **contact details**, social links, operating regions, navigation |
+| `src/config/site.ts` | Brand name, tagline, legal name, **statutory details (CIN, incorporation, RoC)**, **office address + map query**, contact channels, social links, operating regions, navigation |
+| `src/content/leadership.ts` | Directors, designations, photos and their (draft) messages |
 | `src/config/categories.ts` | Product categories (enable/disable, regional-review flag) and Media hub categories |
 | `src/content/pages.ts` | All page copy: home, about (incl. values), solutions, partners, contact |
 | `src/content/legal.ts` | Privacy and Terms page structure (drafts) |
@@ -122,7 +124,7 @@ The contact page (`/contact`) and partner page (`/partners`) share one accessibl
   ```json
   {
     "submittedAt": "2026-01-01T00:00:00.000Z",
-    "source": "bx-website",
+    "source": "medihubx-website",
     "inquiry": { "name": "", "organization": "", "email": "", "phone": null,
                  "inquiryType": "quote", "inquiryTypeLabel": "Request a quote",
                  "interest": null, "message": "", "consent": true }
@@ -150,19 +152,37 @@ Recommended before launch: add rate limiting / bot protection at your host or in
 
 A **Careers** page was intentionally not created: no recruitment information was supplied. Add one only with real roles.
 
-## Placeholder content BX must replace
+## Placeholder content MedihubX must replace
 
-- [ ] Contact email / phone / address / hours and social links — `src/config/site.ts`
-- [ ] Legal entity name — `src/config/site.ts`
+- [ ] Contact email / phone / business hours and social links — `src/config/site.ts`
+- [ ] Director messages (drafts), designations and photos — `src/content/leadership.ts` (photos go in `public/team/`)
+- [ ] Decide whether to show share capital on the About page — `company.showShareCapital` in `src/config/site.ts`
 - [ ] All page copy and company values — `src/content/pages.ts`
 - [ ] Capabilities marked `needsConfirmation` (distribution coordination, ongoing supply)
 - [ ] Product categories enabled per region — `src/config/categories.ts`, `operatingRegions`
 - [ ] Demo products (10 "Sample …" entries) → connect real catalog
 - [ ] Placeholder articles (3) → connect real editorial content or remove
 - [ ] Privacy policy and Terms of use — legal review required
-- [ ] Logo: text wordmark in `src/components/Wordmark.tsx`; replace with real brand assets if supplied (put them in `public/brand/`)
+- [x] Logo — official artwork from `logo/Final Logo.pdf` (see "Brand assets" below)
 - [ ] Image placeholders — supplied automatically by product/article `images`; no stock clinical imagery is used
 - [ ] Default social image `src/app/opengraph-image.tsx` (optional: replace with a designed asset)
+
+## Brand assets
+
+The official logo (`logo/Final Logo.pdf`) is converted into web assets in `public/brand/`:
+
+| File | Use |
+| --- | --- |
+| `logo-mark.svg` | Symbol only, vector with real gradients (header, hero, favicon via `src/app/icon.svg`) |
+| `logo-wordmark.svg` | "MedihubX" lettering, exact outlines from the PDF |
+| `logo-mark-512.png`, `logo-full-1200.png` | Raster renders for structured data and the social sharing image |
+| `src/app/apple-icon.png` | iOS home-screen icon |
+
+The site palette follows the logo: brand teal `#52a6b2`, lime `#cbd334` and slate `#565655`. These are used for graphics; a deeper teal (`#1d6f78`) is used for text and buttons so they meet WCAG AA contrast. If the logo changes, re-export it from the source file (ideally SVG from the designer) and replace these files.
+
+## Office map
+
+The Contact and About pages embed a Google Map of the office (`mapQuery` in `src/config/site.ts`), with "Get directions" and "Open in Google Maps" links. No API key is needed. Loading the map sends visitor data to Google, so the privacy policy draft includes a note about it.
 
 ## Deployment
 

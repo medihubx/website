@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EditorialNote } from "@/components/EditorialNote";
 import { InquiryForm } from "@/components/InquiryForm";
+import { OfficeMap } from "@/components/OfficeMap";
 import { PageHeader } from "@/components/PageHeader";
 import { inquirySubmissionEnabled } from "@/config/env";
 import { siteConfig } from "@/config/site";
@@ -10,7 +11,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact & request a quote",
-  description: "Request a quote, ask about a product or start a supply partnership conversation with BX.",
+  description:
+    "Request a quote, ask about a product or start a supply partnership conversation with MedihubX. Office at Gera Imperium Gateway, Kasarwadi, Pune.",
   path: "/contact",
 });
 
@@ -20,8 +22,8 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   const params = await searchParams;
   const type = first(params.type);
   const interest = first(params.interest)?.slice(0, 200);
-  const { contact } = siteConfig;
-  const hasContact = Boolean(contact.email || contact.phone || contact.address?.length || contact.businessHours);
+  const { contact, address, legalName, company } = siteConfig;
+  const hasChannels = Boolean(contact.email || contact.phone || contact.businessHours);
 
   return (
     <>
@@ -31,51 +33,56 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
         lead={contactCopy.intro.body}
         breadcrumbs={[{ label: "Contact" }]}
       />
+
       <section className="section section--tight">
         <div className="container split">
           <aside className="stack-lg" aria-label="Contact information">
-            {hasContact ? (
-              <dl className="contact-list">
-                {contact.email && (
-                  <div>
-                    <dt>Email</dt>
-                    <dd>
-                      <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                    </dd>
-                  </div>
-                )}
-                {contact.phone && (
-                  <div>
-                    <dt>Phone</dt>
-                    <dd>
-                      <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>
-                    </dd>
-                  </div>
-                )}
-                {contact.address?.length ? (
-                  <div>
-                    <dt>Address</dt>
-                    <dd>
-                      <address style={{ fontStyle: "normal" }}>
-                        {contact.address.map((line) => (
-                          <span key={line} style={{ display: "block" }}>
-                            {line}
-                          </span>
-                        ))}
-                      </address>
-                    </dd>
-                  </div>
-                ) : null}
-                {contact.businessHours && (
-                  <div>
-                    <dt>Hours</dt>
-                    <dd>{contact.businessHours}</dd>
-                  </div>
-                )}
-              </dl>
-            ) : (
-              <EditorialNote>Contact details not configured — add them in src/config/site.ts</EditorialNote>
-            )}
+            <dl className="contact-list">
+              <div>
+                <dt>Company</dt>
+                <dd>
+                  {legalName}
+                  <span className="small muted" style={{ display: "block" }}>
+                    CIN {company.cin}
+                  </span>
+                </dd>
+              </div>
+              {address && (
+                <div>
+                  <dt>Office</dt>
+                  <dd>
+                    <address className="address">
+                      {address.lines.map((line) => (
+                        <span key={line}>{line}</span>
+                      ))}
+                    </address>
+                  </dd>
+                </div>
+              )}
+              {contact.email && (
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  </dd>
+                </div>
+              )}
+              {contact.phone && (
+                <div>
+                  <dt>Phone</dt>
+                  <dd>
+                    <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>
+                  </dd>
+                </div>
+              )}
+              {contact.businessHours && (
+                <div>
+                  <dt>Hours</dt>
+                  <dd>{contact.businessHours}</dd>
+                </div>
+              )}
+            </dl>
+            {!hasChannels && <EditorialNote>Email and phone not configured — add them in src/config/site.ts</EditorialNote>}
 
             <div className="stack">
               <h2 style={{ fontSize: "var(--step-2)" }}>What happens next</h2>
@@ -91,6 +98,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           </aside>
 
           <div className="form-panel">
+            <h2 style={{ fontSize: "var(--step-2)", marginBottom: "1.25rem" }}>Send an inquiry</h2>
             <InquiryForm
               submissionEnabled={inquirySubmissionEnabled}
               initialType={isInquiryType(type) ? type : undefined}
@@ -100,6 +108,19 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           </div>
         </div>
       </section>
+
+      {address && (
+        <section className="section section--alt" aria-labelledby="visit-title">
+          <div className="container">
+            <div className="section-head">
+              <p className="eyebrow">Visit us</p>
+              <h2 id="visit-title">Our office</h2>
+              <p className="lead">Located near Nashik Phata Metro Station in Kasarwadi, Pimpri-Chinchwad. Please get in touch before visiting.</p>
+            </div>
+            <OfficeMap address={address} title={`${siteConfig.name} office`} />
+          </div>
+        </section>
+      )}
     </>
   );
 }

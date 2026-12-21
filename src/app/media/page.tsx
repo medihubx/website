@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Media hub",
-  description: "Articles and updates from BX on medical supply sourcing and the supply chain.",
+  description: "Articles and updates from MedihubX on medical supply sourcing and the supply chain.",
   path: "/media",
 });
 
@@ -22,7 +22,7 @@ export default async function MediaPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Media hub" title="News and articles" lead="Updates and articles from BX." breadcrumbs={[{ label: "Media hub" }]} />
+      <PageHeader eyebrow="Media hub" title="News and articles" lead="Updates and articles from MedihubX." breadcrumbs={[{ label: "Media hub" }]} />
       <section className="section section--tight">
         <div className="container stack-lg">
           {isPlaceholder && <DemoContentNotice kind="articles" />}

@@ -3,7 +3,7 @@ import type { ArticleCategory, ProductCategory } from "@/lib/types";
 /**
  * Product categories shown in the catalog filters and on the home page.
  *
- * Remove or disable categories BX does not supply, and confirm with BX's
+ * Remove or disable categories MedihubX does not supply, and confirm with MedihubX's
  * compliance/regulatory adviser which categories may be marketed in each
  * operating region (e.g. prescription medicines are restricted in many
  * jurisdictions). `requiresRegionalReview` is a reminder flag only.

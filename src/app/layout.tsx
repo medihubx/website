@@ -30,17 +30,34 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14212b",
+  themeColor: "#52a6b2",
   width: "device-width",
   initialScale: 1,
 };
 
+const { address, company } = siteConfig;
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: siteConfig.legalName || siteConfig.name,
+  name: siteConfig.name,
+  legalName: siteConfig.legalName,
   url: siteUrl,
+  logo: `${siteUrl}/brand/logo-mark-512.png`,
   description: siteConfig.description,
+  foundingDate: company.incorporationDate,
+  identifier: { "@type": "PropertyValue", propertyID: "CIN", value: company.cin },
+  ...(address
+    ? {
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: address.lines.slice(0, 2).join(", "),
+          addressLocality: address.locality,
+          addressRegion: address.region,
+          postalCode: address.postalCode,
+          addressCountry: address.countryCode,
+        },
+      }
+    : {}),
   ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
   ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
   ...(siteConfig.social.length ? { sameAs: siteConfig.social.map((s) => s.href) } : {}),

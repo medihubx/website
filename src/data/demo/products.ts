@@ -113,7 +113,7 @@ export const demoProducts: Product[] = [
     name: "Sample injectable medicine",
     category: "medicines",
     description:
-      "Placeholder entry. Whether and how medicines may be listed publicly depends on the regulations in each region where BX operates.",
+      "Placeholder entry. Whether and how medicines may be listed publicly depends on the regulations in each region where MedihubX operates.",
     manufacturer: "Example manufacturer (placeholder)",
     productCode: "DEMO-MED-002",
     images: [],

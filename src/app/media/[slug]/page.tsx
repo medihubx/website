@@ -71,7 +71,7 @@ export default async function ArticlePage({ params }: PageProps<"/media/[slug]">
           <header className="article-header">
             <div className="meta-row">
               {category && <span className="badge">{category.name}</span>}
-              {isPlaceholder && <span className="badge badge--sample">Placeholder article — not a BX announcement</span>}
+              {isPlaceholder && <span className="badge badge--sample">Placeholder article — not a MedihubX announcement</span>}
             </div>
             <h1>{article.title}</h1>
             <p className="lead">{article.excerpt}</p>
@@ -92,7 +92,7 @@ export default async function ArticlePage({ params }: PageProps<"/media/[slug]">
 
           {isPlaceholder && (
             <div style={{ maxWidth: "42rem" }}>
-              <Notice title="Placeholder content">This article is demonstration content for the layout and is not a statement by BX.</Notice>
+              <Notice title="Placeholder content">This article is demonstration content for the layout and is not a statement by MedihubX.</Notice>
             </div>
           )}
 

@@ -95,7 +95,7 @@ export default async function HomePage() {
           </div>
           <p style={{ marginTop: "2rem" }}>
             <Link href="/solutions">
-              Read more about BX solutions <span aria-hidden="true">→</span>
+              Read more about MedihubX solutions <span aria-hidden="true">→</span>
             </Link>
           </p>
         </div>
@@ -128,7 +128,7 @@ export default async function HomePage() {
           <div className="stack-lg">
             <p className="lead">{partnersCopy.body}</p>
             {partners.length > 0 && (
-              <ul className="grid grid--2" style={{ listStyle: "none" }} aria-label="Verified BX partners">
+              <ul className="grid grid--2" style={{ listStyle: "none" }} aria-label="Verified MedihubX partners">
                 {partners.map((p) => (
                   <li key={p.id} className="card">
                     <h3>{p.name}</h3>

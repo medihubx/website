@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-/** Share via LinkedIn, email, or copy link. Uses public share URLs only; no BX social accounts are implied. */
+/** Share via LinkedIn, email, or copy link. Uses public share URLs only; no MedihubX social accounts are implied. */
 export function ShareLinks({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState<"idle" | "copied" | "failed">("idle");
   const encodedUrl = encodeURIComponent(url);

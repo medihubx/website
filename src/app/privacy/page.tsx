@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy policy",
-  description: "How BX handles personal information submitted through this website.",
+  description: "How MedihubX handles personal information submitted through this website.",
   path: "/privacy",
   noIndex: !privacyPolicy.approved,
 });

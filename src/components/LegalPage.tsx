@@ -11,7 +11,7 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
         <div className="container stack-lg">
           {!doc.approved && (
             <Notice title="Draft structure — not a finalised policy">
-              This page is an outline awaiting legal review. It is not legal advice and does not yet describe BX&apos;s actual practices.
+              This page is an outline awaiting legal review. It is not legal advice and does not yet describe MedihubX&apos;s actual practices.
               Bracketed text marks content that must be written and approved before launch.
             </Notice>
           )}

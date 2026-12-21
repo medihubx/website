@@ -2,7 +2,7 @@ import { showEditorialNotes } from "@/config/public-env";
 import { Icon } from "./Icon";
 
 /**
- * Small inline label that flags copy BX must review or confirm.
+ * Small inline label that flags copy MedihubX must review or confirm.
  * Hidden when NEXT_PUBLIC_SHOW_EDITORIAL_NOTES=false.
  */
 export function EditorialNote({ children = "Editable content" }: { children?: React.ReactNode }) {
@@ -16,5 +16,5 @@ export function EditorialNote({ children = "Editable content" }: { children?: Re
 }
 
 export function NeedsConfirmation() {
-  return <EditorialNote>Needs confirmation by BX</EditorialNote>;
+  return <EditorialNote>Needs confirmation by MedihubX</EditorialNote>;
 }

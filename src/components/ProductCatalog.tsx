@@ -161,7 +161,7 @@ export function ProductCatalog({ products, categories, isSample }: ProductCatalo
           <Icon name="search" size={28} />
           <h2 style={{ fontSize: "var(--step-2)" }}>No products match your search</h2>
           <p>
-            Try different keywords or another category. If you can&apos;t find what you need, BX may still be able to source it — send
+            Try different keywords or another category. If you can&apos;t find what you need, MedihubX may still be able to source it — send
             us an inquiry.
           </p>
           <div className="btn-row" style={{ justifyContent: "center" }}>
@@ -174,7 +174,7 @@ export function ProductCatalog({ products, categories, isSample }: ProductCatalo
               href={`/contact?type=quote${query.trim() ? `&interest=${encodeURIComponent(query.trim())}` : activeCategory ? `&interest=${encodeURIComponent(activeCategory.name)}` : ""}`}
               className="btn btn--primary"
             >
-              Ask BX to source it
+              Ask MedihubX to source it
             </Link>
           </div>
         </div>

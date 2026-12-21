@@ -29,7 +29,7 @@ export function DemoContentNotice({ kind }: { kind: "products" | "articles" }) {
     <Notice title={kind === "products" ? "Sample catalog" : "Placeholder articles"}>
       {kind === "products"
         ? "These entries are demonstration data, not real products. No catalog data source is connected yet. "
-        : "These articles are layout placeholders, not BX news or announcements. "}
+        : "These articles are layout placeholders, not MedihubX news or announcements. "}
       Connect a content source to replace them (see the README).
     </Notice>
   );

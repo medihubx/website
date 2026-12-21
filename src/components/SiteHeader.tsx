@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navigation } from "@/config/site";
 import { Icon } from "./Icon";
-import { Wordmark } from "./Wordmark";
+import { Logo } from "./Logo";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -39,7 +39,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Wordmark />
+        <Logo priority />
 
         <nav className="primary-nav" aria-label="Main">
           <ul>

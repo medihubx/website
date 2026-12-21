@@ -1,22 +1,26 @@
 /* ==========================================================================
-   BX design system
-   A restrained palette: ink, warm paper neutrals and one deep green accent.
-   All text/background pairs meet WCAG 2.1 AA contrast.
+   MedihubX design system
+   Palette derived from the MedihubX logo: teal #52a6b2, lime #cbd334 and
+   slate #565655. Brand teal is used for graphics; a deeper teal (--accent)
+   is used for text and buttons so all text pairs meet WCAG 2.1 AA.
    ========================================================================== */
 
 :root {
   /* Colour */
-  --ink: #14212b;
-  --ink-soft: #33414c;
-  --muted: #56636d;
-  --paper: #fafaf7;
+  --ink: #172a30;
+  --ink-soft: #33474d;
+  --muted: #53656a;
+  --paper: #f8faf9;
   --surface: #ffffff;
-  --surface-alt: #f1f0ea;
-  --line: #dcdad1;
-  --line-strong: #c4c1b5;
-  --accent: #1c6656;
-  --accent-strong: #134d40;
-  --accent-soft: #e3eee9;
+  --surface-alt: #edf3f2;
+  --line: #d8e2e0;
+  --line-strong: #b9c9c6;
+  --accent: #1d6f78;
+  --accent-strong: #14545c;
+  --accent-soft: #e1f0f1;
+  --brand-teal: #52a6b2;
+  --brand-lime: #cbd334;
+  --brand-slate: #565655;
   --on-accent: #ffffff;
   --notice-bg: #fbf3de;
   --notice-line: #e6cf8f;
@@ -51,7 +55,7 @@
   --radius-lg: 12px;
   --container: 1200px;
   --header-h: 4.25rem;
-  --shadow: 0 1px 2px rgb(20 33 43 / 0.06), 0 4px 16px rgb(20 33 43 / 0.06);
+  --shadow: 0 1px 2px rgb(23 42 48 / 0.06), 0 4px 16px rgb(23 42 48 / 0.07);
 }
 
 /* ---------- Reset & base ---------- */
@@ -276,7 +280,7 @@ ol {
   background: currentColor;
 }
 .section--dark .eyebrow {
-  color: #8fd1bd;
+  color: #d3e27c;
 }
 
 .lead {
@@ -400,7 +404,7 @@ a:hover .arrow,
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(250 250 247 / 0.92);
+  background: rgb(248 250 249 / 0.92);
   backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -411,46 +415,30 @@ a:hover .arrow,
   gap: var(--space-5);
   min-height: var(--header-h);
 }
-.wordmark {
+.logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  color: var(--ink);
+  gap: 0.6rem;
   text-decoration: none;
-  font-weight: 750;
-  font-size: 1.45rem;
-  letter-spacing: -0.04em;
+  border-radius: var(--radius);
 }
-.wordmark:hover {
-  color: var(--ink);
+.logo__mark {
+  width: 2.5rem;
+  height: 2.5rem;
 }
-.wordmark__mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 7px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 0.95rem;
-  letter-spacing: -0.02em;
+.logo__wordmark {
+  width: auto;
+  height: 1.3rem;
 }
-.wordmark__mark span {
-  color: #8fd1bd;
-}
-.wordmark--light {
-  color: #fff;
-}
-.wordmark--light:hover {
-  color: #fff;
-}
-.wordmark--light .wordmark__mark {
+.logo--plate {
+  padding: 0.55rem 0.9rem;
   background: #fff;
-  color: var(--ink);
+  border-radius: var(--radius-lg);
 }
-.wordmark--light .wordmark__mark span {
-  color: var(--accent);
+@media (max-width: 380px) {
+  .logo__wordmark {
+    height: 1.1rem;
+  }
 }
 
 .primary-nav ul {
@@ -629,7 +617,7 @@ a:hover .arrow,
   padding-block: clamp(2.75rem, 6vw, 5rem) clamp(2.25rem, 5vw, 3.75rem);
   border-bottom: 1px solid var(--line);
   background:
-    linear-gradient(to right, rgb(28 102 86 / 0.06), transparent 60%),
+    linear-gradient(105deg, rgb(82 166 178 / 0.12), rgb(203 211 52 / 0.06) 45%, transparent 70%),
     var(--paper);
 }
 .page-header h1 {
@@ -743,7 +731,7 @@ a:hover .arrow,
   padding: var(--space-4) 0 0;
 }
 .section--dark .card--flat {
-  border-top-color: #8fd1bd;
+  border-top-color: #d3e27c;
 }
 
 /* ---------- Badges & notices ---------- */
@@ -764,7 +752,7 @@ a:hover .arrow,
 }
 .badge--accent {
   background: var(--accent-soft);
-  border-color: #c3dcd2;
+  border-color: #b8dadd;
   color: var(--accent-strong);
 }
 .badge--sample {
@@ -798,7 +786,7 @@ a:hover .arrow,
   margin-top: 0.15rem;
 }
 .notice--info {
-  border-color: #c3dcd2;
+  border-color: #b8dadd;
   background: var(--accent-soft);
   color: var(--accent-strong);
 }
@@ -858,8 +846,8 @@ a:hover .arrow,
   border: 1px dashed var(--line-strong);
   background-color: var(--surface-alt);
   background-image:
-    linear-gradient(rgb(20 33 43 / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(20 33 43 / 0.045) 1px, transparent 1px);
+    linear-gradient(rgb(23 42 48 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(23 42 48 / 0.045) 1px, transparent 1px);
   background-size: 20px 20px;
   color: var(--muted);
   text-align: center;
@@ -1293,4 +1281,159 @@ a:hover .arrow,
   .skip-link {
     display: none;
   }
+}
+
+/* ---------- Address & map ---------- */
+.address {
+  display: grid;
+  gap: 0.1rem;
+  font-style: normal;
+}
+.footer-label {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+.map-card {
+  display: grid;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+@media (min-width: 900px) {
+  .map-card {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+}
+.map-card__frame {
+  position: relative;
+  min-height: 320px;
+  background: var(--surface-alt);
+}
+.map-card__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.map-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.map-card__label {
+  font-weight: 650;
+  font-size: var(--step-2);
+  letter-spacing: -0.01em;
+}
+.map-card .address {
+  color: var(--ink-soft);
+}
+
+/* ---------- About ---------- */
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.tag-list .badge {
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+}
+.statement {
+  margin-top: var(--space-3);
+  font-size: var(--step-2);
+  line-height: 1.45;
+  color: #fff !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.facts > div {
+  grid-template-columns: minmax(9rem, 16rem) 1fr;
+}
+@media (max-width: 560px) {
+  .spec-list > div,
+  .facts > div {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+}
+
+/* ---------- Directors ---------- */
+.directors {
+  display: grid;
+  gap: var(--space-5);
+}
+@media (min-width: 900px) {
+  .directors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.director {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--brand-teal);
+  border-radius: var(--radius-lg);
+}
+.director__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.director__avatar,
+.director__photo {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+}
+.director__photo {
+  object-fit: cover;
+}
+.director__avatar {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--brand-lime), var(--brand-teal));
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+}
+.director h3 {
+  font-size: var(--step-2);
+}
+.director__role {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.director__message {
+  margin: 0;
+}
+.director__message blockquote {
+  margin: 0;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--line);
+  display: grid;
+  gap: var(--space-3);
+  color: var(--ink-soft);
+}
+.director__title {
+  font-weight: 650;
+  color: var(--ink);
+  font-size: var(--step-1);
 }

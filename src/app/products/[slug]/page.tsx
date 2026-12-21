@@ -101,8 +101,8 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
               </Link>
             </div>
 
-            <Notice tone="info" title="Availability is confirmed by BX">
-              Listing a product here does not confirm availability, pricing or supply terms. BX confirms these directly in response to
+            <Notice tone="info" title="Availability is confirmed by MedihubX">
+              Listing a product here does not confirm availability, pricing or supply terms. MedihubX confirms these directly in response to
               your inquiry. This information is not medical advice and does not indicate suitability for any particular use.
             </Notice>
           </div>

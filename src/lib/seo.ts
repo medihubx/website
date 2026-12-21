@@ -31,5 +31,5 @@ export function pageMetadata({ title, description, path, type = "website", publi
 }
 
 export function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat("en", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
+  return new Intl.DateTimeFormat("en-IN", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
 }
