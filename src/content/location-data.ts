@@ -43,6 +43,18 @@ export const locationData: ServiceLocation[] = [
       "Buyers here range from pharmacies placing frequent top-up orders to hospitals and nursing homes with planned monthly requirements. MedihubX records each order in its own web-based application, so stock, allocation and dispatch are coordinated from one place.",
     ],
     summary: "Our home market. Office in Kasarwadi, Pimpri-Chinchwad, with orders coordinated locally.",
+    image: {
+      src: "/images/areas/pune-pimpri-chinchwad-aerial.webp",
+      alt: "Aerial view of residential buildings in Undri, Pune",
+      position: "center 45%",
+      credit: {
+        caption: "Undri, Pune",
+        author: "Zoshua Colah",
+        href: "https://unsplash.com/photos/RrW14fURYYY",
+        license: "Unsplash License",
+        licenseHref: "https://unsplash.com/license",
+      },
+    },
     facts: [
       { label: "District", value: "Pune district. Pimpri-Chinchwad is a municipal corporation within it.", source: SRC.districts },
       { label: "Revenue division", value: "Pune division", source: SRC.districts },
@@ -110,6 +122,18 @@ export const locationData: ServiceLocation[] = [
       "The district is part of the Nashik revenue division. For buyers here, MedihubX coordinates orders from Pune and agrees dispatch arrangements for each order, rather than promising fixed delivery schedules.",
     ],
     summary: "Formerly Ahmednagar. Nashik division, with supply coordinated from Pune.",
+    image: {
+      src: "/images/areas/ahilyanagar-historic-tomb.webp",
+      alt: "Historic octagonal stone monument near Ahilyanagar at sunset",
+      position: "center 40%",
+      credit: {
+        caption: "Historic monument, Ahilyanagar",
+        author: "Rahul Anand",
+        href: "https://unsplash.com/photos/rK70RElqjos",
+        license: "Unsplash License",
+        licenseHref: "https://unsplash.com/license",
+      },
+    },
     facts: [
       { label: "District", value: "Ahilyanagar (formerly Ahmednagar)", source: SRC.districts },
       { label: "Revenue division", value: "Nashik division", source: SRC.districts },
@@ -168,6 +192,18 @@ export const locationData: ServiceLocation[] = [
       "Public healthcare in the district runs well beyond the city: the District Civil Surgeon's network includes rural and sub-district hospitals across Nashik district. MedihubX works with buyers who want one organised partner for regular and planned requirements.",
     ],
     summary: "Nashik division headquarters and home of MUHS. Planned and regular supply from Pune.",
+    image: {
+      src: "/images/areas/nashik-godavari-ghats.webp",
+      alt: "Ghats and temples along the Godavari river in Nashik",
+      position: "center 55%",
+      credit: {
+        caption: "Godavari ghats, Nashik",
+        author: "Rishu Bhosale",
+        href: "https://unsplash.com/photos/LO0KOsgTEA0",
+        license: "Unsplash License",
+        licenseHref: "https://unsplash.com/license",
+      },
+    },
     facts: [
       { label: "District", value: "Nashik", source: SRC.districts },
       { label: "Revenue division", value: "Nashik division (headquarters)", source: SRC.districts },
@@ -234,6 +270,18 @@ export const locationData: ServiceLocation[] = [
       "For buyers in smaller towns, regular planned orders are usually easier to coordinate than frequent small ones. Tell us how often you order and we will confirm what is practical for your location.",
     ],
     summary: "Neighbouring Khandesh districts in the Nashik division, served through planned orders.",
+    image: {
+      src: "/images/areas/dhule-hill-fort.webp",
+      alt: "Stone fort walls on a green hilltop in Dhule district",
+      position: "center 40%",
+      credit: {
+        caption: "Hill fort, Dhule district",
+        author: "Amey More",
+        href: "https://unsplash.com/photos/QOs1b4G4s2o",
+        license: "Unsplash License",
+        licenseHref: "https://unsplash.com/license",
+      },
+    },
     facts: [
       { label: "Districts", value: "Dhule and Nandurbar", source: SRC.districts },
       { label: "Revenue division", value: "Nashik division", source: SRC.districts },
@@ -295,6 +343,18 @@ export const locationData: ServiceLocation[] = [
       "Buyers in Jalgaon often call their suppliers \"medical agencies\". MedihubX works as a wholesale supplier in the same way, confirming items, documents and terms before supply, and records orders and stock in its own web-based application.",
     ],
     summary: "Easternmost focus market in Khandesh. Wholesale supply coordinated from Pune.",
+    image: {
+      src: "/images/areas/jalgaon-railway-line.webp",
+      alt: "Electrified railway line near Jalgaon",
+      position: "center 60%",
+      credit: {
+        caption: "Railway line at Jalgaon",
+        author: "abhiriksh",
+        href: "https://commons.wikimedia.org/wiki/File:Railway_track_at_Jalgaon_2.jpg",
+        license: "CC BY-SA 3.0",
+        licenseHref: "https://creativecommons.org/licenses/by-sa/3.0/",
+      },
+    },
     facts: [
       { label: "District", value: "Jalgaon", source: SRC.districts },
       { label: "Revenue division", value: "Nashik division", source: SRC.districts },
@@ -356,6 +416,18 @@ export const locationData: ServiceLocation[] = [
       "Buyers who need surgical items as well as medicines can raise both in one inquiry. MedihubX coordinates pharmaceutical and medical-surgical supply together.",
     ],
     summary: "Southernmost focus market. Medicines and surgical supplies coordinated together.",
+    image: {
+      src: "/images/areas/kolhapur-palace-clock-tower.webp",
+      alt: "Historic stone palace with a clock tower in Kolhapur",
+      position: "center 35%",
+      credit: {
+        caption: "Historic palace, Kolhapur",
+        author: "Sanket Patil",
+        href: "https://unsplash.com/photos/9k_9hT_zcUQ",
+        license: "Unsplash License",
+        licenseHref: "https://unsplash.com/license",
+      },
+    },
     facts: [
       { label: "District", value: "Kolhapur", source: SRC.districts },
       { label: "Revenue division", value: "Pune division", source: SRC.districts },
@@ -407,6 +479,18 @@ export const locationData: ServiceLocation[] = [
       "Many buyers in Satara district are in towns rather than the district headquarters. Include your town in your inquiry so we can confirm what is practical.",
     ],
     summary: "Between Pune and Kolhapur. Supply to district towns confirmed per inquiry.",
+    image: {
+      src: "/images/areas/satara-hillside-wildflowers.webp",
+      alt: "Yellow wildflowers on a hillside overlooking green valleys in Satara district",
+      position: "center 60%",
+      credit: {
+        caption: "Hillside near Satara",
+        author: "Prathamesh More",
+        href: "https://unsplash.com/photos/g4qRTpSp2Wc",
+        license: "Unsplash License",
+        licenseHref: "https://unsplash.com/license",
+      },
+    },
     facts: [
       { label: "District", value: "Satara", source: SRC.districts },
       { label: "Revenue division", value: "Pune division", source: SRC.districts },
@@ -463,6 +547,18 @@ export const locationData: ServiceLocation[] = [
       "Hospitals and pharmacies here buy across medicines, consumables and surgical goods. MedihubX records each requirement in its web-based application so supply can be coordinated against it.",
     ],
     summary: "Sangli and Miraj, with medicines, consumables and surgical goods coordinated together.",
+    image: {
+      src: "/images/areas/sangli-ganpati-temple.webp",
+      alt: "Entrance of the Ganpati temple in Sangli",
+      position: "center 45%",
+      credit: {
+        caption: "Ganpati temple, Sangli",
+        author: "Dhondudagde",
+        href: "https://commons.wikimedia.org/wiki/File:%E0%A4%97%E0%A4%A3%E0%A4%AA%E0%A4%A4%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%B8%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A4%B2%E0%A5%80%E0%A5%A8.jpg",
+        license: "CC0 (public domain)",
+        licenseHref: "https://creativecommons.org/publicdomain/zero/1.0/",
+      },
+    },
     facts: [
       { label: "District", value: "Sangli (including Miraj)", source: SRC.districts },
       { label: "Revenue division", value: "Pune division", source: SRC.districts },

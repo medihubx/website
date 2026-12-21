@@ -7,6 +7,19 @@ export interface BannerImage {
   src: string;
   /** CSS object-position for art direction, e.g. "center 40%". */
   position?: string;
+  /** Photo credit shown in the banner corner (required for some licences, e.g. CC BY-SA). */
+  credit?: PhotoCredit;
+}
+
+export interface PhotoCredit {
+  /** What the photo shows, e.g. "Godavari ghats, Nashik". */
+  caption: string;
+  author: string;
+  /** Source page of the photo. */
+  href: string;
+  /** Licence name, e.g. "Unsplash License" or "CC BY-SA 3.0". */
+  license: string;
+  licenseHref?: string;
 }
 
 interface PageHeaderProps {
@@ -53,6 +66,22 @@ export function PageHeader({ eyebrow, title, lead, breadcrumbs, actions, note, i
         {note && <div style={{ marginTop: "1rem" }}>{note}</div>}
         {actions && <div className="btn-row">{actions}</div>}
       </div>
+      {image?.credit && (
+        <p className="page-header__credit">
+          {image.credit.caption}. Photo:{" "}
+          <a href={image.credit.href} target="_blank" rel="noopener noreferrer">
+            {image.credit.author}
+          </a>
+          ,{" "}
+          {image.credit.licenseHref ? (
+            <a href={image.credit.licenseHref} target="_blank" rel="noopener noreferrer">
+              {image.credit.license}
+            </a>
+          ) : (
+            image.credit.license
+          )}
+        </p>
+      )}
     </div>
   );
 }

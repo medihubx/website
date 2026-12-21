@@ -27,6 +27,8 @@ export interface ContactDetails {
   phone?: string;
   /** Second phone number (display format), shown alongside the main one. */
   phone2?: string;
+  /** WhatsApp Business number (display format) for click-to-chat. */
+  whatsapp?: string;
   businessHours?: string;
 }
 
@@ -106,6 +108,8 @@ export const siteConfig = {
     /** Display format. The tel: link is derived from it. */
     phone: publicEnv(process.env.NEXT_PUBLIC_COMPANY_PHONE) ?? "+91 70406 36354",
     phone2: publicEnv(process.env.NEXT_PUBLIC_COMPANY_PHONE_2) ?? "+91 94200 05362",
+    /** Click-to-chat number. Must be a WhatsApp (Business) number that someone monitors. */
+    whatsapp: publicEnv(process.env.NEXT_PUBLIC_COMPANY_WHATSAPP) ?? "+91 94200 05362",
     businessHours: undefined,
   } satisfies ContactDetails as ContactDetails,
 
@@ -123,6 +127,14 @@ export const siteConfig = {
 /** tel: link value, e.g. "+91 70406 36354" -> "tel:+917040636354". */
 export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}
+
+/** Default first message for WhatsApp chats started from the website. */
+export const whatsappGreeting = "Hello MedihubX, I would like to discuss a supply requirement.";
+
+/** wa.me click-to-chat link, e.g. "+91 94200 05362" -> "https://wa.me/919420005362?text=…". */
+export function whatsappHref(number: string, text: string = whatsappGreeting): string {
+  return `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
 
 /** All configured phone numbers, main number first. */

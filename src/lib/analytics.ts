@@ -14,7 +14,11 @@ export type AnalyticsEvent =
   /** Visitor clicked a main call-to-action button. */
   | "click_cta"
   /** Visitor opened the product inquiry from a product page. */
-  | "product_inquiry";
+  | "product_inquiry"
+  /** Visitor opened a WhatsApp chat. */
+  | "click_whatsapp"
+  /** Visitor opened the quick enquiry form. */
+  | "open_lead_form";
 
 type Params = Record<string, string | number | boolean | undefined>;
 

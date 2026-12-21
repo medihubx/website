@@ -63,6 +63,8 @@ Work through this list before and just after the site goes live at https://medih
    - `click_phone`, `click_email`: tap on a phone number or the email address
    - `click_cta`: main call-to-action buttons
    - `product_inquiry`: "Inquire" from a product page
+   - `click_whatsapp`: WhatsApp button (floating, mobile bar, pop-up)
+   - `open_lead_form`: "Get a Quote" / "Enquire Now" pop-up opened (the lead itself is `generate_lead`)
 7. In GA4, mark `generate_lead` as a **key event** (conversion).
 8. Link GA4 to Search Console (**Admin → Product links**).
 9. Update the privacy policy to describe analytics before turning it on. India's DPDP Rules were notified on 14 Nov 2025, and most consent and notice duties apply from around May 2027. The consent banner already follows that approach.

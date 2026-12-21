@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { serverEnv } from "@/config/env";
+import { inquirySubmissionEnabled, serverEnv } from "@/config/env";
 import { siteUrl } from "@/config/public-env";
 import { siteConfig } from "@/config/site";
 import { Analytics } from "@/components/Analytics";
 import { BackToTop } from "@/components/BackToTop";
+import { FloatingActions } from "@/components/FloatingActions";
+import { LeadDialog } from "@/components/LeadDialog";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -59,6 +61,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <SiteFooter />
         <BackToTop />
+        <FloatingActions />
+        <LeadDialog submissionEnabled={inquirySubmissionEnabled} />
         <Analytics />
       </body>
     </html>

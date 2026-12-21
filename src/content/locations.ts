@@ -1,3 +1,4 @@
+import type { BannerImage } from "@/components/PageHeader";
 import type { Faq } from "@/content/faqs";
 import { locationData } from "@/content/location-data";
 
@@ -57,6 +58,8 @@ export interface ServiceLocation {
   context: string[];
   /** Short line shown on cards and the hub page. */
   summary: string;
+  /** Local photo: page banner and hub card. Must be a real photo of the place, with its credit. */
+  image: BannerImage & { alt: string; credit: NonNullable<BannerImage["credit"]> };
   /** Verified local facts with sources. */
   facts: SourcedFact[];
   /** How the four MedihubX solution areas apply to buyers here (one line each, unique per city). */
@@ -74,6 +77,19 @@ export interface MapPoint {
 }
 
 export const OFFICE_LOCATION = "pune-pimpri-chinchwad";
+
+/** Banner photo for the /service-areas hub. */
+export const serviceAreasHubImage: BannerImage = {
+  src: "/images/areas/maharashtra-sahyadri-mountains.webp",
+  position: "center 55%",
+  credit: {
+    caption: "Sahyadri (Western Ghats), Maharashtra",
+    author: "Dnyanesh Baravkar",
+    href: "https://unsplash.com/photos/4-IlbZOpJYQ",
+    license: "Unsplash License",
+    licenseHref: "https://unsplash.com/license",
+  },
+};
 
 export const serviceLocations: ServiceLocation[] = locationData;
 

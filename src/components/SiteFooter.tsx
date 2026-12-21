@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ConsentSettingsLink } from "@/components/Analytics";
 import { gaMeasurementId } from "@/config/public-env";
 import { locationHref, serviceLocations } from "@/content/locations";
-import { footerNavigation, mapLinks, phoneNumbers, primaryCta, secondaryCta, siteConfig, telHref } from "@/config/site";
+import { footerNavigation, mapLinks, phoneNumbers, primaryCta, secondaryCta, siteConfig, telHref, whatsappHref } from "@/config/site";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
@@ -95,6 +96,16 @@ export function SiteFooter() {
                       </a>
                     ))}
                   </span>
+                </li>
+              )}
+              {contact.whatsapp && (
+                <li>
+                  <span className="ftr__icon" aria-hidden="true">
+                    <WhatsAppIcon size={16} />
+                  </span>
+                  <a href={whatsappHref(contact.whatsapp)} target="_blank" rel="noopener noreferrer">
+                    WhatsApp {contact.whatsapp}
+                  </a>
                 </li>
               )}
               {contact.email && (

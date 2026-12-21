@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { mapLinks, navigation, phoneNumbers, primaryCta, secondaryCta, siteConfig, telHref, type NavItem } from "@/config/site";
+import { mapLinks, navigation, phoneNumbers, primaryCta, siteConfig, telHref, type NavItem } from "@/config/site";
 import { Icon } from "./Icon";
+import { openLeadForm } from "./LeadDialog";
 import { Logo } from "./Logo";
 
 function isActive(pathname: string, item: NavItem) {
@@ -243,12 +244,12 @@ export function SiteHeader() {
             <Link href="/contact" className="btn btn--ghost hdr-actions__contact" aria-current={pathname === "/contact" ? "page" : undefined}>
               Contact Us
             </Link>
-            <Link href={primaryCta.href} className="btn btn--primary hdr-actions__cta">
-              <span className="lbl-full">{primaryCta.label}</span>
+            <button type="button" className="btn btn--primary hdr-actions__cta" onClick={() => openLeadForm({ source: "header" })}>
+              <span className="lbl-full">Get a Quote</span>
               <span className="lbl-short" aria-hidden="true">
-                {primaryCta.shortLabel}
+                Get a Quote
               </span>
-            </Link>
+            </button>
             {contact.phone && (
               <a href={telHref(contact.phone)} className="hdr-icon-btn hdr-icon-btn--call" aria-label={`Call MedihubX on ${contact.phone}`}>
                 <Icon name="phone" size={18} />
@@ -333,11 +334,18 @@ export function SiteHeader() {
 
         <div className="drawer__foot">
           <div className="drawer__actions">
-            <Link href={primaryCta.href} className="btn btn--primary">
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={() => {
+                closeDrawer();
+                openLeadForm({ source: "mobile-menu" });
+              }}
+            >
+              Get a Quote
+            </button>
+            <Link href={primaryCta.href} className="btn btn--ghost">
               {primaryCta.label}
-            </Link>
-            <Link href={secondaryCta.href} className="btn btn--ghost">
-              {secondaryCta.label}
             </Link>
           </div>
           <ul className="drawer__contact">

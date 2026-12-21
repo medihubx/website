@@ -101,6 +101,7 @@ See `.env.example` for the full annotated list. None are required for local demo
 | `NEXT_PUBLIC_COMPANY_EMAIL` | `info@medihubx.com` | Optional override of the public email |
 | `NEXT_PUBLIC_COMPANY_PHONE` | `+91 70406 36354` | Optional override of the main phone number |
 | `NEXT_PUBLIC_COMPANY_PHONE_2` | `+91 94200 05362` | Optional override of the second phone number |
+| `NEXT_PUBLIC_COMPANY_WHATSAPP` | `+91 94200 05362` | WhatsApp click-to-chat number: floating button, mobile action bar, "Get a Quote" pop-up, footer and Contact page |
 | `ALLOW_INDEXING` | `false` | When not `true`, `robots.txt` disallows everything and pages send `noindex`. |
 | `GOOGLE_SITE_VERIFICATION` | — | Google Search Console HTML-tag token (only the `content` value). |
 | `BING_SITE_VERIFICATION` | — | Bing Webmaster Tools `msvalidate.01` token. |
@@ -168,6 +169,8 @@ Notes:
 
 The Contact page (`/contact`) and Supply Partners page (`/partners`) share one accessible form (`src/components/InquiryForm.tsx`). Its fields are full name, organization name, business email, contact number (optional), **organization type**, **inquiry category**, product or service of interest, message, and a privacy consent checkbox. The validation rules in `src/lib/inquiry.ts` run identically in the browser and on the server.
 
+- **Quick enquiry pop-up ("Get a Quote"):** `src/components/LeadDialog.tsx`, opened from the header button, the mobile menu, the "Enquire Now" tab on the right edge and the mobile action bar. It uses the same form in a compact layout (no "interest" field; contact number required so the team can call back) and posts to the same endpoint, so leads arrive in the same inbox. Any client component can open it with `openLeadForm({ source: "…" })`.
+- **WhatsApp:** `src/components/FloatingActions.tsx` shows a floating WhatsApp button and "Enquire Now" tab on desktop and a Call / WhatsApp / Enquire bar on phones. Chats open `https://wa.me/919420005362` with a short greeting; change the number with `NEXT_PUBLIC_COMPANY_WHATSAPP` or in `src/config/site.ts`.
 - **Organization types:** Hospital, Pharmacy, Healthcare institution, Pharmaceutical distributor, Manufacturer/supplier, Other.
 - **Inquiry categories:** Pharmaceutical supply, Medical supplies, Hospital procurement, Pharmacy supply, Warehouse/inventory solutions, Technology platform, Supply partnership, General inquiry.
 - **Where it posts:** `NEXT_PUBLIC_INQUIRY_ENDPOINT` if set (Hostinger: `/inquiry.php`, which emails `info@medihubx.com`; see [DEPLOY-HOSTINGER.md](DEPLOY-HOSTINGER.md)), otherwise the Node route `/api/inquiry`.

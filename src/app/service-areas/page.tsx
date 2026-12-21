@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { FaqSection } from "@/components/FaqSection";
 import { Icon } from "@/components/Icon";
@@ -6,7 +7,7 @@ import { MaharashtraMap } from "@/components/MaharashtraMap";
 import { Notice } from "@/components/Notice";
 import { PageHeader } from "@/components/PageHeader";
 import { siteConfig } from "@/config/site";
-import { locationHref, regions, serviceLocations, type RegionKey } from "@/content/locations";
+import { locationHref, regions, serviceAreasHubImage, serviceLocations, type RegionKey } from "@/content/locations";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -14,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "MedihubX coordinates medicine and medical supply for hospitals and pharmacies in Pune, Nashik, Kolhapur, Jalgaon and other Maharashtra markets from Pune.",
   path: "/service-areas",
+  image: { src: serviceAreasHubImage.src, alt: "Sahyadri (Western Ghats) mountains in Maharashtra" },
 });
 
 export default function ServiceAreasPage() {
@@ -30,7 +32,7 @@ export default function ServiceAreasPage() {
         title="Pharmaceutical distribution across Maharashtra"
         lead={`From our office in Pimpri-Chinchwad, Pune, ${siteConfig.name} works with hospitals, pharmacies and healthcare institutions in ten focus markets across Western and North Maharashtra.`}
         breadcrumbs={[{ label: "Service areas" }]}
-        pattern
+        image={serviceAreasHubImage}
         actions={
           <Link href="/contact?type=general" className="btn btn--primary">
             Send a supply inquiry <Icon name="arrow" className="arrow" />
@@ -80,9 +82,12 @@ export default function ServiceAreasPage() {
               <h2 id={`region-${g.key}`}>{g.name}</h2>
               <p className="lead">{g.summary}</p>
             </div>
-            <ul className="grid grid--3" style={{ listStyle: "none" }}>
+            <ul className="grid grid--4 loc-grid" style={{ listStyle: "none" }}>
               {g.items.map((l) => (
                 <li key={l.slug} className="card loc-card">
+                  <div className="loc-card__media">
+                    <Image src={l.image.src} alt={l.image.alt} fill sizes="(min-width: 960px) 25vw, (min-width: 640px) 50vw, 100vw" />
+                  </div>
                   <p className="loc-card__eyebrow">
                     <Icon name="pin" size={14} /> {l.division} division
                   </p>

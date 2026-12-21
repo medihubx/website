@@ -29,6 +29,8 @@ interface InquiryFormProps {
   contactEmail?: string;
   submitLabel?: string;
   interestLabel?: string;
+  /** Quick enquiry layout (pop-up): no "interest" field, phone required, shorter notices. */
+  compact?: boolean;
 }
 
 type Status =
@@ -58,7 +60,14 @@ export function InquiryForm({
   contactEmail,
   submitLabel = "Send inquiry",
   interestLabel = fieldLabels.interest,
+  compact = false,
 }: InquiryFormProps) {
+  // The quick enquiry form needs a number to call back on; the full forms keep it optional.
+  const validate = (v: InquiryInput): InquiryErrors => {
+    const e = validateInquiry(v);
+    if (compact && !e.phone && !v.phone.trim()) e.phone = "Enter a contact number so our team can call you back.";
+    return inquiryFieldOrder.reduce<InquiryErrors>((acc, f) => (e[f] ? { ...acc, [f]: e[f] } : acc), {});
+  };
   const uid = useId();
   const id = (f: string) => `${uid}-${f}`;
   const [values, setValues] = useState<InquiryInput>({
@@ -82,7 +91,7 @@ export function InquiryForm({
     const next = { ...values, [key]: value };
     setValues(next);
     // After the first submit attempt, re-validate as the user corrects fields.
-    if (attempted) setErrors(validateInquiry(next));
+    if (attempted) setErrors(validate(next));
     if (status.kind === "demo" || status.kind === "error") setStatus({ kind: "idle" });
   }
 
@@ -93,7 +102,7 @@ export function InquiryForm({
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setAttempted(true);
-    const found = validateInquiry(values);
+    const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length > 0) {
       setStatus({ kind: "idle" });
@@ -170,7 +179,12 @@ export function InquiryForm({
 
   return (
     <form className="form" noValidate onSubmit={onSubmit} aria-busy={submitting} aria-describedby={!submissionEnabled ? id("demo") : undefined}>
-      {!submissionEnabled && (
+      {!submissionEnabled && compact && (
+        <p className="form-demo-note" id={id("demo")}>
+          <Icon name="alert" size={14} /> Demo mode: this form is not connected yet, so nothing is sent. Please call or WhatsApp us instead.
+        </p>
+      )}
+      {!submissionEnabled && !compact && (
         <Notice title="Demo mode — inquiries are not being sent" id={id("demo")}>
           This website is not yet connected to a submission service, so this form cannot deliver messages to MedihubX.
           {contactEmail ? (
@@ -255,14 +269,17 @@ export function InquiryForm({
 
         <div className={fieldClass("phone")}>
           <label htmlFor={id("phone")}>
-            {fieldLabels.phone} <span className="optional">(optional)</span>
+            {fieldLabels.phone} {!compact && <span className="optional">(optional)</span>}
           </label>
           <input
             id={id("phone")}
             className="input"
             type="tel"
             name="phone"
+            inputMode="tel"
             autoComplete="tel"
+            required={compact}
+            aria-required={compact || undefined}
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={describedBy("phone")}
             value={values.phone}
@@ -317,6 +334,7 @@ export function InquiryForm({
           {fieldError("inquiryType")}
         </div>
 
+        {!compact && (
         <div className={fieldClass("interest", "span-2")}>
           <label htmlFor={id("interest")}>
             {interestLabel} <span className="optional">(optional)</span>
@@ -335,6 +353,7 @@ export function InquiryForm({
           </p>
           {fieldError("interest")}
         </div>
+        )}
 
         <div className={fieldClass("message", "span-2")}>
           <label htmlFor={id("message")}>{fieldLabels.message}</label>
@@ -350,7 +369,9 @@ export function InquiryForm({
             onChange={(e) => update("message", e.target.value)}
           />
           <p className="hint" id={id("message-hint")}>
-            Include quantities, specifications, systems or timelines if relevant. Please do not include patient information.
+            {compact
+              ? "Products, quantities and delivery location. Please do not include patient information."
+              : "Include quantities, specifications, systems or timelines if relevant. Please do not include patient information."}
           </p>
           {fieldError("message")}
         </div>

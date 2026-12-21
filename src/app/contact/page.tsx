@@ -5,7 +5,8 @@ import { OfficeMap } from "@/components/OfficeMap";
 import { ServiceAreaStrip } from "@/components/ServiceAreaStrip";
 import { PageHeader } from "@/components/PageHeader";
 import { inquirySubmissionEnabled } from "@/config/env";
-import { mapLinks, phoneNumbers, siteConfig, telHref } from "@/config/site";
+import { mapLinks, phoneNumbers, siteConfig, telHref, whatsappHref } from "@/config/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { contactCopy, homeCopy } from "@/content/pages";
 import { pageMetadata } from "@/lib/seo";
 
@@ -46,6 +47,11 @@ export default function ContactPage() {
                   </a>
                 ))}
                 {contact.businessHours && <p className="small muted">{contact.businessHours}</p>}
+                {contact.whatsapp && (
+                  <a className="contact-card__wa" href={whatsappHref(contact.whatsapp)} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon size={18} /> Chat on WhatsApp
+                  </a>
+                )}
               </li>
             )}
             {contact.email && (

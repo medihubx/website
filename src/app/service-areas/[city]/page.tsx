@@ -20,7 +20,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/service-areas/[city]">): Promise<Metadata> {
   const loc = getLocation((await params).city);
   if (!loc) return {};
-  return pageMetadata({ title: loc.seo.title, description: loc.seo.description, path: locationHref(loc.slug) });
+  return pageMetadata({
+    title: loc.seo.title,
+    description: loc.seo.description,
+    path: locationHref(loc.slug),
+    image: { src: loc.image.src, alt: loc.image.alt },
+  });
 }
 
 const focusCards: { key: "pharma" | "medical" | "hospitals" | "warehouse"; title: string; href: string; icon: IconName }[] = [
@@ -48,14 +53,14 @@ export default async function LocationPage({ params }: PageProps<"/service-areas
         title={loc.title}
         lead={loc.lead}
         breadcrumbs={[{ label: "Service areas", href: "/service-areas" }, { label: loc.name }]}
-        pattern
+        image={loc.image}
         actions={
           <>
             <Link href={inquiryHref} className="btn btn--primary">
               Request a quote for {loc.name} <Icon name="arrow" className="arrow" />
             </Link>
             {phone && (
-              <a href={telHref(phone)} className="btn">
+              <a href={telHref(phone)} className="btn btn--on-dark">
                 <Icon name="phone" size={16} /> {phone}
               </a>
             )}

@@ -103,6 +103,24 @@ path in `src/content/solutions.ts` or the page that uses it.
 Photos were rejected if they showed real drug brand names, product logos or
 identifiable patients, or if they were in portrait orientation. A delivery-van photo was rejected because it showed retailer logos. The site uses no photo that implies MedihubX operates its own delivery fleet.
 
+## Service-area photos (`areas/`, added 22 Dec 2026)
+
+Real photographs of each place (no stock "people" photos), used as the banner of the matching `/service-areas` page. Each city photo also appears as the thumbnail of that city's card on the `/service-areas` hub, which is the only intended repeat (like article cards on Insights). Every banner shows a photo credit in its corner; the CC BY-SA credit for Jalgaon is required by its licence.
+
+| File | Shows | Used on | Source | Licence |
+|---|---|---|---|---|
+| `areas/maharashtra-sahyadri-mountains.webp` | Sahyadri (Western Ghats) mountains | `/service-areas` banner | https://unsplash.com/photos/4-IlbZOpJYQ (Dnyanesh Baravkar) | Unsplash License |
+| `areas/pune-pimpri-chinchwad-aerial.webp` | Aerial view of Undri, Pune | Pune & Pimpri-Chinchwad page | https://unsplash.com/photos/RrW14fURYYY (Zoshua Colah) | Unsplash License |
+| `areas/ahilyanagar-historic-tomb.webp` | Historic octagonal monument, Ahmednagar | Ahilyanagar page | https://unsplash.com/photos/rK70RElqjos (Rahul Anand) | Unsplash License |
+| `areas/nashik-godavari-ghats.webp` | Godavari ghats and temples, Nashik | Nashik page | https://unsplash.com/photos/LO0KOsgTEA0 (Rishu Bhosale) | Unsplash License |
+| `areas/dhule-hill-fort.webp` | Hill fort walls, Dhule | Dhule & Nandurbar page | https://unsplash.com/photos/QOs1b4G4s2o (Amey More) | Unsplash License |
+| `areas/jalgaon-railway-line.webp` | Railway line at Jalgaon | Jalgaon page | https://commons.wikimedia.org/wiki/File:Railway_track_at_Jalgaon_2.jpg (abhiriksh) | CC BY-SA 3.0, credit shown on page; the resized file is shared under the same licence |
+| `areas/kolhapur-palace-clock-tower.webp` | Historic palace with clock tower, Kolhapur | Kolhapur page | https://unsplash.com/photos/9k_9hT_zcUQ (Sanket Patil) | Unsplash License |
+| `areas/satara-hillside-wildflowers.webp` | Wildflowers on a hillside, Satara | Satara page | https://unsplash.com/photos/g4qRTpSp2Wc (Prathamesh More) | Unsplash License |
+| `areas/sangli-ganpati-temple.webp` | Ganpati temple entrance, Sangli | Sangli page | Wikimedia Commons, "गणपती मंदिर सांगली२.jpg" (Dhondudagde) | CC0 (public domain) |
+
+Locations were checked against each photo's own location data on Unsplash, or its Commons file page. Rejected: Pune Metro and Hinjewadi images from a marketing agency that require a backlink and appear AI-generated. Nandurbar has no suitable free photo; the Dhule & Nandurbar page uses the Dhule fort.
+
 ## Product photos (`products/`)
 
 Representative photos of each **product type**, used on the 13 sample catalog entries.
