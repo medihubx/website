@@ -39,6 +39,7 @@ This file is the complete brief for continuing work on this website in a new ses
 - The website must look like a B2B pharmaceutical distribution company, not an IT company, hospital or online pharmacy.
 - Photos: real, licensed (Unsplash License, CC0, CC BY/BY-SA with credit), no readable brand logos (blur or crop them), no AI-looking people presented as real, one unique photo per page slot. Record every photo in `SEO/IMAGE-ASSETS.md`. Never present stock people as MedihubX staff.
 - Director messages are drafts until each director approves their own.
+- Enquiry forms: Message is optional everywhere. "Get a Quote" pop-up requires only name, contact number, inquiry category and consent; the Contact/Partners forms also require organization, email and organization type. Rules live in `requiredFields()` (`src/lib/inquiry.ts`) and must match `hosting/hostinger/inquiry.php`.
 - Keep company facts in `src/config/site.ts` and content in `src/content/`.
 - After changes: run `npm run lint`, `npm run typecheck`, then `npm run build:hostinger`; check pages in the browser on desktop and mobile.
 - Commit to git only when the owner says so. Commit message ends with the co-author line used in earlier commits.

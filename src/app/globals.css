@@ -4697,3 +4697,9 @@ html.has-dialog {
     font-size: 0.8125rem;
   }
 }
+
+/* Quick enquiry: required fields first (name, contact number, what is needed). */
+.lead-dialog__form .field--name { order: -4; }
+.lead-dialog__form .field--phone { order: -3; }
+.lead-dialog__form .field--inquiryType { order: -2; }
+.lead-dialog__form .field--organization { order: -1; }

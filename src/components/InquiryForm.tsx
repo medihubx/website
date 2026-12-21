@@ -7,6 +7,7 @@ import { track } from "@/lib/analytics";
 import {
   emptyInquiry,
   inquiryFieldOrder,
+  requiredFields,
   inquiryTypes,
   validateInquiry,
   type InquiryErrors,
@@ -62,12 +63,12 @@ export function InquiryForm({
   interestLabel = fieldLabels.interest,
   compact = false,
 }: InquiryFormProps) {
-  // The quick enquiry form needs a number to call back on; the full forms keep it optional.
-  const validate = (v: InquiryInput): InquiryErrors => {
-    const e = validateInquiry(v);
-    if (compact && !e.phone && !v.phone.trim()) e.phone = "Enter a contact number so our team can call you back.";
-    return inquiryFieldOrder.reduce<InquiryErrors>((acc, f) => (e[f] ? { ...acc, [f]: e[f] } : acc), {});
-  };
+  const formType = compact ? "quick" : "full";
+  const required = new Set(requiredFields(formType));
+  const validate = (v: InquiryInput): InquiryErrors => validateInquiry({ ...v, formType });
+  /** Label suffix for fields the visitor may skip. */
+  const opt = (f: InquiryField) => (required.has(f) ? null : <span className="optional">(optional)</span>);
+  const req = (f: InquiryField) => (required.has(f) ? { required: true, "aria-required": true as const } : {});
   const uid = useId();
   const id = (f: string) => `${uid}-${f}`;
   const [values, setValues] = useState<InquiryInput>({
@@ -122,7 +123,7 @@ export function InquiryForm({
       const res = await fetch(inquiryEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, fillMs: Date.now() - startedAt.current }),
+        body: JSON.stringify({ ...values, formType, fillMs: Date.now() - startedAt.current }),
       });
       const data = (await res.json().catch(() => ({}))) as { message?: string; errors?: InquiryErrors; mode?: string };
       if (res.ok) {
@@ -153,7 +154,7 @@ export function InquiryForm({
   const describedBy = (f: InquiryField, hint?: boolean) =>
     [hint ? id(`${f}-hint`) : null, errors[f] ? id(`${f}-error`) : null].filter(Boolean).join(" ") || undefined;
 
-  const fieldClass = (f: InquiryField, extra = "") => `field${errors[f] ? " field--invalid" : ""}${extra ? ` ${extra}` : ""}`;
+  const fieldClass = (f: InquiryField, extra = "") => `field field--${f}${errors[f] ? " field--invalid" : ""}${extra ? ` ${extra}` : ""}`;
 
   const fieldError = (f: InquiryField) =>
     errors[f] ? (
@@ -215,14 +216,15 @@ export function InquiryForm({
 
       <div className="form-grid">
         <div className={fieldClass("name")}>
-          <label htmlFor={id("name")}>{fieldLabels.name}</label>
+          <label htmlFor={id("name")}>
+            {fieldLabels.name} {opt("name")}
+          </label>
           <input
             id={id("name")}
             className="input"
             name="name"
             autoComplete="name"
-            required
-            aria-required="true"
+            {...req("name")}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={describedBy("name")}
             value={values.name}
@@ -232,14 +234,15 @@ export function InquiryForm({
         </div>
 
         <div className={fieldClass("organization")}>
-          <label htmlFor={id("organization")}>{fieldLabels.organization}</label>
+          <label htmlFor={id("organization")}>
+            {fieldLabels.organization} {opt("organization")}
+          </label>
           <input
             id={id("organization")}
             className="input"
             name="organization"
             autoComplete="organization"
-            required
-            aria-required="true"
+            {...req("organization")}
             aria-invalid={Boolean(errors.organization)}
             aria-describedby={describedBy("organization")}
             value={values.organization}
@@ -249,7 +252,9 @@ export function InquiryForm({
         </div>
 
         <div className={fieldClass("email")}>
-          <label htmlFor={id("email")}>{fieldLabels.email}</label>
+          <label htmlFor={id("email")}>
+            {fieldLabels.email} {opt("email")}
+          </label>
           <input
             id={id("email")}
             className="input"
@@ -257,8 +262,7 @@ export function InquiryForm({
             name="email"
             inputMode="email"
             autoComplete="email"
-            required
-            aria-required="true"
+            {...req("email")}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={describedBy("email")}
             value={values.email}
@@ -269,7 +273,7 @@ export function InquiryForm({
 
         <div className={fieldClass("phone")}>
           <label htmlFor={id("phone")}>
-            {fieldLabels.phone} {!compact && <span className="optional">(optional)</span>}
+            {fieldLabels.phone} {opt("phone")}
           </label>
           <input
             id={id("phone")}
@@ -278,8 +282,7 @@ export function InquiryForm({
             name="phone"
             inputMode="tel"
             autoComplete="tel"
-            required={compact}
-            aria-required={compact || undefined}
+            {...req("phone")}
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={describedBy("phone")}
             value={values.phone}
@@ -289,13 +292,14 @@ export function InquiryForm({
         </div>
 
         <div className={fieldClass("organizationType")}>
-          <label htmlFor={id("organizationType")}>{fieldLabels.organizationType}</label>
+          <label htmlFor={id("organizationType")}>
+            {fieldLabels.organizationType} {opt("organizationType")}
+          </label>
           <select
             id={id("organizationType")}
             className="select"
             name="organizationType"
-            required
-            aria-required="true"
+            {...req("organizationType")}
             aria-invalid={Boolean(errors.organizationType)}
             aria-describedby={describedBy("organizationType")}
             value={values.organizationType}
@@ -312,13 +316,14 @@ export function InquiryForm({
         </div>
 
         <div className={fieldClass("inquiryType")}>
-          <label htmlFor={id("inquiryType")}>{fieldLabels.inquiryType}</label>
+          <label htmlFor={id("inquiryType")}>
+            {fieldLabels.inquiryType} {opt("inquiryType")}
+          </label>
           <select
             id={id("inquiryType")}
             className="select"
             name="inquiryType"
-            required
-            aria-required="true"
+            {...req("inquiryType")}
             aria-invalid={Boolean(errors.inquiryType)}
             aria-describedby={describedBy("inquiryType")}
             value={values.inquiryType}
@@ -356,13 +361,14 @@ export function InquiryForm({
         )}
 
         <div className={fieldClass("message", "span-2")}>
-          <label htmlFor={id("message")}>{fieldLabels.message}</label>
+          <label htmlFor={id("message")}>
+            {fieldLabels.message} {opt("message")}
+          </label>
           <textarea
             id={id("message")}
             className="textarea"
             name="message"
-            required
-            aria-required="true"
+            {...req("message")}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={describedBy("message", true)}
             value={values.message}

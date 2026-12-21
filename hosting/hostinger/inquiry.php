@@ -95,6 +95,7 @@ if (!is_array($data)) {
 $s = static function (string $key) use ($data): string {
     return isset($data[$key]) && is_string($data[$key]) ? trim($data[$key]) : '';
 };
+$quick = ($data['formType'] ?? '') === 'quick';
 $in = [
     'name' => $s('name'),
     'organization' => $s('organization'),
@@ -133,22 +134,21 @@ $e = [];
 if ($in['name'] === '') $e['name'] = 'Enter your full name.';
 elseif (str_len($in['name']) > 120) $e['name'] = 'Name must be 120 characters or fewer.';
 
-if ($in['organization'] === '') $e['organization'] = "Enter your organization's name.";
+if ($in['organization'] === '') { if (!$quick) $e['organization'] = "Enter your organization's name."; }
 elseif (str_len($in['organization']) > 160) $e['organization'] = 'Organization must be 160 characters or fewer.';
 
-if ($in['email'] === '') $e['email'] = 'Enter your business email address.';
+if ($in['email'] === '') { if (!$quick) $e['email'] = 'Enter your business email address.'; }
 elseif (strlen($in['email']) > 254 || !filter_var($in['email'], FILTER_VALIDATE_EMAIL)) $e['email'] = 'Enter an email address in the format name@organization.com.';
 
-if ($in['phone'] !== '' && (strlen($in['phone']) > 40 || !preg_match('/^[+()\d\s.-]{6,}$/', $in['phone']))) $e['phone'] = 'Enter a valid phone number, or leave this field empty.';
+if ($in['phone'] === '') { if ($quick) $e['phone'] = 'Enter a contact number so our team can call you back.'; }
+elseif (strlen($in['phone']) > 40 || !preg_match('/^[+()\d\s.-]{6,}$/', $in['phone'])) $e['phone'] = $quick ? 'Enter a valid contact number, e.g. +91 98765 43210.' : 'Enter a valid phone number, or leave this field empty.';
 
-if (!array_key_exists($in['organizationType'], ORGANIZATION_TYPES)) $e['organizationType'] = 'Select your type of organization.';
+if ($in['organizationType'] === '' ? !$quick : !array_key_exists($in['organizationType'], ORGANIZATION_TYPES)) $e['organizationType'] = 'Select your type of organization.';
 if (!array_key_exists($in['inquiryType'], INQUIRY_TYPES)) $e['inquiryType'] = 'Select an inquiry category.';
 
 if (str_len($in['interest']) > 200) $e['interest'] = 'Keep this to 200 characters or fewer.';
 
-if ($in['message'] === '') $e['message'] = 'Tell us briefly what you need.';
-elseif (str_len($in['message']) < 10) $e['message'] = 'Add a little more detail (at least 10 characters).';
-elseif (str_len($in['message']) > 5000) $e['message'] = 'Message must be 5000 characters or fewer.';
+if (str_len($in['message']) > 5000) $e['message'] = 'Message must be 5000 characters or fewer.';
 
 if (!$in['consent']) $e['consent'] = 'Confirm that MedihubX may use these details to respond to your inquiry.';
 
@@ -161,27 +161,29 @@ $clean = static function (string $v): string {
     return trim(preg_replace('/[\r\n\t]+/', ' ', $v));
 };
 $typeLabel = INQUIRY_TYPES[$in['inquiryType']];
-$orgLabel = ORGANIZATION_TYPES[$in['organizationType']];
-$subject = 'Website inquiry: ' . $typeLabel . ' — ' . $clean($in['organization']);
+$orgLabel = ORGANIZATION_TYPES[$in['organizationType']] ?? '—';
+$who = $in['organization'] !== '' ? $in['organization'] : $in['name'];
+$subject = ($quick ? 'Website quick enquiry: ' : 'Website inquiry: ') . $typeLabel . ' — ' . $clean($who);
 
 $lines = [
     'New inquiry from the MedihubX website',
     str_repeat('=', 40),
+    'Form:              ' . ($quick ? 'Quick enquiry (Get a Quote pop-up)' : 'Full inquiry form'),
     'Name:              ' . $in['name'],
-    'Organization:      ' . $in['organization'],
+    'Organization:      ' . ($in['organization'] !== '' ? $in['organization'] : '—'),
     'Organization type: ' . $orgLabel,
-    'Email:             ' . $in['email'],
+    'Email:             ' . ($in['email'] !== '' ? $in['email'] : '—'),
     'Phone:             ' . ($in['phone'] !== '' ? $in['phone'] : '—'),
     'Inquiry category:  ' . $typeLabel,
     'Interest:          ' . ($in['interest'] !== '' ? $in['interest'] : '—'),
     '',
     'Message:',
-    $in['message'],
+    $in['message'] !== '' ? $in['message'] : '—',
     '',
     str_repeat('-', 40),
     'Consent to be contacted: yes',
     'Submitted: ' . gmdate('Y-m-d H:i:s') . ' UTC',
-    'Reply to this email to respond to the sender.',
+    $in['email'] !== '' ? 'Reply to this email to respond to the sender.' : 'No email given: call the sender on the number above.',
 ];
 $body = implode("\r\n", $lines);
 
@@ -190,9 +192,11 @@ $headers = [
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
     'From: =?UTF-8?B?' . base64_encode(FROM_NAME) . '?= <' . INQUIRY_FROM . '>',
-    'Reply-To: ' . $clean($in['email']),
     'X-Mailer: MedihubX-Website',
 ];
+if ($in['email'] !== '') {
+    $headers[] = 'Reply-To: ' . $clean($in['email']);
+}
 
 $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 $sent = @mail(INQUIRY_TO, $encodedSubject, $body, implode("\r\n", $headers), '-f' . INQUIRY_FROM);
