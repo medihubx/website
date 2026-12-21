@@ -9,11 +9,11 @@ import { solutionAreas, solutionHref } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Solutions",
+  title: "Pharmaceutical Supply Chain Solutions",
   description:
-    "Pharmaceutical distribution, medical and surgical supplies, hospital and pharmacy solutions, and warehouse and inventory management from MedihubX.",
+    "Pharmaceutical distribution, medical and surgical supplies, hospital and pharmacy procurement, and warehouse and inventory management from MedihubX, Pune.",
   path: "/solutions",
-  image: { src: "/images/warehouse-cartons-racking.webp", alt: "Warehouse aisle with high racking holding palletised cartons" },
+  image: { src: "/images/distribution-centre-aerial.webp", alt: "Aerial view of a large distribution centre" },
 });
 
 export default function SolutionsPage() {
@@ -25,7 +25,7 @@ export default function SolutionsPage() {
         title={intro.title}
         lead={intro.body}
         breadcrumbs={[{ label: "Solutions" }]}
-        image={{ src: "/images/warehouse-cartons-racking.webp", position: "center 40%" }}
+        image={{ src: "/images/distribution-centre-aerial.webp", position: "center 55%" }}
       />
 
       <section className="section" aria-labelledby="areas-title">
@@ -38,7 +38,7 @@ export default function SolutionsPage() {
               <li key={a.slug}>
                 <article className={`area-row${i % 2 === 1 ? " area-row--reverse" : ""}`} aria-labelledby={`area-${a.slug}`}>
                   <div className="area-row__media">
-                    <Image src={a.cardImage.src} alt={a.cardImage.alt} fill sizes="(min-width: 960px) 50vw, 100vw" />
+                    <Image src={a.listImage.src} alt={a.listImage.alt} fill sizes="(min-width: 960px) 50vw, 100vw" />
                   </div>
                   <div className="area-row__body stack">
                     <span className="icon-badge" aria-hidden="true">
@@ -87,7 +87,7 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand image="/images/team-whiteboard-planning.webp" />
     </>
   );
 }

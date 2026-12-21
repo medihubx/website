@@ -11,3 +11,10 @@ export const showEditorialNotes = (process.env.NEXT_PUBLIC_SHOW_EDITORIAL_NOTES 
  */
 export const publicInquiryEndpoint = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT?.trim() || undefined;
 export const inquiryEndpoint = publicInquiryEndpoint ?? "/api/inquiry";
+
+/**
+ * Google Analytics 4 measurement ID (e.g. "G-XXXXXXXXXX"). Unset: no analytics script and no consent banner.
+ * Analytics loads only after the visitor accepts in the consent banner.
+ */
+const rawGa = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim().toUpperCase();
+export const gaMeasurementId = rawGa && /^G-[A-Z0-9]{4,}$/.test(rawGa) ? rawGa : undefined;

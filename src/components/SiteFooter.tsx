@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ConsentSettingsLink } from "@/components/Analytics";
+import { gaMeasurementId } from "@/config/public-env";
 import { footerNavigation, mapLinks, phoneNumbers, primaryCta, secondaryCta, siteConfig, telHref } from "@/config/site";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
@@ -10,6 +12,7 @@ import { Logo } from "./Logo";
  */
 export function SiteFooter() {
   const { contact, social, legalName, company, address } = siteConfig;
+  const gaConfigured = Boolean(gaMeasurementId);
   const year = new Date().getFullYear();
 
   return (
@@ -116,6 +119,11 @@ export function SiteFooter() {
                 <Link href={l.href}>{l.label}</Link>
               </li>
             ))}
+            {gaConfigured && (
+              <li>
+                <ConsentSettingsLink className="ftr__consent" />
+              </li>
+            )}
             {social.map((s) => (
               <li key={s.href}>
                 <a href={s.href} rel="noopener noreferrer" target="_blank">

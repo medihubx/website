@@ -85,13 +85,16 @@ function List({ articles, categories, isPlaceholder, requested }: Props & { requ
           )}
         </div>
       ) : (
-        <ul className="grid grid--3" style={{ listStyle: "none" }}>
-          {visible.map((a) => (
-            <li key={a.id}>
-              <ArticleCard article={a} isPlaceholder={isPlaceholder} />
-            </li>
-          ))}
-        </ul>
+        <>
+          <h2 className="visually-hidden">Articles</h2>
+          <ul className="grid grid--3" style={{ listStyle: "none" }}>
+            {visible.map((a) => (
+              <li key={a.id}>
+                <ArticleCard article={a} isPlaceholder={isPlaceholder} />
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </>
   );

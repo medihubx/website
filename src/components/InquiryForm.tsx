@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { inquiryEndpoint } from "@/config/public-env";
+import { track } from "@/lib/analytics";
 import {
   emptyInquiry,
   inquiryFieldOrder,
@@ -116,6 +117,8 @@ export function InquiryForm({
       });
       const data = (await res.json().catch(() => ({}))) as { message?: string; errors?: InquiryErrors; mode?: string };
       if (res.ok) {
+        // Only the categories go to analytics, never the visitor's details or message.
+        track("generate_lead", { inquiry_type: values.inquiryType, organization_type: values.organizationType, page: window.location.pathname });
         setStatus({ kind: "success" });
         setValues({ ...emptyInquiry });
         setAttempted(false);

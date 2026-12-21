@@ -21,6 +21,9 @@ export const serverEnv = {
   inquiryWebhookUrl: process.env.INQUIRY_WEBHOOK_URL || undefined,
   inquiryWebhookSecret: process.env.INQUIRY_WEBHOOK_SECRET || undefined,
   allowIndexing: bool(process.env.ALLOW_INDEXING, false),
+  /** Search engine ownership tokens (the "content" value of the meta tag each tool gives you). */
+  googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined,
+  bingSiteVerification: process.env.BING_SITE_VERIFICATION?.trim() || undefined,
 };
 
 /** True when a real submission path exists: the Node webhook route, or a static-host endpoint (PHP handler). */

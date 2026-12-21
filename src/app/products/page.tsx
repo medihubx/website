@@ -10,9 +10,9 @@ import { pageMetadata } from "@/lib/seo";
 import { CatalogSkeleton } from "./loading";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Products",
+  title: "B2B Medicine & Medical Supplies Catalogue",
   description:
-    "Browse the B2B product categories MedihubX supplies: pharmaceutical medicines, surgical products, medical consumables, hospital supplies and healthcare equipment.",
+    "Product categories MedihubX supplies to businesses: pharmaceutical medicines, surgical products, medical consumables, hospital supplies and healthcare equipment.",
   path: "/products",
   image: { src: "/images/products-medicines.webp", alt: "Blister packs of tablets and capsules" },
 });
@@ -27,7 +27,7 @@ export default async function ProductsPage() {
     <>
       <PageHeader
         eyebrow="Catalog"
-        title="Product catalog"
+        title="B2B medicine and medical supplies catalogue"
         lead="Search and filter the pharmaceutical and medical supply categories MedihubX supplies to pharmacies, hospitals and institutions. Availability, specifications and terms are confirmed directly by MedihubX — there is no online ordering, cart or prescription service."
         breadcrumbs={[{ label: "Products" }]}
         image={{ src: "/images/products-medicines.webp", position: "center 40%" }}

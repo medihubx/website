@@ -17,7 +17,7 @@
  *    visitors are never told a feature exists before it does. Change a status to
  *    "confirmed" only after checking the live application.
  *
- *  Images are stock photos from Unsplash (see public/images/ASSETS.md).
+ *  Images are stock photos from Unsplash (see SEO/IMAGE-ASSETS.md).
  */
 import type { IconName } from "@/components/Icon";
 import type { InquiryType } from "@/lib/inquiry";
@@ -73,14 +73,16 @@ export interface SolutionArea {
   summary: string;
   meta: { title: string; description: string };
   header: { eyebrow: string; title: string; lead: string; image: string; position?: string };
-  /** Image for cards on the home and Solutions pages. */
+  /** Image for the card on the home page. */
   cardImage: MediaImage;
+  /** Image for the row on the Solutions overview page (different from the home card). */
+  listImage: MediaImage;
   overview: { title: string; body: string; points: string[]; image: MediaImage };
   services: { title: string; layout: "features" | "cards"; items: SolutionService[] };
   /** Optional ordered workflow (hospital & pharmacy page). */
   workflow?: { eyebrow: string; title: string; body: string; note: string; steps: (CopyPoint & { icon: IconName })[] };
   /** How technology supports this area. */
-  technology?: { title: string; body: string; points: string[] };
+  technology?: { title: string; body: string; points: string[]; image: MediaImage };
   /** Optional capabilities with explicit status (warehouse page). */
   capabilities?: { title: string; body: string; items: Capability[] };
   /** Product categories to link to (slugs from src/config/categories.ts). */
@@ -90,55 +92,42 @@ export interface SolutionArea {
   cta: { title: string; body: string; label: string; inquiryType: InquiryType; image: string };
 }
 
+const photo = (file: string, alt: string, width: number, height: number): MediaImage => ({
+  src: `/images/${file}.webp`,
+  alt,
+  width,
+  height,
+});
+
 const img = {
-  medicines: { src: "/images/products-medicines.webp", alt: "Blister packs of tablets and capsules", width: 2000, height: 1321 },
+  // Each photo below is used in one place only; see SEO/IMAGE-ASSETS.md.
+  pharmaStoreroom: photo("pharmaceutical-storeroom-stock-check", "Pharmacists checking medicine stock on tablets in a well-organised pharmaceutical storeroom", 1024, 1024),
+  productionLine: photo("pharma-production-line", "Bottles moving along a pharmaceutical filling line", 2000, 1334),
+  containerLoading: photo("forklift-container-loading", "Forklift moving cartons from a shipping container", 2000, 1685),
+  counterAdvice: photo("pharmacist-counter-advice", "Pharmacist speaking with a customer at the pharmacy counter", 2000, 1600),
+  paperwork: photo("procurement-paperwork-laptop", "Two people reviewing procurement paperwork beside a laptop", 2000, 1335),
+  supplierCall: photo("supplier-call-laptop", "Person on a phone call at a desk with a laptop", 2000, 1334),
+  clinicDesk: photo("clinic-desk-meeting", "Clinician meeting a visitor at an office desk", 2000, 1125),
+  faceMasks: photo("medical-face-masks", "Disposable face masks on a blue surface", 2000, 1475),
+  surgicalHandover: photo("surgical-instruments-handover", "Gloved hands passing a surgical instrument", 2000, 1334),
+  suppliesTrolley: photo("hospital-supplies-trolley", "Hospital staff member pushing a supplies trolley along a ward corridor", 2000, 1334),
+  procurementMeeting: photo("procurement-meeting-table", "People taking notes at a meeting table", 2000, 1334),
+  corridorNurse: photo("hospital-corridor-nurse", "Hospital staff moving equipment along a corridor", 2000, 1334),
+  pharmacistShelves: photo("pharmacist-restocking-shelves", "Pharmacist arranging medicine packs on pharmacy shelves", 968, 520),
+  nurseComputer: photo("nurse-computer-station", "Healthcare staff member working at a computer station", 2000, 1334),
+  forkliftPallets: photo("warehouse-forklift-pallets", "Forklift carrying a pallet past racking in a warehouse", 2000, 1500),
+  warehouseTeam: photo("pharmaceutical-warehouse-team", "Warehouse team members discussing an order between shelves of boxed healthcare products", 1280, 720),
+  equipmentReview: photo("medical-equipment-team-review", "Healthcare professionals and a procurement manager reviewing a patient monitor", 1290, 860),
+  scanningShelf: photo("warehouse-scanning-shelf", "Warehouse worker in a hard hat handling a carton on racking", 2000, 1125),
+  pharmacistStockCheck: photo("pharmacist-stock-check", "Pharmacist checking a product in a pharmacy storeroom", 2000, 1334),
+  consumablesFlatlay: photo("medical-consumables-flatlay", "Stethoscope, face mask and sample tubes on a white surface", 2000, 1331),
+  tabletCloseup: photo("clinicians-tablet-closeup", "Clinicians reviewing information on a tablet", 2000, 1334),
+  barcodeScanner: photo("wearable-barcode-scanner", "Wrist-mounted barcode scanner in use in a warehouse", 1820, 1467),
   storeroom: {
     src: "/images/pharmacy-storeroom.webp",
     alt: "Pharmaceutical storeroom with metal shelving stocked with medicine cartons",
     width: 2000,
     height: 1500,
-  },
-  dispensary: {
-    src: "/images/pharmacy-dispensary.webp",
-    alt: "Pharmacist taking a medicine carton from a pharmacy shelf",
-    width: 2000,
-    height: 1333,
-  },
-  totes: {
-    src: "/images/distribution-centre-totes.webp",
-    alt: "Distribution centre with racking and rows of picking totes and cartons",
-    width: 2000,
-    height: 1333,
-  },
-  racking: {
-    src: "/images/warehouse-cartons-racking.webp",
-    alt: "Warehouse aisle with high racking holding palletised cartons",
-    width: 2000,
-    height: 1331,
-  },
-  aisle: {
-    src: "/images/warehouse-team-aisle.webp",
-    alt: "Two warehouse staff with a scanner and clipboard walking along a shelving aisle",
-    width: 2000,
-    height: 1331,
-  },
-  tablet: {
-    src: "/images/order-processing-tablet.webp",
-    alt: "Two people checking stock information on a tablet beside storage shelves",
-    width: 2000,
-    height: 1273,
-  },
-  manufacturing: {
-    src: "/images/partners-manufacturing.webp",
-    alt: "Row of industrial production machinery in a manufacturing facility",
-    width: 2000,
-    height: 1333,
-  },
-  corridor: {
-    src: "/images/hospital-clinicians-tablet.webp",
-    alt: "Two clinicians reviewing information on a tablet",
-    width: 2000,
-    height: 1125,
   },
   supplies: {
     src: "/images/cta-medical-supplies.webp",
@@ -146,19 +135,12 @@ const img = {
     width: 2000,
     height: 1333,
   },
-  surgical: {
-    src: "/images/surgical-instrument-tray.webp",
-    alt: "Surgical scissors laid out on a stainless-steel instrument tray",
-    width: 2000,
-    height: 1101,
-  },
   equipment: {
     src: "/images/healthcare-equipment-theatre.webp",
     alt: "Operating theatre with a surgical table, overhead lights and medical equipment",
     width: 2000,
     height: 1333,
   },
-  cartons: { src: "/images/solutions-warehouse.webp", alt: "Large warehouse filled with boxed stock", width: 2000, height: 1333 },
 } satisfies Record<string, MediaImage>;
 
 export const solutionAreas: SolutionArea[] = [
@@ -168,18 +150,19 @@ export const solutionAreas: SolutionArea[] = [
     icon: "pill",
     summary: "Medicine sourcing, distribution coordination and supply to pharmacies and institutions.",
     meta: {
-      title: "Pharmaceutical Distribution",
+      title: "Pharmaceutical Distribution & Medicine Wholesale",
       description:
-        "MedihubX coordinates pharmaceutical medicine sourcing and distribution for pharmacies, hospitals, healthcare institutions and distributors.",
+        "Pharmaceutical distribution and wholesale medicine supply for pharmacies, hospitals and healthcare institutions, coordinated by MedihubX from Pune, Maharashtra.",
     },
     header: {
       eyebrow: "Pharmaceutical Distribution",
-      title: "Coordinated pharmaceutical distribution for trade and institutional buyers",
+      title: "Pharmaceutical distribution and wholesale medicine supply for trade and institutional buyers",
       lead: "MedihubX connects pharmaceutical manufacturers, suppliers and distributors with the pharmacies, hospitals and healthcare institutions that need their products, and coordinates the supply between them.",
-      image: "/images/pharmacy-storeroom.webp",
+      image: "/images/pharmacy-aisle-bright.webp",
       position: "center 40%",
     },
     cardImage: img.storeroom,
+    listImage: img.pharmacistStockCheck,
     overview: {
       title: "From supplier to pharmacy shelf, coordinated by one team",
       body: "Pharmaceutical supply involves many parties, documents and handovers. MedihubX brings them together: we understand each buyer's requirements, work with suitable suppliers and coordinate the movement of stock through to the customer.",
@@ -188,7 +171,7 @@ export const solutionAreas: SolutionArea[] = [
         "Requirements, terms and documentation confirmed in writing",
         "Supply organised around each customer's ordering pattern",
       ],
-      image: img.medicines,
+      image: img.pharmaStoreroom,
     },
     services: {
       title: "Pharmaceutical distribution services",
@@ -200,7 +183,7 @@ export const solutionAreas: SolutionArea[] = [
           summary: "Sourcing pharmaceutical products from manufacturers and authorised distributors against each buyer's requirement list.",
           application: "For pharmacies, hospitals and institutions that want one accountable partner for recurring medicine requirements.",
           highlights: ["Requirement and product list review", "Supplier identification", "Product and pack information shared before supply"],
-          image: img.medicines,
+          image: img.productionLine,
           inquiryType: "pharmaceutical-supply",
           needsConfirmation: true,
         },
@@ -210,7 +193,7 @@ export const solutionAreas: SolutionArea[] = [
           summary: "Coordinating the movement of pharmaceutical stock from suppliers, through storage, to the customer.",
           application: "For buyers and suppliers who need dependable handovers between each stage of the supply chain.",
           highlights: ["Order and dispatch coordination", "Clear handover points", "Status updates to buyers"],
-          image: img.totes,
+          image: img.containerLoading,
           inquiryType: "pharmaceutical-supply",
           needsConfirmation: true,
         },
@@ -220,7 +203,7 @@ export const solutionAreas: SolutionArea[] = [
           summary: "Supporting retail and hospital pharmacies with organised, repeatable supply of the products they stock.",
           application: "For pharmacies that want simpler ordering and fewer suppliers to manage.",
           highlights: ["Consolidated ordering", "Product list maintenance", "Responsive order coordination"],
-          image: img.dispensary,
+          image: img.counterAdvice,
           inquiryType: "pharmacy-supply",
         },
         {
@@ -229,7 +212,7 @@ export const solutionAreas: SolutionArea[] = [
           summary: "Procurement of pharmaceutical products in wholesale quantities for trade customers.",
           application: "For distributors and trade buyers planning larger or regular purchases.",
           highlights: ["Volume requirement planning", "Supplier terms coordination", "Documented order confirmation"],
-          image: img.racking,
+          image: img.paperwork,
           inquiryType: "pharmaceutical-supply",
         },
         {
@@ -238,7 +221,7 @@ export const solutionAreas: SolutionArea[] = [
           summary: "Working with manufacturers and suppliers on product information, order schedules and documentation.",
           application: "For manufacturers and suppliers looking for an organised route to pharmacies and institutions.",
           highlights: ["Product information and documentation", "Order scheduling", "One coordination contact"],
-          image: img.manufacturing,
+          image: img.supplierCall,
           inquiryType: "partnership",
         },
         {
@@ -247,7 +230,7 @@ export const solutionAreas: SolutionArea[] = [
           summary: "Structured medicine supply for hospitals and healthcare institutions, aligned with their procurement processes.",
           application: "For hospital pharmacies and procurement teams managing formularies and scheduled requirements.",
           highlights: ["Alignment with procurement processes", "Scheduled and ad-hoc requirements", "Single point of accountability"],
-          image: img.corridor,
+          image: img.clinicDesk,
           inquiryType: "hospital-procurement",
         },
       ],
@@ -262,7 +245,7 @@ export const solutionAreas: SolutionArea[] = [
       body: "Share your product list, quantities and ordering pattern. MedihubX confirms what can be supplied and the applicable terms directly with you.",
       label: "Discuss pharmaceutical supply",
       inquiryType: "pharmaceutical-supply",
-      image: "/images/products-medicines.webp",
+      image: "/images/pharmacy-shelf-jars.webp",
     },
   },
   {
@@ -271,18 +254,19 @@ export const solutionAreas: SolutionArea[] = [
     icon: "box",
     summary: "Medical and surgical consumables, hospital consumables and healthcare equipment.",
     meta: {
-      title: "Medical & Surgical Supplies",
+      title: "Surgical Consumables & Medical Supplies Distributor",
       description:
-        "Medical consumables, surgical supplies, hospital consumables and healthcare equipment for hospitals and healthcare institutions, with procurement support from MedihubX.",
+        "Medical consumables, surgical supplies, hospital consumables and healthcare equipment for hospitals and healthcare institutions, with procurement support.",
     },
     header: {
       eyebrow: "Medical & Surgical Supplies",
-      title: "Medical and surgical supplies for hospitals and institutions",
+      title: "Surgical consumables and medical supplies for hospitals and institutions",
       lead: "MedihubX supplies the consumables, surgical products and equipment that clinical departments use every day, and helps procurement teams organise how they buy them.",
       image: "/images/surgical-instrument-tray.webp",
       position: "center 55%",
     },
-    cardImage: img.surgical,
+    cardImage: img.faceMasks,
+    listImage: img.consumablesFlatlay,
     overview: {
       title: "Everyday supplies, organised procurement",
       body: "Hospitals use thousands of consumable lines across wards, theatres and departments. MedihubX helps consolidate those requirements, source suitable products and coordinate supply so that procurement is simpler to manage.",
@@ -291,7 +275,7 @@ export const solutionAreas: SolutionArea[] = [
         "Product specifications confirmed before supply",
         "Coordinated replenishment of recurring lines",
       ],
-      image: img.cartons,
+      image: img.equipmentReview,
     },
     services: {
       title: "Supply categories",
@@ -312,7 +296,7 @@ export const solutionAreas: SolutionArea[] = [
           summary: "Surgical instruments, procedure materials and theatre consumables.",
           application: "For operating theatres and procedure rooms that depend on reliable access to surgical lines.",
           highlights: ["Surgical instruments and materials", "Procedure consumables", "Theatre supply coordination"],
-          image: img.surgical,
+          image: img.surgicalHandover,
           inquiryType: "medical-supplies",
         },
         {
@@ -321,7 +305,7 @@ export const solutionAreas: SolutionArea[] = [
           summary: "General ward, housekeeping and departmental supplies used throughout a hospital.",
           application: "For hospital stores and procurement teams consolidating general supply lines.",
           highlights: ["Ward and departmental supplies", "Consolidated ordering", "Scheduled supply"],
-          image: img.corridor,
+          image: img.suppliesTrolley,
           inquiryType: "hospital-procurement",
         },
         {
@@ -340,7 +324,7 @@ export const solutionAreas: SolutionArea[] = [
           summary: "Helping hospitals and institutions prepare requirements, compare options and organise purchasing.",
           application: "For procurement teams handling tenders, rate contracts or large consolidated purchases.",
           highlights: ["Requirement preparation", "Supplier and product information", "Documentation support"],
-          image: img.cartons,
+          image: img.procurementMeeting,
           inquiryType: "hospital-procurement",
         },
       ],
@@ -355,7 +339,7 @@ export const solutionAreas: SolutionArea[] = [
       body: "Send your item list or department requirements and MedihubX will confirm what can be supplied.",
       label: "Send a supplies inquiry",
       inquiryType: "medical-supplies",
-      image: "/images/cta-medical-supplies.webp",
+      image: "/images/surgical-masks-closeup.webp",
     },
   },
   {
@@ -364,23 +348,24 @@ export const solutionAreas: SolutionArea[] = [
     icon: "hospital",
     summary: "Procurement, ordering and supply coordination for hospitals, pharmacies and institutions.",
     meta: {
-      title: "Hospital & Pharmacy Solutions",
+      title: "Hospital Medicine Supplier & Pharmacy Supply",
       description:
-        "How MedihubX supports hospitals, pharmacies and healthcare institutions: product requirements, procurement requests, order coordination, stock confirmation and supply coordination.",
+        "Medicine and medical supply coordination for hospitals, pharmacies and healthcare institutions: procurement requests, order coordination and supply confirmation.",
     },
     header: {
       eyebrow: "Hospital & Pharmacy Solutions",
-      title: "Supply support for hospitals, pharmacies and healthcare institutions",
+      title: "Medicine and medical supply support for hospitals and pharmacies",
       lead: "A structured, transparent way to request products, confirm availability and coordinate supply — supported by MedihubX's operations team and web-based application.",
       image: "/images/hospital-clinicians-tablet.webp",
       position: "center 50%",
     },
-    cardImage: img.dispensary,
+    cardImage: img.corridorNurse,
+    listImage: img.tabletCloseup,
     overview: {
       title: "Built around how healthcare buyers actually order",
       body: "Hospitals and pharmacies have different ordering patterns, approval steps and urgency. MedihubX organises supply around each customer: we capture requirements, confirm availability, coordinate with the warehouse and keep the buyer informed.",
       points: ["Clear request and confirmation steps", "One team coordinating every order", "Visibility of order progress where supported"],
-      image: img.dispensary,
+      image: img.pharmacistShelves,
     },
     services: {
       title: "Who we support",
@@ -439,6 +424,7 @@ export const solutionAreas: SolutionArea[] = [
         "Coordinating orders with the warehouse",
         "Following delivery coordination, where supported",
       ],
+      image: img.nurseComputer,
     },
     categories: ["medicines", "consumables", "hospital-supplies"],
     cta: {
@@ -446,7 +432,7 @@ export const solutionAreas: SolutionArea[] = [
       body: "Tell us about your organisation, the products you buy and how you order today. MedihubX will propose a way of working that fits.",
       label: "Discuss institutional supply",
       inquiryType: "hospital-procurement",
-      image: "/images/hospital-clinicians-tablet.webp",
+      image: "/images/doctors-computer-discussion.webp",
     },
   },
   {
@@ -455,23 +441,24 @@ export const solutionAreas: SolutionArea[] = [
     icon: "warehouse",
     summary: "Stock management, inventory visibility, order allocation and replenishment coordination.",
     meta: {
-      title: "Warehouse & Inventory Management",
+      title: "Pharmaceutical Warehouse & Inventory Management",
       description:
-        "Warehouse stock management, inventory monitoring, product-wise stock records, order allocation, stock movement and replenishment coordination for pharmaceutical and healthcare products.",
+        "How MedihubX organises pharmaceutical warehouse operations: product-wise stock records, order allocation, stock movement and replenishment coordination.",
     },
     header: {
       eyebrow: "Warehouse & Inventory Management",
-      title: "Organised warehouse and inventory operations for healthcare products",
+      title: "Pharmaceutical warehouse and inventory management for healthcare products",
       lead: "Accurate stock records and well-run warehouse operations are the foundation of dependable pharmaceutical supply. MedihubX manages stock, allocates orders and coordinates replenishment with technology support.",
       image: "/images/distribution-centre-totes.webp",
       position: "center 45%",
     },
-    cardImage: img.aisle,
+    cardImage: img.forkliftPallets,
+    listImage: img.barcodeScanner,
     overview: {
       title: "Stock you can account for",
       body: "MedihubX treats inventory as a shared record between the warehouse, the operations team and the customer. Every product has a stock record, every order is allocated against it, and stock movements are coordinated so that replenishment happens before shortages do.",
       points: ["Product-wise stock records", "Orders allocated against recorded stock", "Replenishment coordinated with suppliers"],
-      image: img.aisle,
+      image: img.warehouseTeam,
     },
     services: {
       title: "Warehouse and inventory functions",
@@ -560,6 +547,7 @@ export const solutionAreas: SolutionArea[] = [
         "Stock movements recorded as they happen",
         "Stock information available to the operations team",
       ],
+      image: img.scanningShelf,
     },
     capabilities: {
       title: "Optional and configurable capabilities",
@@ -578,7 +566,7 @@ export const solutionAreas: SolutionArea[] = [
       body: "Tell us about the products, volumes and storage requirements involved. MedihubX will explain how it can support your operation.",
       label: "Discuss warehouse & inventory",
       inquiryType: "warehouse-inventory",
-      image: "/images/warehouse-cartons-racking.webp",
+      image: "/images/warehouse-totes-aisles.webp",
     },
   },
 ];

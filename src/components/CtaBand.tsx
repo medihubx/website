@@ -14,19 +14,20 @@ export function CtaBand({
   body = homeCopy.partnership.body,
   primary = { href: "/partners#partner-inquiry", label: "Become a Partner" },
   secondary = { href: "/contact?type=general", label: "Request a Business Inquiry" },
-  image = "/images/partners-handshake.webp",
+  image,
 }: {
   title?: string;
   body?: string;
   primary?: CtaAction;
   secondary?: CtaAction;
   /** Decorative background photo under /public/images. */
-  image?: string;
+  /** Background photo. Pass a photo not used elsewhere on the site. */
+  image: string;
 }) {
   const { contact } = siteConfig;
   return (
     <section className="section section--dark cta-section" aria-labelledby="cta-title">
-      {/* Decorative background photo (stock image, see public/images/ASSETS.md). */}
+      {/* Decorative background photo (stock image, see SEO/IMAGE-ASSETS.md). */}
       <Image src={image} alt="" fill sizes="100vw" className="cta-section__bg" />
       <div className="cta-section__overlay" aria-hidden="true" />
       <div className="container cta-band">

@@ -11,7 +11,7 @@ import type { Product } from "@/lib/types";
  *  - Replace by connecting a real source (CONTENT_SOURCE=api) — do not edit
  *    these into "real" products.
  *  - Images are royalty-free stock photos of the product TYPE (Unsplash, see
- *    public/images/ASSETS.md), flagged `representative: true` so the site
+ *    SEO/IMAGE-ASSETS.md), flagged `representative: true` so the site
  *    labels them "Representative image". Replace with real product photos.
  *  - Some entries deliberately omit optional fields to show that the detail
  *    page only renders fields that exist.
@@ -69,14 +69,14 @@ export const demoProducts: Product[] = [
   },
   {
     id: "demo-005",
-    slug: "sample-suture-material",
-    name: "Sample suture material",
+    slug: "sample-sterilisation-pouches",
+    name: "Sample sterilisation pouches",
     category: "surgical-supplies",
-    description: "Placeholder entry for surgical materials. Specifications must come from the manufacturer's documentation.",
+    description: "Placeholder entry for pouches used to package instruments for sterilisation. Specifications must come from the manufacturer's documentation.",
     manufacturer: "Example manufacturer (placeholder)",
     productCode: "DEMO-SUR-002",
     images: [
-      { src: "/images/products/suture-material.webp", alt: "Surgical scissors laid out on a stainless-steel instrument tray", width: 1240, height: 683, representative: true },
+      { src: "/images/products/sterilisation-pouches.webp", alt: "Surgical instruments in opened sterilisation pouches", width: 1240, height: 683, representative: true },
     ],
   },
   {

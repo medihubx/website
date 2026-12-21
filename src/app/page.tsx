@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FaqSection } from "@/components/FaqSection";
 import { CtaBand } from "@/components/CtaBand";
 import { Ecosystem } from "@/components/Ecosystem";
 import { Icon } from "@/components/Icon";
@@ -10,11 +11,9 @@ import { phoneNumbers, siteConfig, telHref } from "@/config/site";
 import { homeCopy } from "@/content/pages";
 import { platformHighlights, solutionAreas, solutionHref, supplyFlowOverview } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  ...pageMetadata({ title: siteConfig.tagline, description: siteConfig.description, path: "/" }),
-  title: { absolute: `${siteConfig.name} — ${siteConfig.tagline}` },
-};
+export const metadata: Metadata = pageMetadata({ title: homeCopy.seo.title, description: homeCopy.seo.description, path: "/" });
 
 const whyIcons = ["pill", "chart", "hospital", "layers", "handshake", "support"] as const;
 
@@ -26,7 +25,7 @@ export default function HomePage() {
     <>
       {/* 1 · Hero */}
       <section className="hero hero--image" aria-labelledby="hero-title">
-        {/* Decorative background photo (stock image, see public/images/ASSETS.md). */}
+        {/* Decorative background photo (stock image, see SEO/IMAGE-ASSETS.md). */}
         <Image src="/images/warehouse-cartons-racking.webp" alt="" fill priority sizes="100vw" className="hero__bg" />
         <div className="hero__overlay" aria-hidden="true" />
         <div className="container hero__grid">
@@ -229,7 +228,12 @@ export default function HomePage() {
       </section>
 
       {/* 7 · Partnership CTA */}
-      <CtaBand />
+      <FaqSection group="home" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationJsonLd, websiteJsonLd]).replace(/</g, "\\u003c") }}
+      />
+      <CtaBand image="/images/team-conference-room.webp" />
     </>
   );
 }

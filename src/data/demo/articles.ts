@@ -22,7 +22,7 @@ export const demoArticles: Article[] = [
     excerpt: "A placeholder article demonstrating the Insights layout for a pharmaceutical distribution topic. Not a MedihubX publication.",
     body: placeholderBody("the stages between a pharmaceutical supplier and a pharmacy or hospital"),
     category: "pharmaceutical-distribution",
-    image: { src: "/images/pharmacy-storeroom.webp", alt: "Pharmaceutical storeroom with metal shelving stocked with medicine cartons" },
+    image: { src: "/images/pallet-stacks.webp", alt: "Stacked wooden shipping pallets" },
   },
   {
     id: "demo-article-002",
@@ -31,7 +31,7 @@ export const demoArticles: Article[] = [
     excerpt: "Placeholder copy showing how a pharmacy supply-chain article will appear. Not a MedihubX announcement.",
     body: placeholderBody("how pharmacies can organise regular ordering with fewer suppliers"),
     category: "pharmacy-supply-chain",
-    image: { src: "/images/pharmacy-dispensary.webp", alt: "Pharmacist taking a medicine carton from a pharmacy shelf" },
+    image: { src: "/images/pharmacy-shelf-bottles.webp", alt: "Medicine bottles on a pharmacy shelf, out of focus" },
   },
   {
     id: "demo-article-003",
@@ -40,7 +40,7 @@ export const demoArticles: Article[] = [
     excerpt: "A placeholder article for a healthcare procurement topic. No claims or recommendations are made.",
     body: placeholderBody("how hospitals and institutions can structure procurement requirements"),
     category: "healthcare-procurement",
-    image: { src: "/images/hospital-clinicians-tablet.webp", alt: "Two clinicians reviewing information on a tablet" },
+    image: { src: "/images/clinic-staff-documents.webp", alt: "Clinic staff reviewing documents at a reception desk" },
   },
   {
     id: "demo-article-004",
@@ -49,7 +49,7 @@ export const demoArticles: Article[] = [
     excerpt: "A placeholder warehouse management article demonstrating the layout. Not a MedihubX publication.",
     body: placeholderBody("the processes involved in receiving, storing and dispatching healthcare products"),
     category: "warehouse-management",
-    image: { src: "/images/distribution-centre-totes.webp", alt: "Distribution centre with racking and rows of picking totes and cartons" },
+    image: { src: "/images/warehouse-racking-cartons.webp", alt: "Warehouse racking stocked with palletised cartons" },
   },
   {
     id: "demo-article-005",
@@ -58,7 +58,7 @@ export const demoArticles: Article[] = [
     excerpt: "Placeholder copy for an inventory management article. Replace with approved editorial content.",
     body: placeholderBody("keeping accurate stock records and allocating orders against them"),
     category: "inventory-management",
-    image: { src: "/images/warehouse-cartons-racking.webp", alt: "Warehouse aisle with high racking holding palletised cartons" },
+    image: { src: "/images/stock-checklist.webp", alt: "Hand ticking items off a handwritten checklist" },
   },
   {
     id: "demo-article-006",
@@ -67,7 +67,7 @@ export const demoArticles: Article[] = [
     excerpt: "Placeholder for a medical supply distribution article. Not a MedihubX announcement.",
     body: placeholderBody("how hospitals can consolidate recurring consumable and surgical supply lines"),
     category: "medical-supply-distribution",
-    image: { src: "/images/surgical-instrument-tray.webp", alt: "Surgical scissors laid out on a stainless-steel instrument tray" },
+    image: { src: "/images/medical-supplies-flatlay.webp", alt: "Stethoscope, tablets, plasters and a thermometer on a white surface" },
   },
   {
     id: "demo-article-007",
@@ -76,6 +76,6 @@ export const demoArticles: Article[] = [
     excerpt: "Placeholder for a healthcare technology article. No product or feature claims are made.",
     body: placeholderBody("how order, stock and warehouse information can be organised in one system"),
     category: "healthcare-technology",
-    image: { src: "/images/order-processing-tablet.webp", alt: "Two people checking stock information on a tablet beside storage shelves" },
+    image: { src: "/images/warehouse-computer-desk.webp", alt: "Warehouse staff member at a computer desk" },
   },
 ];

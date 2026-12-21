@@ -29,13 +29,18 @@ const isStaticExport = process.env.STATIC_EXPORT === "true";
  * - Images: self, data/blob URLs and any CMS image hosts.
  * Add hosts here if you introduce analytics, a CAPTCHA or other third-party services.
  */
+/** Google Analytics 4 hosts, allowed only when a measurement ID is configured. */
+const gaOn = Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim());
+const gaScript = gaOn ? " https://www.googletagmanager.com" : "";
+const gaConnect = gaOn ? " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" : "";
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${gaScript}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob:${imageHosts.map((h) => ` https://${h}`).join("")}`,
+  `img-src 'self' data: blob:${imageHosts.map((h) => ` https://${h}`).join("")}${gaConnect}`,
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self'${isDev ? " ws: wss:" : ""}${gaConnect}`,
   "frame-src 'self' https://maps.google.com https://www.google.com",
   "frame-ancestors 'self'",
   "form-action 'self'",
@@ -48,6 +53,7 @@ const csp = [
 const legacyRedirects = [
   { source: "/services", destination: "/solutions", permanent: true },
   { source: "/solutions/healthcare", destination: "/solutions/pharmaceutical-distribution", permanent: true },
+  { source: "/products/sample-suture-material", destination: "/products/sample-sterilisation-pouches", permanent: true },
   { source: "/solutions/technology", destination: "/technology", permanent: true },
   { source: "/media", destination: "/insights", permanent: true },
   { source: "/media/:slug", destination: "/insights/:slug", permanent: true },

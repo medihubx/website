@@ -12,7 +12,7 @@
  * Upload: extract the zip's contents into public_html (see DEPLOY-HOSTINGER.md).
  */
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -58,6 +58,17 @@ if (!existsSync(join(out, "index.html"))) fail("Static export missing: out/index
 
 step("Adding Hostinger files (.htaccess, inquiry.php)");
 cpSync(join(root, "hosting", "hostinger"), out, { recursive: true });
+if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim()) {
+  // Allow Google Analytics 4 in the Content-Security-Policy (it loads only after visitor consent).
+  const htPath = join(out, ".htaccess");
+  const ga = " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+  const ht = readFileSync(htPath, "utf8")
+    .replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com")
+    .replace("img-src 'self' data: blob:", `img-src 'self' data: blob:${ga}`)
+    .replace("connect-src 'self'", `connect-src 'self'${ga}`);
+  writeFileSync(htPath, ht);
+  console.log("  Google Analytics allowed in the Content-Security-Policy");
+}
 
 step("Checking output");
 const files = [];
@@ -76,6 +87,7 @@ const required = [
   "inquiry.php",
   "robots.txt",
   "sitemap.xml",
+  "llms.txt",
   "about/index.html",
   "solutions/index.html",
   "solutions/pharmaceutical-distribution/index.html",

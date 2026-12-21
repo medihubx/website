@@ -7,9 +7,9 @@ import { getArticles } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Insights",
+  title: "Pharmaceutical Supply Chain Insights for India",
   description:
-    "Insights from MedihubX on pharmaceutical distribution, pharmacy supply chains, healthcare procurement, warehouse and inventory management, medical supply distribution and healthcare technology.",
+    "Guides on pharmaceutical distribution, hospital and pharmacy procurement, warehouse and inventory management, and medical supplies in India's healthcare supply chain.",
   path: "/insights",
 });
 
@@ -21,7 +21,7 @@ export default async function InsightsPage() {
     <>
       <PageHeader
         eyebrow="Resources"
-        title="Media and insights"
+        title="Pharmaceutical supply chain insights"
         lead="Perspectives on pharmaceutical distribution, healthcare procurement, warehousing, inventory and supply-chain technology."
         breadcrumbs={[{ label: "Insights" }]}
         image={{ src: "/images/hero-warehouse.webp", position: "center 50%" }}

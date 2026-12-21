@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FaqSection } from "@/components/FaqSection";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/Icon";
@@ -162,8 +163,8 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
             </div>
             <div className="media-photo">
               <Image
-                src="/images/order-processing-tablet.webp"
-                alt="Two people checking stock information on a tablet beside storage shelves"
+                src={technology.image.src}
+                alt={technology.image.alt}
                 fill
                 sizes="(min-width: 900px) 50vw, 100vw"
               />
@@ -250,6 +251,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         </div>
       </section>
 
+      <FaqSection group={area.slug} />
       <CtaBand
         title={cta.title}
         body={cta.body}

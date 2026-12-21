@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "The page you were looking for could not be found on the MedihubX website.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

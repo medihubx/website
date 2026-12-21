@@ -17,10 +17,16 @@ export interface CopyItem {
 }
 
 export const homeCopy = {
+  /** Search title and description (see SEO/KEYWORD-RESEARCH.md for the keyword map). */
+  seo: {
+    title: "Pharmaceutical Distribution Company in Pune | MedihubX",
+    description:
+      "MedihubX is a Pune-based pharmaceutical distribution and healthcare supply-chain company supplying medicines and medical supplies to hospitals and pharmacies.",
+  },
   hero: {
-    eyebrow: "Pharmaceutical distribution · Healthcare supply chain",
-    title: "Powering Smarter Pharmaceutical Distribution & Healthcare Supply Chains.",
-    body: "Connecting pharmacies, hospitals, healthcare institutions, and supply partners through reliable pharmaceutical distribution, medical supplies, inventory management, and coordinated delivery operations.",
+    eyebrow: "Pune, Maharashtra · B2B pharmaceutical distribution",
+    title: "Pharmaceutical Distribution & Healthcare Supply Chain Solutions",
+    body: "From our office in Pimpri-Chinchwad, Pune, MedihubX connects pharmacies, hospitals, healthcare institutions and supply partners through medicines distribution, medical and surgical supplies, warehouse and inventory management, and coordinated order and delivery operations.",
   },
   overview: {
     eyebrow: "What we do",
@@ -73,7 +79,7 @@ export const homeCopy = {
 export const aboutCopy = {
   intro: {
     eyebrow: "About MedihubX",
-    title: "A pharmaceutical distribution and healthcare supply-chain company.",
+    title: "A pharmaceutical distribution and healthcare supply-chain company in Pune.",
     body: "MedihubX is a Pune-based private limited company that connects pharmaceutical suppliers, distributors, warehouses, pharmacies, hospitals and healthcare institutions through coordinated, technology-enabled supply operations.",
   },
   overview: {
@@ -153,7 +159,7 @@ export const solutionsCopy = {
 export const technologyCopy = {
   intro: {
     eyebrow: "Technology Platform",
-    title: "Technology That Connects Every Stage of Healthcare Distribution.",
+    title: "Order, stock and warehouse technology for pharmaceutical distribution",
     body: "MedihubX uses a web-based application to coordinate orders, stock, warehouse activity, procurement and delivery between suppliers, the warehouse and healthcare customers.",
   },
   positioning: {
@@ -188,7 +194,7 @@ export const technologyCopy = {
 
 export const partnersCopy = {
   intro: {
-    title: "Become a supply partner",
+    title: "Become a pharmaceutical supply partner",
     body: "MedihubX works with pharmaceutical manufacturers, distributors, medical supply manufacturers, wholesalers and logistics providers to supply pharmacies, hospitals and healthcare institutions. Start a partnership conversation here.",
   },
   audiences: [

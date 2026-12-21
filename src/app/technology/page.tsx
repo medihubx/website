@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FaqSection } from "@/components/FaqSection";
 import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/Icon";
 import { Notice } from "@/components/Notice";
@@ -13,9 +14,9 @@ import { platformFlow, platformModules } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Technology Platform",
+  title: "Healthcare Supply Chain Technology Platform",
   description:
-    "How MedihubX's web-based application supports pharmaceutical distribution: order management, product and stock records, warehouse coordination, hospital procurement, pharmacy ordering and delivery coordination.",
+    "MedihubX's web-based application for pharmaceutical distribution: pharmacy and hospital order management, stock records and warehouse coordination.",
   path: "/technology",
   image: { src: "/images/order-processing-tablet.webp", alt: "Two people checking stock information on a tablet beside storage shelves" },
 });
@@ -63,8 +64,8 @@ export default function TechnologyPage() {
           </div>
           <div className="media-photo">
             <Image
-              src="/images/warehouse-team-aisle.webp"
-              alt="Two warehouse staff with a scanner and clipboard walking along a shelving aisle"
+              src="/images/clinician-workstation.webp"
+              alt="Healthcare staff member using several computer screens at a workstation"
               fill
               sizes="(min-width: 900px) 50vw, 100vw"
             />
@@ -126,12 +127,13 @@ export default function TechnologyPage() {
         </div>
       </section>
 
+      <FaqSection group="technology" />
       <CtaBand
         title={cta.title}
         body={cta.body}
         primary={{ href: "/contact?type=technology-platform", label: "Discuss Your Supply Chain Requirements" }}
         secondary={{ href: "/partners", label: "Become a Supply Partner" }}
-        image="/images/distribution-centre-totes.webp"
+        image="/images/video-call-meeting.webp"
       />
     </>
   );

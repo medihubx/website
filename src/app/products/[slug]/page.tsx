@@ -23,12 +23,17 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const { data: product } = await getProductBySlug(slug);
-  if (!product) return { title: "Product not found" };
+  const { data: product, source } = await getProductBySlug(slug);
+  if (!product) return { title: "Product not found", robots: { index: false } };
+  const category = getProductCategory(product.category);
+  const primary = product.images[0];
   return pageMetadata({
-    title: product.name,
-    description: product.description.slice(0, 160),
+    title: category ? `${product.name} – ${category.name}` : product.name,
+    description: `${product.name}${category ? ` (${category.name.toLowerCase()})` : ""} from MedihubX. ${product.description}`.slice(0, 160),
     path: `/products/${product.slug}`,
+    // Sample catalogue entries are not real products: keep them out of search until real data is connected.
+    noIndex: source === "demo",
+    ...(primary ? { image: primary } : {}),
   });
 }
 

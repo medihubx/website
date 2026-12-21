@@ -23,19 +23,18 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/insights/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const { data: article } = await getArticleBySlug(slug);
-  if (!article) return { title: "Article not found" };
-  const meta = pageMetadata({
+  const { data: article, source } = await getArticleBySlug(slug);
+  if (!article) return { title: "Article not found", robots: { index: false } };
+  return pageMetadata({
     title: article.title,
     description: article.excerpt,
     path: `/insights/${article.slug}`,
     type: "article",
     publishedTime: article.publishedAt,
+    // Placeholder articles are layout demonstrations, not publishable content: keep them out of search.
+    noIndex: source === "demo",
+    ...(article.image ? { image: article.image } : {}),
   });
-  if (article.image && meta.openGraph) {
-    meta.openGraph = { ...meta.openGraph, images: [{ url: article.image.src, alt: article.image.alt }] };
-  }
-  return meta;
 }
 
 export default async function ArticlePage({ params }: PageProps<"/insights/[slug]">) {

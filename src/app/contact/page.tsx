@@ -9,9 +9,9 @@ import { contactCopy, homeCopy } from "@/content/pages";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us",
+  title: "Contact Us – Bulk Medicine & Supply Inquiries",
   description:
-    "Contact MedihubX: call +91 70406 36354, email info@medihubx.com, or visit our office at Gera Imperium Gateway, Kasarwadi, Pune. Business inquiries about pharmaceutical supply, medical supplies, hospital and pharmacy procurement, and supply partnerships.",
+    "Contact MedihubX in Kasarwadi, Pune for bulk medicine, medical supply and hospital procurement inquiries or supply partnerships. Call +91 70406 36354.",
   path: "/contact",
   image: { src: "/images/contact-support-team.webp", alt: "Customer support team members wearing headsets at their desks" },
 });

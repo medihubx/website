@@ -20,7 +20,7 @@ The site is for information and business inquiries only. It has **no checkout, n
 > 4. **Director messages** in `src/content/leadership.ts` are drafts. Each director must approve their own message, then set `messageApproved: true`.
 > 5. **Contact details** (`info@medihubx.com`, `+91 70406 36354`, Pune office) are set in `src/config/site.ts`. Confirm that the inbox and phone are monitored.
 > 6. **Inquiry delivery:** configure `INQUIRY_WEBHOOK_URL` and send a real test inquiry from start to finish.
-> 7. **Stock photography** (`public/images/ASSETS.md`) is generic. Replace it with MedihubX's own photos where possible.
+> 7. **Stock photography** (`SEO/IMAGE-ASSETS.md`) is generic. Replace it with MedihubX's own photos where possible.
 > 8. Only after all of the above, set `NEXT_PUBLIC_SHOW_EDITORIAL_NOTES=false` and `ALLOW_INDEXING=true`, and rebuild.
 
 ---
@@ -101,6 +101,9 @@ See `.env.example` for the full annotated list. None are required for local demo
 | `NEXT_PUBLIC_COMPANY_PHONE` | `+91 70406 36354` | Optional override of the main phone number |
 | `NEXT_PUBLIC_COMPANY_PHONE_2` | `+91 94200 05362` | Optional override of the second phone number |
 | `ALLOW_INDEXING` | `false` | When not `true`, `robots.txt` disallows everything and pages send `noindex`. |
+| `GOOGLE_SITE_VERIFICATION` | — | Google Search Console HTML-tag token (only the `content` value). |
+| `BING_SITE_VERIFICATION` | — | Bing Webmaster Tools `msvalidate.01` token. |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | — | Google Analytics 4 ID (`G-…`). Unset: no analytics and no consent banner. Set: consent banner, GA4 after "Accept", CSP updated automatically. |
 | `NEXT_PUBLIC_SHOW_EDITORIAL_NOTES` | `true` | Shows the on-page "Draft" and "Needs confirmation" labels. |
 | `CONTENT_SOURCE` | `demo` | `demo` = bundled sample data; `api` = your CMS/API. |
 | `CONTENT_API_URL` | — | Base URL of the content API (required when `CONTENT_SOURCE=api`). Server-only. |
@@ -230,7 +233,7 @@ The official logo (`logo/Final Logo.pdf`) is converted into web assets in `publi
 
 ## Images
 
-16 photos plus 2 original pattern SVGs are stored locally in `public/images/`. They are never hotlinked. **`public/images/ASSETS.md`** is the asset inventory, listing each file's source URL, what it shows, where it is used, and the licence (Unsplash License). The photos were resized to 2000 px WebP, and `next/image` serves responsive AVIF/WebP with lazy loading (hero and banner images load eagerly). Informative images have descriptive alt text. Background photos are decorative (`alt=""`).
+The page photos (Unsplash, plus four AI-generated images supplied by MedihubX) and 2 original pattern SVGs are stored locally in `public/images/`. They are never hotlinked. **`SEO/IMAGE-ASSETS.md`** is the asset inventory, listing each file's source URL, what it shows, where it is used, and the licence (Unsplash License). The photos were resized to 2000 px WebP, and `next/image` serves responsive AVIF/WebP with lazy loading (hero and banner images load eagerly). Informative images have descriptive alt text. Background photos are decorative (`alt=""`).
 
 ## Office map
 
@@ -238,9 +241,25 @@ The Contact and About pages embed a Google Map of the office (`mapQuery` in `src
 
 ## SEO
 
-- Unique title, description, canonical URL, Open Graph and Twitter metadata on every page (`pageMetadata()` in `src/lib/seo.ts`), with a page-specific social image where relevant.
-- Structured data: Organization (verified company details only) and WebSite in the root layout, BreadcrumbList on every page with breadcrumbs, and Article on article pages.
-- `sitemap.xml` (static routes plus every published product and article), `robots.txt`, clean URLs, a 404 page and error boundaries.
+The full SEO, GEO and AEO documentation is in the **`SEO/`** folder:
+
+| File | Contents |
+|---|---|
+| `SEO/SEO-AUDIT.md` | What was audited, what was fixed, test results, remaining work |
+| `SEO/KEYWORD-RESEARCH.md` | India keyword research and the keyword-to-page map used on the site |
+| `SEO/COMPETITOR-RESEARCH.md` | Competitor observations and content gaps |
+| `SEO/GEO-AEO-STRATEGY.md` | AI search / answer engines, structured data, crawler policy, llms.txt |
+| `SEO/CONTENT-STRATEGY.md` | Page purposes, editorial standards, 30-article calendar |
+| `SEO/IMAGE-ASSETS.md` | Every image, its source, licence and placement |
+| `SEO/PRODUCTION-LAUNCH-CHECKLIST.md` | Search Console, Bing, Analytics and launch steps |
+
+In the code:
+- Unique title, description, canonical URL, Open Graph and Twitter/X metadata on every page (`pageMetadata()` in `src/lib/seo.ts`). Every page has a share image; pages without their own use the generated brand card.
+- Sample products and placeholder articles are `noindex` and left out of the sitemap until real content is connected.
+- Structured data: Organization and WebSite on the home page (`src/lib/structured-data.ts`), BreadcrumbList on inner pages, FAQPage matching the visible FAQs, Article on article pages. No Product, review or rating markup.
+- FAQ sections on 7 pages (`src/content/faqs.ts`).
+- `sitemap.xml`, `robots.txt` (explicit search, AI-search and AI-training crawler groups), `llms.txt`, a 404 page with `noindex`, and `lang="en-IN"`.
+- Search Console and Bing verification tags from environment variables, and optional Google Analytics 4 that loads only after visitor consent.
 - Indexing stays off until `ALLOW_INDEXING=true`.
 
 ## Security
@@ -283,7 +302,7 @@ On a Node host (Vercel, Netlify, a VPS running `npm start`), run `npm ci && npm 
 - [ ] Real catalog connected (`CONTENT_SOURCE=api`), or demo products removed
 - [ ] Placeholder articles replaced with approved content, or removed
 - [ ] `INQUIRY_WEBHOOK_URL` (and secret) configured; real test inquiry received; rate limiting/CAPTCHA in place
-- [ ] Own photography replacing stock where possible (`public/images/ASSETS.md`)
+- [ ] Own photography replacing stock where possible (`SEO/IMAGE-ASSETS.md`)
 - [ ] `NEXT_PUBLIC_SITE_URL` set to the production domain
 - [ ] `NEXT_PUBLIC_SHOW_EDITORIAL_NOTES=false`, `ALLOW_INDEXING=true`, rebuild
 - [ ] Final check on desktop and mobile; submit the sitemap to search engines

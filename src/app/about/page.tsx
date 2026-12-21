@@ -14,9 +14,9 @@ import { solutionAreas, solutionHref } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us",
+  title: "About Us – Pharmaceutical Distributor in Pune",
   description:
-    "MedihubX (Medihubx Private Limited) is a Pune-based pharmaceutical distribution and healthcare supply-chain company. Our focus, mission, vision, values and directors.",
+    "Medihubx Private Limited is a pharmaceutical distribution and healthcare supply-chain company in Pimpri-Chinchwad, Pune: our mission, values and directors.",
   path: "/about",
   image: { src: "/images/about-team-meeting.webp", alt: "Business team in discussion around a meeting table" },
 });
@@ -105,8 +105,8 @@ export default function AboutPage() {
         <div className="container split split--media">
           <div className="media-photo">
             <Image
-              src="/images/warehouse-team-aisle.webp"
-              alt="Two warehouse staff with a scanner and clipboard walking along a shelving aisle"
+              src="/images/team-workshop-table.webp"
+              alt="Colleagues working through a plan together at a meeting table"
               fill
               sizes="(min-width: 900px) 50vw, 100vw"
             />
@@ -166,8 +166,8 @@ export default function AboutPage() {
           </div>
           <div className="media-photo">
             <Image
-              src="/images/order-processing-tablet.webp"
-              alt="Two people checking stock information on a tablet beside storage shelves"
+              src="/images/operations-clipboard-review.webp"
+              alt="Operations manager reviewing documents on a clipboard"
               fill
               sizes="(min-width: 900px) 50vw, 100vw"
             />
@@ -212,7 +212,7 @@ export default function AboutPage() {
         </section>
       )}
 
-      <CtaBand />
+      <CtaBand image="/images/team-office-discussion.webp" />
     </>
   );
 }

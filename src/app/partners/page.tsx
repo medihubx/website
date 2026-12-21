@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { FaqSection } from "@/components/FaqSection";
 import { Icon } from "@/components/Icon";
 import { InquiryForm } from "@/components/InquiryForm";
 import { PageHeader } from "@/components/PageHeader";
@@ -10,9 +11,9 @@ import { getPartners } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Supply Partners",
+  title: "Become a Pharmaceutical Supply Partner",
   description:
-    "Pharmaceutical manufacturers, medicine distributors, medical supply manufacturers, wholesalers, healthcare product vendors and logistics partners: start a supply partnership conversation with MedihubX.",
+    "Pharmaceutical manufacturers, distributors and medical supply companies: start a supply partnership with MedihubX, a healthcare distributor in Pune, Maharashtra.",
   path: "/partners",
   image: { src: "/images/partners-handshake.webp", alt: "Two business partners shaking hands across a meeting table" },
 });
@@ -165,6 +166,7 @@ export default async function PartnersPage() {
           </div>
         </div>
       </section>
+      <FaqSection group="partners" />
     </>
   );
 }
