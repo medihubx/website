@@ -1,0 +1,68 @@
+import type { Metadata, Viewport } from "next";
+import { Public_Sans } from "next/font/google";
+import { serverEnv } from "@/config/env";
+import { siteUrl } from "@/config/public-env";
+import { siteConfig } from "@/config/site";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import "./globals.css";
+
+const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans", display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: { default: `${siteConfig.name} — ${siteConfig.tagline}`, template: `%s | ${siteConfig.name}` },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    url: "/",
+    locale: "en",
+  },
+  twitter: { card: "summary_large_image" },
+  // Pre-launch safety: no indexing until ALLOW_INDEXING=true.
+  robots: serverEnv.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
+  formatDetection: { telephone: false, email: false, address: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#14212b",
+  width: "device-width",
+  initialScale: 1,
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteConfig.legalName || siteConfig.name,
+  url: siteUrl,
+  description: siteConfig.description,
+  ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
+  ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
+  ...(siteConfig.social.length ? { sameAs: siteConfig.social.map((s) => s.href) } : {}),
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={publicSans.variable}>
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to main content
+        </a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1} style={{ outline: "none" }}>
+          {children}
+        </main>
+        <SiteFooter />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+        />
+      </body>
+    </html>
+  );
+}

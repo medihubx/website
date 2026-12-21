@@ -1,0 +1,6 @@
+/** Browser-safe configuration (NEXT_PUBLIC_* variables are inlined at build time). */
+
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+
+/** On-page "Editable content" / "Needs confirmation" notes. Turn off after content review. */
+export const showEditorialNotes = (process.env.NEXT_PUBLIC_SHOW_EDITORIAL_NOTES ?? "true").toLowerCase() !== "false";
