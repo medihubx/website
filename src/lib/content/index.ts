@@ -15,7 +15,8 @@ import { normalizeArticle, normalizePartner, normalizeProduct } from "./normaliz
  */
 
 const source: ContentSourceKind = serverEnv.contentSource;
-const isPublished = (item: { published?: boolean }) => item.published !== false;
+const isPublished = (item: { published?: boolean; status?: string }) =>
+  item.published !== false && (item.status === undefined || item.status === "active");
 const defined = <T,>(v: T | undefined): v is T => v !== undefined;
 
 export const getProducts = cache(async (): Promise<SourcedResult<Product[]>> => {

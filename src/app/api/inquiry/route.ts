@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
 import { inquirySubmissionEnabled, serverEnv } from "@/config/env";
-import { inquiryTypes, parseInquiry, validateInquiry } from "@/lib/inquiry";
+import { inquiryTypes, organizationTypes, MIN_FILL_TIME_MS, parseInquiry, validateInquiry } from "@/lib/inquiry";
 
 /**
  * INQUIRY INTEGRATION POINT
@@ -12,6 +12,13 @@ import { inquiryTypes, parseInquiry, validateInquiry } from "@/lib/inquiry";
  * If no webhook is configured the route responds 503 with { mode: "demo" }
  * and the form tells the visitor plainly that nothing was sent.
  * Nothing is stored or logged here — submissions contain personal data.
+ *
+ * SPAM PROTECTION
+ * Built in: a hidden honeypot field and a minimum fill-time check.
+ * Integration point: to add a CAPTCHA (e.g. Cloudflare Turnstile, hCaptcha,
+ * reCAPTCHA), render its widget in InquiryForm, send its token with the
+ * payload, and verify it in `verifySpamProtection` below with a server-side
+ * secret. Add rate limiting at your host, CDN or WAF.
  */
 
 export const dynamic = "force-dynamic";
@@ -40,9 +47,9 @@ export async function POST(request: Request) {
 
   const input = parseInquiry(json);
 
-  // Honeypot filled in: likely a bot. Respond generically without forwarding.
-  if (input.website) {
-    return NextResponse.json({ message: "Your inquiry could not be accepted." }, { status: 400 });
+  // Honeypot filled in or submitted implausibly fast: likely a bot. Respond generically without forwarding.
+  if (!(await verifySpamProtection(input))) {
+    return NextResponse.json({ message: "Your inquiry could not be accepted. Please try again, or contact us by email." }, { status: 400 });
   }
 
   const errors = validateInquiry(input);
@@ -58,6 +65,8 @@ export async function POST(request: Request) {
       organization: input.organization.trim(),
       email: input.email.trim(),
       phone: input.phone.trim() || null,
+      organizationType: input.organizationType,
+      organizationTypeLabel: organizationTypes.find((o) => o.value === input.organizationType)?.label,
       inquiryType: input.inquiryType,
       inquiryTypeLabel: inquiryTypes.find((t) => t.value === input.inquiryType)?.label,
       interest: input.interest.trim() || null,
@@ -89,4 +98,15 @@ export async function POST(request: Request) {
   }
 
   return NextResponse.json({ ok: true });
+}
+
+/**
+ * Returns false for submissions that look automated. Extend this to verify a
+ * CAPTCHA token if you add one (see the note at the top of this file).
+ */
+async function verifySpamProtection(input: ReturnType<typeof parseInquiry>): Promise<boolean> {
+  if (input.website) return false;
+  const elapsed = Date.now() - input.startedAt;
+  if (!input.startedAt || elapsed < MIN_FILL_TIME_MS) return false;
+  return true;
 }

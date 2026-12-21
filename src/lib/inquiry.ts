@@ -4,11 +4,14 @@
  */
 
 export const inquiryTypes = [
-  { value: "quote", label: "Request a quote" },
-  { value: "product", label: "Product information" },
+  { value: "pharmaceutical-supply", label: "Pharmaceutical supply" },
+  { value: "medical-supplies", label: "Medical supplies" },
+  { value: "hospital-procurement", label: "Hospital procurement" },
+  { value: "pharmacy-supply", label: "Pharmacy supply" },
+  { value: "warehouse-inventory", label: "Warehouse / inventory solutions" },
+  { value: "technology-platform", label: "Technology platform" },
   { value: "partnership", label: "Supply partnership" },
   { value: "general", label: "General inquiry" },
-  { value: "media", label: "Media inquiry" },
 ] as const;
 
 export type InquiryType = (typeof inquiryTypes)[number]["value"];
@@ -17,20 +20,57 @@ export function isInquiryType(v: unknown): v is InquiryType {
   return inquiryTypes.some((t) => t.value === v);
 }
 
+export const organizationTypes = [
+  { value: "hospital", label: "Hospital" },
+  { value: "pharmacy", label: "Pharmacy" },
+  { value: "healthcare-institution", label: "Healthcare institution" },
+  { value: "distributor", label: "Pharmaceutical distributor" },
+  { value: "manufacturer-supplier", label: "Manufacturer / supplier" },
+  { value: "other", label: "Other" },
+] as const;
+
+export type OrganizationType = (typeof organizationTypes)[number]["value"];
+
+export function isOrganizationType(v: unknown): v is OrganizationType {
+  return organizationTypes.some((o) => o.value === v);
+}
+
+/** Inquiry category to pre-select when someone inquires about a product in a given catalog category. */
+export function productInquiryType(categorySlug: string): InquiryType {
+  switch (categorySlug) {
+    case "medicines":
+      return "pharmaceutical-supply";
+    case "surgical-supplies":
+    case "consumables":
+    case "medical-equipment":
+      return "medical-supplies";
+    case "hospital-supplies":
+      return "hospital-procurement";
+    default:
+      return "general";
+  }
+}
+
+/** Minimum time (ms) between the form rendering and submission; faster posts are treated as automated. */
+export const MIN_FILL_TIME_MS = 2500;
+
 export interface InquiryInput {
   name: string;
   organization: string;
   email: string;
   phone: string;
   inquiryType: InquiryType | "";
+  organizationType: OrganizationType | "";
   interest: string;
   message: string;
   consent: boolean;
   /** Honeypot — must stay empty. */
   website: string;
+  /** Epoch ms when the form was first rendered (spam timing check). */
+  startedAt: number;
 }
 
-export type InquiryField = Exclude<keyof InquiryInput, "website">;
+export type InquiryField = Exclude<keyof InquiryInput, "website" | "startedAt">;
 export type InquiryErrors = Partial<Record<InquiryField, string>>;
 
 export const emptyInquiry: InquiryInput = {
@@ -39,10 +79,12 @@ export const emptyInquiry: InquiryInput = {
   email: "",
   phone: "",
   inquiryType: "",
+  organizationType: "",
   interest: "",
   message: "",
   consent: false,
   website: "",
+  startedAt: 0,
 };
 
 const LIMITS = { name: 120, organization: 160, email: 254, phone: 40, interest: 200, message: 5000 } as const;
@@ -63,12 +105,14 @@ export function validateInquiry(input: InquiryInput): InquiryErrors {
   if (!org) e.organization = "Enter your organization's name.";
   else if (org.length > LIMITS.organization) e.organization = `Organization must be ${LIMITS.organization} characters or fewer.`;
 
-  if (!email) e.email = "Enter your work email address.";
+  if (!email) e.email = "Enter your business email address.";
   else if (email.length > LIMITS.email || !EMAIL_RE.test(email)) e.email = "Enter an email address in the format name@organization.com.";
 
   if (phone && (phone.length > LIMITS.phone || !PHONE_RE.test(phone))) e.phone = "Enter a valid phone number, or leave this field empty.";
 
-  if (!isInquiryType(input.inquiryType)) e.inquiryType = "Select the type of inquiry.";
+  if (!isInquiryType(input.inquiryType)) e.inquiryType = "Select an inquiry category.";
+
+  if (!isOrganizationType(input.organizationType)) e.organizationType = "Select your type of organization.";
 
   if (input.interest.trim().length > LIMITS.interest) e.interest = `Keep this to ${LIMITS.interest} characters or fewer.`;
 
@@ -86,16 +130,19 @@ export function parseInquiry(body: unknown): InquiryInput {
   const r = (typeof body === "object" && body !== null ? body : {}) as Record<string, unknown>;
   const s = (k: string) => (typeof r[k] === "string" ? (r[k] as string) : "");
   const type = s("inquiryType");
+  const orgType = s("organizationType");
   return {
     name: s("name"),
     organization: s("organization"),
     email: s("email"),
     phone: s("phone"),
     inquiryType: isInquiryType(type) ? type : "",
+    organizationType: isOrganizationType(orgType) ? orgType : "",
     interest: s("interest"),
     message: s("message"),
     consent: r.consent === true,
     website: s("website"),
+    startedAt: typeof r.startedAt === "number" && Number.isFinite(r.startedAt) ? r.startedAt : 0,
   };
 }
 
@@ -104,6 +151,7 @@ export const inquiryFieldOrder: InquiryField[] = [
   "organization",
   "email",
   "phone",
+  "organizationType",
   "inquiryType",
   "interest",
   "message",

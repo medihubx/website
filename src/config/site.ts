@@ -8,7 +8,17 @@
  *  times, customer numbers, partners) until they have been verified.
  *
  *  Empty contact fields are simply not rendered anywhere on the site.
+ *
+ *  Optional environment overrides (set at build time, see .env.example):
+ *    NEXT_PUBLIC_COMPANY_NAME, NEXT_PUBLIC_COMPANY_EMAIL, NEXT_PUBLIC_COMPANY_PHONE
+ *  The structured address is edited here, not through an environment variable.
  */
+
+/** Trimmed public env value, or undefined when unset/blank. */
+function publicEnv(value: string | undefined): string | undefined {
+  const v = value?.trim();
+  return v ? v : undefined;
+}
 
 export interface ContactDetails {
   email?: string;
@@ -49,11 +59,11 @@ const officeAddress: PostalAddress = {
 };
 
 export const siteConfig = {
-  name: "MedihubX",
+  name: publicEnv(process.env.NEXT_PUBLIC_COMPANY_NAME) ?? "MedihubX",
   /** Used in <title> and social cards. */
-  tagline: "Medical supply sourcing and distribution coordination",
+  tagline: "Pharmaceutical distribution & healthcare supply chain solutions",
   description:
-    "MedihubX connects medical product manufacturers, distributors and supply-chain partners with clinics, hospitals, pharmacies and other healthcare buyers.",
+    "MedihubX is a pharmaceutical distribution and healthcare supply-chain company connecting pharmacies, hospitals, healthcare institutions and supply partners through medicines distribution, medical supplies, warehouse and inventory management, and technology-enabled order coordination.",
   /** Registered legal entity name, shown in the footer, legal pages and structured data. */
   legalName: "Medihubx Private Limited",
 
@@ -77,8 +87,9 @@ export const siteConfig = {
 
   /** Contact channels — leave undefined until real, monitored channels exist. */
   contact: {
-    email: undefined,
-    phone: undefined,
+    email: publicEnv(process.env.NEXT_PUBLIC_COMPANY_EMAIL) ?? "info@medihubx.com",
+    /** Display format. The tel: link is derived from it. */
+    phone: publicEnv(process.env.NEXT_PUBLIC_COMPANY_PHONE) ?? "+91 70406 36354",
     businessHours: undefined,
   } satisfies ContactDetails as ContactDetails,
 
@@ -93,6 +104,11 @@ export const siteConfig = {
   operatingRegions: [] as { code: string; name: string; enabledCategories: string[] }[],
 } as const;
 
+/** tel: link value, e.g. "+91 70406 36354" -> "tel:+917040636354". */
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}
+
 /** Google Maps links for the office address (no API key required). */
 export function mapLinks(address: PostalAddress) {
   const q = encodeURIComponent(address.mapQuery);
@@ -103,29 +119,65 @@ export function mapLinks(address: PostalAddress) {
   };
 }
 
-export const navigation = [
+export interface NavLink {
+  href: string;
+  label: string;
+  /** Short description shown in dropdown menus. */
+  description?: string;
+}
+
+export interface NavItem extends NavLink {
+  /** Dropdown entries. The parent href is used for active-state matching. */
+  children?: NavLink[];
+}
+
+export const navigation: NavItem[] = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/solutions", label: "Solutions" },
+  { href: "/about", label: "About Us" },
+  {
+    href: "/solutions",
+    label: "Solutions",
+    children: [
+      { href: "/solutions/pharmaceutical-distribution", label: "Pharmaceutical Distribution", description: "Medicine sourcing and distribution coordination" },
+      { href: "/solutions/medical-supplies", label: "Medical & Surgical Supplies", description: "Consumables, surgical products and equipment" },
+      { href: "/solutions/hospitals-pharmacies", label: "Hospital & Pharmacy Solutions", description: "Procurement, ordering and supply coordination" },
+      { href: "/solutions/warehouse-inventory", label: "Warehouse & Inventory Management", description: "Stock records, allocation and replenishment" },
+    ],
+  },
+  { href: "/technology", label: "Technology Platform" },
   { href: "/products", label: "Products" },
-  { href: "/partners", label: "Supply partners" },
-  { href: "/media", label: "Media hub" },
-] as const;
+  { href: "/partners", label: "Supply Partners" },
+  { href: "/insights", label: "Insights" },
+  { href: "/contact", label: "Contact Us" },
+];
+
+/** Primary call to action (header button). */
+export const primaryCta = { href: "/partners#partner-inquiry", label: "Become a Supply Partner" } as const;
+/** Secondary call to action (top bar, mobile menu). */
+export const secondaryCta = { href: "/contact?type=general", label: "Request an Inquiry" } as const;
 
 export const footerNavigation = {
   company: [
-    { href: "/about", label: "About MedihubX" },
-    { href: "/solutions", label: "Solutions" },
-    { href: "/media", label: "Media hub" },
+    { href: "/about", label: "About Us" },
+    { href: "/technology", label: "Technology Platform" },
+    { href: "/products", label: "Products" },
+    { href: "/insights", label: "Insights" },
+    { href: "/contact", label: "Contact Us" },
+  ],
+  solutions: [
+    { href: "/solutions/pharmaceutical-distribution", label: "Pharmaceutical Distribution" },
+    { href: "/solutions/medical-supplies", label: "Medical & Surgical Supplies" },
+    { href: "/solutions/hospitals-pharmacies", label: "Hospital & Pharmacy Solutions" },
+    { href: "/solutions/warehouse-inventory", label: "Warehouse & Inventory Management" },
   ],
   work: [
-    { href: "/products", label: "Product catalog" },
-    { href: "/contact?type=quote", label: "Request a quote" },
-    { href: "/partners", label: "Become a supply partner" },
-    { href: "/contact", label: "Contact" },
+    { href: "/partners", label: "Become a Supply Partner" },
+    { href: "/contact?type=general", label: "Request an Inquiry" },
+    { href: "/contact?type=hospital-procurement", label: "Hospital procurement" },
+    { href: "/contact?type=pharmacy-supply", label: "Pharmacy supply" },
   ],
   legal: [
-    { href: "/privacy", label: "Privacy" },
-    { href: "/terms", label: "Terms of use" },
+    { href: "/privacy-policy", label: "Privacy Policy" },
+    { href: "/terms-and-conditions", label: "Terms and Conditions" },
   ],
 } as const;

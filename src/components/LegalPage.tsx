@@ -6,7 +6,7 @@ import { PageHeader } from "./PageHeader";
 export function LegalPage({ doc }: { doc: LegalDocument }) {
   return (
     <>
-      <PageHeader eyebrow="Legal" title={doc.title} breadcrumbs={[{ label: doc.title }]} />
+      <PageHeader eyebrow="Legal" title={doc.title} breadcrumbs={[{ label: doc.title }]} pattern />
       <section className="section section--tight">
         <div className="container stack-lg">
           {!doc.approved && (

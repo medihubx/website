@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 /**
  * ===========================================================================
  *  LEGAL PAGE STRUCTURE — DRAFT, NOT LEGAL ADVICE
@@ -24,7 +25,7 @@ export interface LegalDocument {
 }
 
 export const privacyPolicy: LegalDocument = {
-  title: "Privacy policy",
+  title: "Privacy Policy",
   approved: false,
   sections: [
     {
@@ -52,27 +53,51 @@ export const privacyPolicy: LegalDocument = {
 };
 
 export const termsOfUse: LegalDocument = {
-  title: "Terms of use",
+  title: "Terms and conditions",
   approved: false,
   sections: [
     {
-      heading: "About this website",
+      heading: "Website usage",
       body: [
         "This website is operated by Medihubx Private Limited (CIN U86100PN2026PTC260375), a company incorporated in India.",
-        "[State the purpose of the site: information and business inquiries only.]",
+        "[State the purpose of the site — information about MedihubX's pharmaceutical distribution and healthcare supply-chain services, and business inquiries — and the conditions of acceptable use.]",
       ],
     },
     {
-      heading: "No offer to sell",
+      heading: "Intellectual property",
+      body: ["[Ownership of website content, the MedihubX name and logo, licensed photography, and third-party trademarks.]"],
+    },
+    {
+      heading: "Business inquiries",
       body: [
-        "[State that catalog content is for information only, that no products are sold through this website, and that availability, pricing and terms are confirmed separately in writing.]",
+        "[State that submitting an inquiry does not create an order, contract or commitment, and that any supply or services are subject to separate written terms.]",
       ],
     },
-    { heading: "No medical advice", body: ["[State that content on this website is not medical advice and should not be used to make clinical decisions.]"] },
-    { heading: "Product information", body: ["[Explain that product descriptions are supplied by manufacturers or distributors and how errors are handled.]"] },
-    { heading: "Intellectual property", body: ["[Ownership of site content and third-party trademarks.]"] },
+    {
+      heading: "Product information",
+      body: [
+        "[State that catalog content is for information only, that no products are sold through this website, that availability, pricing and terms are confirmed separately in writing, and that descriptions are supplied by manufacturers, distributors or vendors.]",
+        "[State that content on this website is not medical advice and must not be used to make clinical decisions.]",
+      ],
+    },
+    {
+      heading: "Third-party links",
+      body: ["[Responsibility for linked third-party websites and services, including embedded maps.]"],
+    },
     { heading: "Liability", body: ["[Limitation of liability, as advised by legal counsel.]"] },
     { heading: "Governing law", body: ["[Applicable law and jurisdiction — e.g. the laws of India and courts at Pune, as advised by legal counsel.]"] },
-    { heading: "Changes", body: ["[How changes to these terms are communicated.]"] },
+    {
+      heading: "Contact information",
+      body: [
+        [
+          siteConfig.legalName,
+          siteConfig.address?.lines.join(", "),
+          siteConfig.contact.email && `Email: ${siteConfig.contact.email}`,
+          siteConfig.contact.phone && `Phone: ${siteConfig.contact.phone}`,
+        ]
+          .filter(Boolean)
+          .join(". ") + ".",
+      ],
+    },
   ],
 };

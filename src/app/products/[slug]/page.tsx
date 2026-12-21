@@ -8,6 +8,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { ProductImage } from "@/components/ProductImage";
 import { getProductCategory } from "@/config/categories";
 import { getProductBySlug, getProducts } from "@/lib/content";
+import { productInquiryType } from "@/lib/inquiry";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -40,7 +41,8 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
   const isSample = source === "demo";
   const [primary, ...rest] = product.images;
   const related = all.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 3);
-  const inquiryHref = `/contact?type=quote&interest=${encodeURIComponent(
+  const inquiryType = productInquiryType(category.slug);
+  const inquiryHref = `/contact?type=${inquiryType}&interest=${encodeURIComponent(
     product.productCode ? `${product.name} (${product.productCode})` : product.name,
   )}`;
 

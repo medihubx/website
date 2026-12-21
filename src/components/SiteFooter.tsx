@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { footerNavigation, mapLinks, siteConfig } from "@/config/site";
+import { footerNavigation, mapLinks, siteConfig, telHref } from "@/config/site";
+import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
 export function SiteFooter() {
@@ -25,11 +26,20 @@ export function SiteFooter() {
               </address>
             )}
             {(contact.email || contact.phone) && (
-              <p>
-                {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
-                {contact.email && contact.phone && " · "}
-                {contact.phone && <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>}
-              </p>
+              <ul className="footer-contact">
+                {contact.phone && (
+                  <li>
+                    <Icon name="phone" />
+                    <a href={telHref(contact.phone)}>{contact.phone}</a>
+                  </li>
+                )}
+                {contact.email && (
+                  <li>
+                    <Icon name="mail" />
+                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  </li>
+                )}
+              </ul>
             )}
           </div>
 
@@ -37,6 +47,18 @@ export function SiteFooter() {
             <h2 id="footer-company">Company</h2>
             <ul>
               {footerNavigation.company.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-labelledby="footer-solutions">
+            <h2 id="footer-solutions">
+              <Link href="/solutions">Solutions</Link>
+            </h2>
+            <ul>
+              {footerNavigation.solutions.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href}>{l.label}</Link>
                 </li>
@@ -53,32 +75,31 @@ export function SiteFooter() {
               ))}
             </ul>
           </nav>
-          <nav aria-labelledby="footer-legal">
-            <h2 id="footer-legal">Legal</h2>
-            <ul>
-              {footerNavigation.legal.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href}>{l.label}</Link>
-                </li>
-              ))}
-              {social.map((s) => (
-                <li key={s.href}>
-                  <a href={s.href} rel="noopener noreferrer" target="_blank">
-                    {s.label}
-                    <span className="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
 
         <div className="footer-bottom">
           <p>
-            © {year} {legalName}. CIN: {company.cin}
+            © {year} {legalName}. All rights reserved. CIN: {company.cin}
           </p>
-          <p>Information on this website is not medical advice. Product availability and terms are confirmed directly by MedihubX.</p>
+          <ul className="footer-legal">
+            {footerNavigation.legal.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+            {social.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} rel="noopener noreferrer" target="_blank">
+                  {s.label}
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+        <p className="footer-disclaimer">
+          Information on this website is not medical advice. Product availability, scope and terms are confirmed directly by MedihubX.
+        </p>
       </div>
     </footer>
   );

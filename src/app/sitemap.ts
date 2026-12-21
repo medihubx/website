@@ -1,10 +1,23 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/config/public-env";
+import { solutionAreas } from "@/content/solutions";
 import { getArticles, getProducts } from "@/lib/content";
 
 export const revalidate = 3600;
 
-const staticRoutes = ["/", "/about", "/solutions", "/products", "/partners", "/media", "/contact", "/privacy", "/terms"];
+const staticRoutes = [
+  "/",
+  "/about",
+  "/solutions",
+  ...solutionAreas.map((a) => `/solutions/${a.slug}`),
+  "/technology",
+  "/products",
+  "/partners",
+  "/insights",
+  "/contact",
+  "/privacy-policy",
+  "/terms-and-conditions",
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = staticRoutes.map((path) => ({
@@ -19,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const p of products) entries.push({ url: `${siteUrl}/products/${p.slug}`, changeFrequency: "weekly", priority: 0.5 });
     for (const a of articles)
       entries.push({
-        url: `${siteUrl}/media/${a.slug}`,
+        url: `${siteUrl}/insights/${a.slug}`,
         changeFrequency: "monthly",
         priority: 0.5,
         ...(a.publishedAt ? { lastModified: a.publishedAt } : {}),

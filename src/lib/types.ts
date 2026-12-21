@@ -19,6 +19,12 @@ export interface ProductCategory {
   description: string;
 }
 
+/**
+ * Catalog listing lifecycle. This is NOT stock or availability — it only
+ * controls whether an entry is listed. Only "active" entries are shown.
+ */
+export type ProductStatus = "active" | "draft" | "archived";
+
 export interface Product {
   id: string;
   slug: string;
@@ -29,6 +35,8 @@ export interface Product {
   manufacturer?: string;
   productCode?: string;
   images: MediaImage[];
+  /** Listing status (not stock). Defaults to "active". */
+  status?: ProductStatus;
   /** Entries with `published: false` are never shown. Defaults to true. */
   published?: boolean;
 }

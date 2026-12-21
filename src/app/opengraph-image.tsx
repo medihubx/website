@@ -23,13 +23,13 @@ export default async function OpengraphImage() {
           justifyContent: "center",
           gap: 36,
           background: "#ffffff",
-          borderBottom: "16px solid #52a6b2",
+          borderBottom: "16px solid #0b2341",
           fontFamily: "sans-serif",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoSrc} width={620} height={290} alt="" />
-        <div style={{ fontSize: 34, color: "#33474d", textAlign: "center", maxWidth: 900 }}>{siteConfig.tagline}</div>
+        <div style={{ fontSize: 34, color: "#2b3a52", textAlign: "center", maxWidth: 900 }}>{siteConfig.tagline}</div>
       </div>
     ),
     size,

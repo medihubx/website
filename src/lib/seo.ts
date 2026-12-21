@@ -9,10 +9,12 @@ interface PageMetaInput {
   type?: "website" | "article";
   publishedTime?: string;
   noIndex?: boolean;
+  /** Social sharing image (path under /public or absolute URL). Defaults to the generated brand card. */
+  image?: { src: string; alt: string };
 }
 
 /** Consistent per-page metadata: title, description, canonical, Open Graph and Twitter. */
-export function pageMetadata({ title, description, path, type = "website", publishedTime, noIndex }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, type = "website", publishedTime, noIndex, image }: PageMetaInput): Metadata {
   return {
     title,
     description,
@@ -24,6 +26,7 @@ export function pageMetadata({ title, description, path, type = "website", publi
       siteName: siteConfig.name,
       type,
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
+      ...(image ? { images: [{ url: image.src, alt: image.alt }] } : {}),
     },
     twitter: { card: "summary_large_image", title: `${title} | ${siteConfig.name}`, description },
     ...(noIndex ? { robots: { index: false, follow: false } } : {}),

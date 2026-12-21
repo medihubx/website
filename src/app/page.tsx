@@ -1,73 +1,132 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
-import { NeedsConfirmation } from "@/components/EditorialNote";
-import { HeroArt } from "@/components/HeroArt";
+import { Ecosystem } from "@/components/Ecosystem";
 import { Icon } from "@/components/Icon";
-import { enabledProductCategories } from "@/config/categories";
-import { homeCopy, services } from "@/content/pages";
-import { getPartners } from "@/lib/content";
+import { PlatformMockup } from "@/components/PlatformMockup";
+import { SupplyFlow } from "@/components/SupplyFlow";
+import { siteConfig, telHref } from "@/config/site";
+import { homeCopy } from "@/content/pages";
+import { platformHighlights, solutionAreas, solutionHref, supplyFlowOverview } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: siteConfig.tagline, description: siteConfig.description, path: "/" }),
   title: { absolute: `${siteConfig.name} — ${siteConfig.tagline}` },
 };
 
-export default async function HomePage() {
-  const { hero, categoriesIntro, process, partners: partnersCopy } = homeCopy;
-  const { data: partners } = await getPartners();
+const whyIcons = ["pill", "chart", "hospital", "layers", "handshake", "support"] as const;
+
+export default function HomePage() {
+  const { hero, overview, verticals, technology, flow, why } = homeCopy;
+  const { contact } = siteConfig;
 
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
+      {/* 1 · Hero */}
+      <section className="hero hero--image" aria-labelledby="hero-title">
+        {/* Decorative background photo (stock image, see public/images/ASSETS.md). */}
+        <Image src="/images/warehouse-cartons-racking.webp" alt="" fill priority sizes="100vw" className="hero__bg" />
+        <div className="hero__overlay" aria-hidden="true" />
         <div className="container hero__grid">
-          <div>
+          <div className="hero__content">
             <p className="eyebrow">{hero.eyebrow}</p>
-            <h1 id="hero-title" style={{ marginTop: "1rem" }}>
-              {hero.title}
-            </h1>
+            <h1 id="hero-title">{hero.title}</h1>
             <p className="lead">{hero.body}</p>
             <div className="btn-row">
-              <Link href="/products" className="btn btn--primary">
-                Explore products <Icon name="arrow" className="arrow" />
+              <Link href="/solutions" className="btn btn--primary btn--lg">
+                Explore Our Solutions <Icon name="arrow" className="arrow" />
               </Link>
-              <Link href="/contact?type=quote" className="btn">
-                Request a quote
+              <Link href="/partners" className="btn btn--on-dark btn--lg">
+                Become a Supply Partner
+              </Link>
+              <Link href="/contact" className="btn btn--link-on-dark btn--lg">
+                Contact Our Team
               </Link>
             </div>
+            <ul className="hero__contact" aria-label="Contact MedihubX">
+              {contact.phone && (
+                <li>
+                  <Icon name="phone" />
+                  <a href={telHref(contact.phone)}>{contact.phone}</a>
+                </li>
+              )}
+              {contact.email && (
+                <li>
+                  <Icon name="mail" />
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                </li>
+              )}
+            </ul>
           </div>
-          <HeroArt />
+
+          {/* Original composition: pharmacy stock and warehouse operations. */}
+          <ul className="hero__collage" aria-label="Featured solutions">
+            <li className="hero__tile hero__tile--a">
+              <Link href="/solutions/pharmaceutical-distribution">
+                <Image src="/images/pharmacy-storeroom.webp" alt="" fill priority sizes="(min-width: 960px) 320px, 50vw" />
+                <span className="hero__tile-label">
+                  <Icon name="pill" /> Pharmaceutical Distribution
+                </span>
+              </Link>
+            </li>
+            <li className="hero__tile hero__tile--b">
+              <Link href="/solutions/warehouse-inventory">
+                <Image src="/images/warehouse-team-aisle.webp" alt="" fill priority sizes="(min-width: 960px) 320px, 50vw" />
+                <span className="hero__tile-label">
+                  <Icon name="warehouse" /> Warehouse &amp; Inventory
+                </span>
+              </Link>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="categories-title">
+      {/* 2 · Business overview — supply-chain ecosystem */}
+      <section className="section" aria-labelledby="overview-title">
+        <div className="container stack-lg">
+          <div className="section-head section-head--center">
+            <p className="eyebrow">{overview.eyebrow}</p>
+            <h2 id="overview-title">{overview.title}</h2>
+            <p className="lead">{overview.body}</p>
+          </div>
+          <Ecosystem />
+        </div>
+      </section>
+
+      {/* 3 · Core business verticals */}
+      <section className="section section--alt" aria-labelledby="verticals-title">
         <div className="container">
           <div className="section-head section-head--row">
             <div className="stack">
-              <p className="eyebrow">Catalog</p>
-              <h2 id="categories-title">{categoriesIntro.title}</h2>
-              <p className="lead">{categoriesIntro.body}</p>
+              <p className="eyebrow">{verticals.eyebrow}</p>
+              <h2 id="verticals-title">{verticals.title}</h2>
+              <p className="lead">{verticals.body}</p>
             </div>
             <Link href="/products" className="btn">
-              View full catalog <Icon name="arrow" className="arrow" />
+              Browse the product catalog <Icon name="arrow" className="arrow" />
             </Link>
           </div>
-          <ul className="grid grid--4" style={{ listStyle: "none" }}>
-            {enabledProductCategories.map((c, i) => (
-              <li key={c.slug}>
-                <article className="card card--link">
-                  <span className="card__index">{String(i + 1).padStart(2, "0")}</span>
-                  <h3>
-                    <Link href={`/products?category=${c.slug}`} className="card__link">
-                      {c.name}
-                    </Link>
-                  </h3>
-                  <p className="small">{c.description}</p>
-                  <div className="card__footer">
-                    <span style={{ color: "var(--accent)", fontWeight: 600, display: "inline-flex", gap: "0.3rem", alignItems: "center" }}>
-                      Browse <Icon name="arrow" className="arrow" size={14} />
+          <ul className="grid grid--4 area-cards" style={{ listStyle: "none" }}>
+            {solutionAreas.map((a) => (
+              <li key={a.slug}>
+                <article className="card card--link card--media area-card">
+                  <div className="card__media">
+                    <Image src={a.cardImage.src} alt={a.cardImage.alt} fill sizes="(min-width: 1100px) 300px, (min-width: 640px) 50vw, 100vw" />
+                  </div>
+                  <div className="card__body">
+                    <span className="icon-badge icon-badge--sm" aria-hidden="true">
+                      <Icon name={a.icon} size={18} />
+                    </span>
+                    <h3>
+                      <Link href={solutionHref(a.slug)} className="card__link">
+                        {a.name}
+                      </Link>
+                    </h3>
+                    <p>{a.summary}</p>
+                    <span className="card__more" aria-hidden="true">
+                      Explore <Icon name="arrow" className="arrow" />
                     </span>
                   </div>
                 </article>
@@ -77,75 +136,85 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section section--alt" aria-labelledby="services-title">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">Services</p>
-            <h2 id="services-title">{homeCopy.services.title}</h2>
-            <p className="lead">{homeCopy.services.body}</p>
-          </div>
-          <div className="grid grid--3">
-            {services.map((s) => (
-              <article key={s.slug} className="card card--flat">
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-                {s.needsConfirmation && <NeedsConfirmation />}
-              </article>
-            ))}
-          </div>
-          <p style={{ marginTop: "2rem" }}>
-            <Link href="/solutions">
-              Read more about MedihubX solutions <span aria-hidden="true">→</span>
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="process-title">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">Process</p>
-            <h2 id="process-title">{process.title}</h2>
-            <p className="lead">{process.body}</p>
-          </div>
-          <ol className="steps">
-            {process.steps.map((step) => (
-              <li key={step.title}>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section section--alt" aria-labelledby="partners-title">
-        <div className="container split">
-          <div className="stack">
-            <p className="eyebrow">Supply partners</p>
-            <h2 id="partners-title">{partnersCopy.title}</h2>
-          </div>
+      {/* 4 · Technology-enabled supply chain */}
+      <section className="section section--dark" aria-labelledby="technology-title">
+        <div className="container split split--media">
           <div className="stack-lg">
-            <p className="lead">{partnersCopy.body}</p>
-            {partners.length > 0 && (
-              <ul className="grid grid--2" style={{ listStyle: "none" }} aria-label="Verified MedihubX partners">
-                {partners.map((p) => (
-                  <li key={p.id} className="card">
-                    <h3>{p.name}</h3>
-                    <p className="small">{p.description}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <div className="stack">
+              <p className="eyebrow">{technology.eyebrow}</p>
+              <h2 id="technology-title">{technology.title}</h2>
+              <p className="lead">{technology.body}</p>
+            </div>
+            <ul className="tech-list">
+              {platformHighlights.map((h) => (
+                <li key={h.title}>
+                  <span className="icon-badge icon-badge--sm" aria-hidden="true">
+                    <Icon name={h.icon} size={18} />
+                  </span>
+                  <div>
+                    <h3>{h.title}</h3>
+                    <p>{h.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="small on-dark-muted">{technology.note}</p>
             <div className="btn-row">
-              <Link href="/partners" className="btn btn--dark">
-                Become a supply partner <Icon name="arrow" className="arrow" />
+              <Link href="/technology" className="btn btn--on-dark">
+                Explore the technology platform <Icon name="arrow" className="arrow" />
               </Link>
             </div>
           </div>
+          <PlatformMockup />
         </div>
       </section>
 
+      {/* 5 · How our supply chain works */}
+      <section className="section section--pattern" aria-labelledby="flow-title">
+        <div className="container">
+          <div className="section-head section-head--center">
+            <p className="eyebrow">{flow.eyebrow}</p>
+            <h2 id="flow-title">{flow.title}</h2>
+            <p className="lead">{flow.body}</p>
+          </div>
+          <SupplyFlow steps={supplyFlowOverview} note={flow.note} />
+        </div>
+      </section>
+
+      {/* 6 · Why work with us */}
+      <section className="section section--alt" aria-labelledby="why-title">
+        <div className="container split split--media">
+          <div className="media-photo media-photo--tall">
+            <Image
+              src="/images/pharmacy-dispensary.webp"
+              alt="Pharmacist taking a medicine carton from a pharmacy shelf"
+              fill
+              sizes="(min-width: 900px) 50vw, 100vw"
+            />
+          </div>
+          <div className="stack-lg">
+            <div className="stack">
+              <p className="eyebrow">{why.eyebrow}</p>
+              <h2 id="why-title">{why.title}</h2>
+            </div>
+            <ul className="value-list value-list--2">
+              {why.items.map((item, i) => (
+                <li key={item.title}>
+                  <span className="icon-badge icon-badge--sm" aria-hidden="true">
+                    <Icon name={whyIcons[i] ?? "check"} size={18} />
+                  </span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p className="muted">{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 7 · Partnership CTA */}
       <CtaBand />
     </>
   );

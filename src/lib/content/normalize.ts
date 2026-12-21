@@ -1,4 +1,4 @@
-import type { Article, MediaImage, Partner, Product } from "@/lib/types";
+import type { Article, MediaImage, Partner, Product, ProductStatus } from "@/lib/types";
 
 /**
  * Defensive normalisers: convert unknown API records into typed models and
@@ -46,6 +46,7 @@ export function normalizeProduct(v: unknown): Product | undefined {
     manufacturer: str(v.manufacturer),
     productCode: str(v.productCode),
     images: Array.isArray(v.images) ? v.images.map(image).filter((i): i is MediaImage => Boolean(i)) : [],
+    status: productStatus(v.status),
     published: optBool(v.published),
   };
 }
@@ -82,4 +83,8 @@ export function normalizePartner(v: unknown): Partner | undefined {
     website: website && /^https?:\/\//.test(website) ? website : undefined,
     verified: v.verified === true,
   };
+}
+
+function productStatus(v: unknown): ProductStatus | undefined {
+  return v === "active" || v === "draft" || v === "archived" ? v : undefined;
 }

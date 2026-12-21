@@ -1,93 +1,89 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
-import { NeedsConfirmation } from "@/components/EditorialNote";
-import { Notice } from "@/components/Notice";
+import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
-import { solutionsCopy, type CopyItem } from "@/content/pages";
+import { solutionsCopy } from "@/content/pages";
+import { solutionAreas, solutionHref } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Solutions",
-  description: "Product sourcing, distribution coordination and supply-chain partnership for medical buyers and supply partners.",
+  description:
+    "Pharmaceutical distribution, medical and surgical supplies, hospital and pharmacy solutions, and warehouse and inventory management from MedihubX.",
   path: "/solutions",
+  image: { src: "/images/warehouse-cartons-racking.webp", alt: "Warehouse aisle with high racking holding palletised cartons" },
 });
 
-function ServiceList({ items }: { items: readonly CopyItem[] }) {
-  return (
-    <ul className="grid" style={{ listStyle: "none" }}>
-      {items.map((item) => (
-        <li key={item.title} className="card">
-          <h3>{item.title}</h3>
-          <p>{item.body}</p>
-          {item.needsConfirmation && <NeedsConfirmation />}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export default function SolutionsPage() {
-  const { intro, buyers, partners, scopeNote } = solutionsCopy;
+  const { intro, scopeNote } = solutionsCopy;
   return (
     <>
       <PageHeader
-        eyebrow="Solutions"
+        eyebrow={intro.eyebrow}
         title={intro.title}
         lead={intro.body}
         breadcrumbs={[{ label: "Solutions" }]}
-        actions={
-          <>
-            <a href="#buyers" className="btn">
-              For medical buyers
-            </a>
-            <a href="#partners" className="btn">
-              For supply partners
-            </a>
-          </>
-        }
+        image={{ src: "/images/warehouse-cartons-racking.webp", position: "center 40%" }}
       />
 
-      <section id="buyers" className="section" aria-labelledby="buyers-title">
-        <div className="container split">
-          <div className="stack">
-            <p className="eyebrow">Buyers</p>
-            <h2 id="buyers-title">{buyers.title}</h2>
-            <p className="lead">{buyers.body}</p>
-            <div className="btn-row">
-              <Link href="/contact?type=quote" className="btn btn--primary">
-                Request a quote
-              </Link>
-              <Link href="/products" className="btn">
-                Explore products
-              </Link>
-            </div>
-          </div>
-          <ServiceList items={buyers.items} />
+      <section className="section" aria-labelledby="areas-title">
+        <div className="container stack-lg">
+          <h2 id="areas-title" className="visually-hidden">
+            Solution areas
+          </h2>
+          <ul className="area-list">
+            {solutionAreas.map((a, i) => (
+              <li key={a.slug}>
+                <article className={`area-row${i % 2 === 1 ? " area-row--reverse" : ""}`} aria-labelledby={`area-${a.slug}`}>
+                  <div className="area-row__media">
+                    <Image src={a.cardImage.src} alt={a.cardImage.alt} fill sizes="(min-width: 960px) 50vw, 100vw" />
+                  </div>
+                  <div className="area-row__body stack">
+                    <span className="icon-badge" aria-hidden="true">
+                      <Icon name={a.icon} size={22} />
+                    </span>
+                    <h3 id={`area-${a.slug}`} className="h2">
+                      {a.name}
+                    </h3>
+                    <p className="lead">{a.header.lead}</p>
+                    <ul className="tag-list" aria-label={`${a.name}: services`}>
+                      {a.services.items.slice(0, 6).map((s) => (
+                        <li key={s.slug}>
+                          <Link href={`${solutionHref(a.slug)}#${s.slug}`} className="badge">
+                            {s.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="btn-row">
+                      <Link href={solutionHref(a.slug)} className="btn btn--primary">
+                        Explore<span className="visually-hidden"> {a.name}</span> <Icon name="arrow" className="arrow" />
+                      </Link>
+                      <Link href={`/contact?type=${a.cta.inquiryType}`} className="btn">
+                        Inquire
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+          <p className="small muted">{scopeNote}</p>
         </div>
       </section>
 
-      <section id="partners" className="section section--alt" aria-labelledby="partners-title">
-        <div className="container split">
+      <section className="section section--dark" aria-labelledby="platform-title">
+        <div className="container section-head--row section-head">
           <div className="stack">
-            <p className="eyebrow">Supply partners</p>
-            <h2 id="partners-title">{partners.title}</h2>
-            <p className="lead">{partners.body}</p>
-            <div className="btn-row">
-              <Link href="/partners" className="btn btn--dark">
-                Become a supply partner
-              </Link>
-            </div>
+            <p className="eyebrow">Technology Platform</p>
+            <h2 id="platform-title">Every solution is supported by the same web-based application</h2>
+            <p className="lead">Orders, stock records, warehouse coordination and procurement are organised in one system.</p>
           </div>
-          <ServiceList items={partners.items} />
-        </div>
-      </section>
-
-      <section className="section section--tight" aria-label="Scope of services">
-        <div className="container">
-          <Notice tone="info" title="About the scope of these services">
-            {scopeNote}
-          </Notice>
+          <Link href="/technology" className="btn btn--on-dark">
+            How our technology works <Icon name="arrow" className="arrow" />
+          </Link>
         </div>
       </section>
 

@@ -6,6 +6,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import type { Product, ProductCategory } from "@/lib/types";
 import { Icon } from "./Icon";
 import { ProductCard } from "./ProductCard";
+import { productInquiryType } from "@/lib/inquiry";
 
 interface ProductCatalogProps {
   products: Product[];
@@ -171,7 +172,7 @@ export function ProductCatalog({ products, categories, isSample }: ProductCatalo
               </button>
             )}
             <Link
-              href={`/contact?type=quote${query.trim() ? `&interest=${encodeURIComponent(query.trim())}` : activeCategory ? `&interest=${encodeURIComponent(activeCategory.name)}` : ""}`}
+              href={`/contact?type=${activeCategory ? productInquiryType(activeCategory.slug) : "general"}${query.trim() ? `&interest=${encodeURIComponent(query.trim())}` : activeCategory ? `&interest=${encodeURIComponent(activeCategory.name)}` : ""}`}
               className="btn btn--primary"
             >
               Ask MedihubX to source it

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArticleCard } from "@/components/ArticleCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Notice } from "@/components/Notice";
 import { ProductImage } from "@/components/ProductImage";
@@ -20,14 +21,14 @@ export async function generateStaticParams() {
   }
 }
 
-export async function generateMetadata({ params }: PageProps<"/media/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/insights/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const { data: article } = await getArticleBySlug(slug);
   if (!article) return { title: "Article not found" };
   const meta = pageMetadata({
     title: article.title,
     description: article.excerpt,
-    path: `/media/${article.slug}`,
+    path: `/insights/${article.slug}`,
     type: "article",
     publishedTime: article.publishedAt,
   });
@@ -37,15 +38,19 @@ export async function generateMetadata({ params }: PageProps<"/media/[slug]">): 
   return meta;
 }
 
-export default async function ArticlePage({ params }: PageProps<"/media/[slug]">) {
+export default async function ArticlePage({ params }: PageProps<"/insights/[slug]">) {
   const { slug } = await params;
-  const { data: article, source } = await getArticleBySlug(slug);
+  const [{ data: article, source }, { data: all }] = await Promise.all([getArticleBySlug(slug), getArticles()]);
   if (!article) notFound();
+  const related = [
+    ...all.filter((a) => a.id !== article.id && a.category === article.category),
+    ...all.filter((a) => a.id !== article.id && a.category !== article.category),
+  ].slice(0, 3);
 
   const category = getArticleCategory(article.category);
   const isPlaceholder = source === "demo";
   const paragraphs = article.body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-  const url = `${siteUrl}/media/${article.slug}`;
+  const url = `${siteUrl}/insights/${article.slug}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -56,14 +61,14 @@ export default async function ArticlePage({ params }: PageProps<"/media/[slug]">
     publisher: { "@type": "Organization", name: siteConfig.legalName || siteConfig.name },
     ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
     ...(article.author ? { author: { "@type": "Person", name: article.author } } : {}),
-    ...(article.image ? { image: article.image.src } : {}),
+    ...(article.image ? { image: article.image.src.startsWith("/") ? `${siteUrl}${article.image.src}` : article.image.src } : {}),
   };
 
   return (
     <>
       <div className="page-header" style={{ paddingBottom: "1.5rem" }}>
         <div className="container">
-          <Breadcrumbs items={[{ label: "Media hub", href: "/media" }, { label: article.title }]} />
+          <Breadcrumbs items={[{ label: "Insights", href: "/insights" }, { label: article.title }]} />
         </div>
       </div>
       <article className="section section--tight">
@@ -105,14 +110,33 @@ export default async function ArticlePage({ params }: PageProps<"/media/[slug]">
           <div style={{ maxWidth: "42rem" }}>
             <ShareLinks url={url} title={article.title} />
             <p style={{ marginTop: "2rem" }}>
-              <Link href="/media">
-                <span aria-hidden="true">←</span> Back to the Media hub
+              <Link href="/insights">
+                <span aria-hidden="true">←</span> Back to Insights
               </Link>
             </p>
           </div>
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </article>
+
+      {related.length > 0 && (
+        <section className="section section--alt" aria-labelledby="related-title">
+          <div className="container">
+            <div className="section-head">
+              <h2 id="related-title" style={{ fontSize: "var(--step-3)" }}>
+                Related insights
+              </h2>
+            </div>
+            <ul className="grid grid--3" style={{ listStyle: "none" }}>
+              {related.map((a) => (
+                <li key={a.id}>
+                  <ArticleCard article={a} isPlaceholder={isPlaceholder} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </>
   );
 }

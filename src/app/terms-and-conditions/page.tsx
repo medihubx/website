@@ -4,9 +4,9 @@ import { termsOfUse } from "@/content/legal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Terms of use",
-  description: "Terms governing the use of the MedihubX website.",
-  path: "/terms",
+  title: "Terms and Conditions",
+  description: "Terms and conditions governing the use of the MedihubX website.",
+  path: "/terms-and-conditions",
   noIndex: !termsOfUse.approved,
 });
 

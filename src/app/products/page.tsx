@@ -10,9 +10,11 @@ import { pageMetadata } from "@/lib/seo";
 import { CatalogSkeleton } from "./loading";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Product catalog",
-  description: "Browse the medical product categories MedihubX sources: medicines, surgical supplies, medical equipment and consumables.",
+  title: "Products",
+  description:
+    "Browse the B2B product categories MedihubX supplies: pharmaceutical medicines, surgical products, medical consumables, hospital supplies and healthcare equipment.",
   path: "/products",
+  image: { src: "/images/products-medicines.webp", alt: "Blister packs of tablets and capsules" },
 });
 
 export default async function ProductsPage() {
@@ -26,8 +28,9 @@ export default async function ProductsPage() {
       <PageHeader
         eyebrow="Catalog"
         title="Product catalog"
-        lead="Search and filter the products MedihubX can source. Availability, specifications and terms are confirmed directly by MedihubX — nothing is sold through this website."
+        lead="Search and filter the pharmaceutical and medical supply categories MedihubX supplies to pharmacies, hospitals and institutions. Availability, specifications and terms are confirmed directly by MedihubX — there is no online ordering, cart or prescription service."
         breadcrumbs={[{ label: "Products" }]}
+        image={{ src: "/images/products-medicines.webp", position: "center 40%" }}
       />
       <section className="section section--tight">
         <div className="container stack-lg">
@@ -36,7 +39,7 @@ export default async function ProductsPage() {
             <ProductCatalog products={products} categories={categories} isSample={source === "demo"} />
           </Suspense>
           <Notice tone="info" title="How purchasing works">
-            MedihubX does not sell products online. To check availability or receive a quote, <Link href="/contact?type=quote">send an inquiry</Link>.
+            MedihubX does not sell products online. To check availability or receive a quote, <Link href="/contact?type=general">send an inquiry</Link>.
             Product information on this site is not medical advice.
           </Notice>
         </div>

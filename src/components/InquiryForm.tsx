@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   emptyInquiry,
   inquiryFieldOrder,
@@ -11,6 +11,8 @@ import {
   type InquiryField,
   type InquiryInput,
   type InquiryType,
+  organizationTypes,
+  type OrganizationType,
 } from "@/lib/inquiry";
 import { Icon } from "./Icon";
 import { Notice } from "./Notice";
@@ -20,6 +22,7 @@ interface InquiryFormProps {
   submissionEnabled: boolean;
   initialType?: InquiryType;
   initialInterest?: string;
+  initialOrganizationType?: OrganizationType;
   /** Shown as an alternative channel in demo mode / on errors, if configured. */
   contactEmail?: string;
   submitLabel?: string;
@@ -35,11 +38,12 @@ type Status =
 
 const fieldLabels: Record<InquiryField, string> = {
   name: "Full name",
-  organization: "Organization",
-  email: "Work email",
-  phone: "Phone",
-  inquiryType: "Inquiry type",
-  interest: "Product or category of interest",
+  organization: "Organization name",
+  email: "Business email",
+  phone: "Contact number",
+  organizationType: "Organization type",
+  inquiryType: "Inquiry category",
+  interest: "Product or service of interest",
   message: "Message",
   consent: "Consent",
 };
@@ -48,6 +52,7 @@ export function InquiryForm({
   submissionEnabled,
   initialType,
   initialInterest,
+  initialOrganizationType,
   contactEmail,
   submitLabel = "Send inquiry",
   interestLabel = fieldLabels.interest,
@@ -57,8 +62,14 @@ export function InquiryForm({
   const [values, setValues] = useState<InquiryInput>({
     ...emptyInquiry,
     inquiryType: initialType ?? "",
+    organizationType: initialOrganizationType ?? "",
     interest: initialInterest ?? "",
   });
+  // Time the form became interactive, sent with the submission for the server's spam timing check.
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [attempted, setAttempted] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -100,7 +111,7 @@ export function InquiryForm({
       const res = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, startedAt: startedAt.current }),
       });
       const data = (await res.json().catch(() => ({}))) as { message?: string; errors?: InquiryErrors; mode?: string };
       if (res.ok) {
@@ -256,6 +267,29 @@ export function InquiryForm({
           {fieldError("phone")}
         </div>
 
+        <div className={fieldClass("organizationType")}>
+          <label htmlFor={id("organizationType")}>{fieldLabels.organizationType}</label>
+          <select
+            id={id("organizationType")}
+            className="select"
+            name="organizationType"
+            required
+            aria-required="true"
+            aria-invalid={Boolean(errors.organizationType)}
+            aria-describedby={describedBy("organizationType")}
+            value={values.organizationType}
+            onChange={(e) => update("organizationType", e.target.value as OrganizationType | "")}
+          >
+            <option value="">Select…</option>
+            {organizationTypes.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+          {fieldError("organizationType")}
+        </div>
+
         <div className={fieldClass("inquiryType")}>
           <label htmlFor={id("inquiryType")}>{fieldLabels.inquiryType}</label>
           <select
@@ -279,7 +313,7 @@ export function InquiryForm({
           {fieldError("inquiryType")}
         </div>
 
-        <div className={fieldClass("interest")}>
+        <div className={fieldClass("interest", "span-2")}>
           <label htmlFor={id("interest")}>
             {interestLabel} <span className="optional">(optional)</span>
           </label>
@@ -293,7 +327,7 @@ export function InquiryForm({
             onChange={(e) => update("interest", e.target.value)}
           />
           <p className="hint" id={id("interest-hint")}>
-            A product name, code or category.
+            A product name or code, category, or service.
           </p>
           {fieldError("interest")}
         </div>
@@ -312,7 +346,7 @@ export function InquiryForm({
             onChange={(e) => update("message", e.target.value)}
           />
           <p className="hint" id={id("message-hint")}>
-            Include quantities, specifications or timelines if relevant. Please do not include patient information.
+            Include quantities, specifications, systems or timelines if relevant. Please do not include patient information.
           </p>
           {fieldError("message")}
         </div>
@@ -332,7 +366,7 @@ export function InquiryForm({
             />
             <span>
               I agree that MedihubX may use these details to respond to my inquiry, as described in the{" "}
-              <Link href="/privacy">privacy policy</Link>.
+              <Link href="/privacy-policy">privacy policy</Link>.
             </span>
           </label>
           {fieldError("consent")}

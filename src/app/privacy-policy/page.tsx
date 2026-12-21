@@ -4,9 +4,9 @@ import { privacyPolicy } from "@/content/legal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Privacy policy",
+  title: "Privacy Policy",
   description: "How MedihubX handles personal information submitted through this website.",
-  path: "/privacy",
+  path: "/privacy-policy",
   noIndex: !privacyPolicy.approved,
 });
 

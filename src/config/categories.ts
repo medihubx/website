@@ -1,12 +1,13 @@
 import type { ArticleCategory, ProductCategory } from "@/lib/types";
 
 /**
- * Product categories shown in the catalog filters and on the home page.
+ * Product categories shown in the catalog filters.
  *
  * Remove or disable categories MedihubX does not supply, and confirm with MedihubX's
- * compliance/regulatory adviser which categories may be marketed in each
+ * compliance/regulatory adviser which healthcare categories may be marketed in each
  * operating region (e.g. prescription medicines are restricted in many
- * jurisdictions). `requiresRegionalReview` is a reminder flag only.
+ * jurisdictions and require the appropriate drug licences). `requiresRegionalReview`
+ * is a reminder flag only.
  */
 export interface ConfiguredProductCategory extends ProductCategory {
   enabled: boolean;
@@ -17,32 +18,40 @@ export const productCategories: ConfiguredProductCategory[] = [
   {
     id: "cat-medicines",
     slug: "medicines",
-    name: "Medicines",
-    description: "Pharmaceutical products sourced from manufacturers and distributors.",
+    name: "Pharmaceutical medicines",
+    description: "Pharmaceutical products sourced from manufacturers and authorised distributors for trade and institutional buyers.",
     enabled: true,
     requiresRegionalReview: true,
   },
   {
     id: "cat-surgical",
     slug: "surgical-supplies",
-    name: "Surgical supplies",
-    description: "Surgical instruments, materials and procedure-related supplies.",
-    enabled: true,
-    requiresRegionalReview: true,
-  },
-  {
-    id: "cat-equipment",
-    slug: "medical-equipment",
-    name: "Medical equipment",
-    description: "Clinical and diagnostic equipment for healthcare facilities.",
+    name: "Surgical products",
+    description: "Surgical instruments, procedure materials and theatre supplies.",
     enabled: true,
     requiresRegionalReview: true,
   },
   {
     id: "cat-consumables",
     slug: "consumables",
-    name: "Consumables",
-    description: "Everyday single-use and replenishable healthcare supplies.",
+    name: "Medical consumables",
+    description: "Single-use and replenishable medical consumables.",
+    enabled: true,
+    requiresRegionalReview: true,
+  },
+  {
+    id: "cat-hospital-supplies",
+    slug: "hospital-supplies",
+    name: "Hospital supplies",
+    description: "Ward, housekeeping and general supplies used across hospital departments.",
+    enabled: true,
+    requiresRegionalReview: false,
+  },
+  {
+    id: "cat-equipment",
+    slug: "medical-equipment",
+    name: "Healthcare equipment",
+    description: "Clinical, diagnostic and facility equipment, where offered.",
     enabled: true,
     requiresRegionalReview: true,
   },
@@ -54,11 +63,15 @@ export function getProductCategory(slug: string): ConfiguredProductCategory | un
   return productCategories.find((c) => c.slug === slug);
 }
 
-/** Media hub categories. */
+/** Insights categories. */
 export const articleCategories: ArticleCategory[] = [
-  { slug: "company", name: "Company updates" },
-  { slug: "supply-chain", name: "Supply chain" },
-  { slug: "guides", name: "Buyer guides" },
+  { slug: "pharmaceutical-distribution", name: "Pharmaceutical distribution" },
+  { slug: "pharmacy-supply-chain", name: "Pharmacy supply chain" },
+  { slug: "healthcare-procurement", name: "Healthcare procurement" },
+  { slug: "warehouse-management", name: "Warehouse management" },
+  { slug: "inventory-management", name: "Inventory management" },
+  { slug: "medical-supply-distribution", name: "Medical supply distribution" },
+  { slug: "healthcare-technology", name: "Healthcare technology" },
 ];
 
 export function getArticleCategory(slug: string): ArticleCategory | undefined {

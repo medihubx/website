@@ -119,6 +119,47 @@ export const demoProducts: Product[] = [
     images: [],
   },
   {
+    id: "demo-101",
+    slug: "sample-hospital-bed-linen-set",
+    name: "Sample hospital linen set",
+    category: "hospital-supplies",
+    description:
+      "Placeholder entry illustrating a hospital supplies listing. Replace with the supplier-approved product name, specification and pack details.",
+    manufacturer: "Example manufacturer (placeholder)",
+    productCode: "DEMO-HSP-001",
+    images: [],
+  },
+  {
+    id: "demo-102",
+    slug: "sample-patient-identification-bands",
+    name: "Sample patient identification bands",
+    category: "hospital-supplies",
+    description:
+      "Placeholder entry for a ward supplies item. This sample intentionally has no manufacturer listed to show how missing fields are handled.",
+    productCode: "DEMO-HSP-002",
+    images: [],
+  },
+  {
+    id: "demo-103",
+    slug: "sample-oral-solid-dosage-pack",
+    name: "Sample oral solid dosage pack",
+    category: "medicines",
+    description:
+      "Placeholder entry for a pharmaceutical listing. Real listings must use the approved product name, strength and pack information supplied by the manufacturer — no clinical claims.",
+    manufacturer: "Example manufacturer (placeholder)",
+    productCode: "DEMO-MED-003",
+    images: [],
+  },
+  {
+    id: "demo-105",
+    slug: "sample-draft-entry",
+    name: "Sample draft entry (never shown)",
+    category: "consumables",
+    description: "Listing with status \"draft\" — excluded from the catalog, sitemap and detail routes.",
+    images: [],
+    status: "draft",
+  },
+  {
     id: "demo-011",
     slug: "sample-unpublished-entry",
     name: "Sample unpublished entry",

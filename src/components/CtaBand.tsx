@@ -1,26 +1,59 @@
+import Image from "next/image";
 import Link from "next/link";
+import { siteConfig, telHref } from "@/config/site";
+import { homeCopy } from "@/content/pages";
 import { Icon } from "./Icon";
 
+interface CtaAction {
+  href: string;
+  label: string;
+}
+
 export function CtaBand({
-  title = "Looking for specific products, or able to supply them?",
-  body = "Tell MedihubX what you need or what you offer. Availability and terms are confirmed directly with you.",
+  title = homeCopy.partnership.title,
+  body = homeCopy.partnership.body,
+  primary = { href: "/partners#partner-inquiry", label: "Become a Partner" },
+  secondary = { href: "/contact?type=general", label: "Request a Business Inquiry" },
+  image = "/images/hero-warehouse.webp",
 }: {
   title?: string;
   body?: string;
+  primary?: CtaAction;
+  secondary?: CtaAction;
+  /** Decorative background photo under /public/images. */
+  image?: string;
 }) {
+  const { contact } = siteConfig;
   return (
-    <section className="section section--dark" aria-labelledby="cta-title">
+    <section className="section section--dark cta-section" aria-labelledby="cta-title">
+      {/* Decorative background photo (stock image, see public/images/ASSETS.md). */}
+      <Image src={image} alt="" fill sizes="100vw" className="cta-section__bg" />
+      <div className="cta-section__overlay" aria-hidden="true" />
       <div className="container cta-band">
         <div className="stack">
           <h2 id="cta-title">{title}</h2>
           <p>{body}</p>
+          {(contact.phone || contact.email) && (
+            <p className="cta-contact">
+              {contact.phone && (
+                <a href={telHref(contact.phone)}>
+                  <Icon name="phone" /> {contact.phone}
+                </a>
+              )}
+              {contact.email && (
+                <a href={`mailto:${contact.email}`}>
+                  <Icon name="mail" /> {contact.email}
+                </a>
+              )}
+            </p>
+          )}
         </div>
         <div className="btn-row">
-          <Link href="/contact?type=quote" className="btn btn--primary">
-            Request a quote <Icon name="arrow" className="arrow" />
+          <Link href={primary.href} className="btn btn--primary">
+            {primary.label} <Icon name="arrow" className="arrow" />
           </Link>
-          <Link href="/partners" className="btn btn--on-dark">
-            Become a supply partner
+          <Link href={secondary.href} className="btn btn--on-dark">
+            {secondary.label}
           </Link>
         </div>
       </div>
