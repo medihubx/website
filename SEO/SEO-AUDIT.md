@@ -76,8 +76,8 @@ Body copy on the solution pages was already specific and accurate, so it was kep
 
 **Business information needed** (it can't be invented):
 - Drug licence numbers (Forms 20B/21B) and GSTIN, once issued. They would strengthen trust and Organization markup.
-- Confirmed service area: which cities and regions are actually served. City pages stay off until this is known.
-- Confirmation of the application's features, so the "To be confirmed" labels can be removed.
+- ~~Confirmed service area~~ Done 22 Dec 2026: ten Maharashtra focus markets approved; 8 location pages and a hub built (see MAHARASHTRA-SEO.md).
+- ~~Application features~~ Done 22 Dec 2026: seven modules confirmed by MedihubX are now shown without the "To be confirmed" label. Supplier coordination and the operations dashboard remain "To be confirmed".
 - Real product data (CMS/API) and approved articles.
 - Real photos of the office, warehouse and team.
 - Company profiles (LinkedIn, Google Business Profile) for `sameAs`.

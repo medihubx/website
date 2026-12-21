@@ -1,14 +1,18 @@
-import { faqs, type FaqKey } from "@/content/faqs";
+import { faqs, type FaqGroup, type FaqKey } from "@/content/faqs";
 
 /**
  * Visible FAQ list with matching FAQPage structured data.
  * Uses native <details>, so it works without JavaScript and with the keyboard.
  * The structured data describes exactly the questions and answers shown on the page.
  */
-export function FaqSection({ group, tone = "plain" }: { group: FaqKey; tone?: "plain" | "alt" }) {
-  const { title, items, ...rest } = faqs[group];
-  const intro = "intro" in rest ? rest.intro : undefined;
-  const headingId = `faq-${group}`;
+type FaqSectionProps =
+  | { group: FaqKey; data?: never; id?: never; tone?: "plain" | "alt" }
+  | { group?: never; data: FaqGroup; id: string; tone?: "plain" | "alt" };
+
+export function FaqSection({ group, data, id, tone = "plain" }: FaqSectionProps) {
+  const faq: FaqGroup = data ?? faqs[group as FaqKey];
+  const { title, items, intro } = faq;
+  const headingId = `faq-${id ?? group}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -36,7 +40,7 @@ export function FaqSection({ group, tone = "plain" }: { group: FaqKey; tone?: "p
                 {f.answer.split(/\n\s*\n/).map((p) => (
                   <p key={p.slice(0, 32)}>{p}</p>
                 ))}
-                {"source" in f && f.source && (
+                {f.source && (
                   <p className="faq__source">
                     Source:{" "}
                     <a href={f.source.href} target="_blank" rel="noopener noreferrer">

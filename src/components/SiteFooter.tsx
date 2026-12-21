@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ConsentSettingsLink } from "@/components/Analytics";
 import { gaMeasurementId } from "@/config/public-env";
+import { locationHref, serviceLocations } from "@/content/locations";
 import { footerNavigation, mapLinks, phoneNumbers, primaryCta, secondaryCta, siteConfig, telHref } from "@/config/site";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
@@ -108,6 +109,18 @@ export function SiteFooter() {
           </div>
         </div>
 
+        <nav className="ftr__areas" aria-label="Service areas in Maharashtra">
+          <Link href="/service-areas" className="ftr__areas-title">
+            Service areas in Maharashtra
+          </Link>
+          <ul>
+            {serviceLocations.map((l) => (
+              <li key={l.slug}>
+                <Link href={locationHref(l.slug)}>{l.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="ftr__bottom">
           <p className="ftr__legal-name">
             © {year} {legalName}. All rights reserved.

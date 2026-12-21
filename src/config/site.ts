@@ -84,6 +84,17 @@ export const siteConfig = {
     paidUpCapital: "₹1,00,000",
     /** Set to true to list authorised and paid-up capital on the About page. */
     showShareCapital: false,
+    /**
+     * GSTIN (15 characters). Leave undefined until confirmed; when set it appears in the company
+     * details on the About page and as taxID in the Organization structured data.
+     */
+    gstin: undefined as string | undefined,
+    /**
+     * Drug licences issued by FDA Maharashtra (wholesale licences under the Drugs and Cosmetics
+     * Rules, e.g. Form 20B / 21B). Add each only after it is issued and verified, e.g.
+     * { form: "Form 20B", number: "…", validUntil: "2031-12-31" }. Nothing is shown while the list is empty.
+     */
+    drugLicences: [] as { form: string; number: string; validUntil?: string }[],
   },
 
   /** Office address — shown on Contact, About and in the footer, with a map. */
@@ -158,6 +169,7 @@ export const navigation: NavItem[] = [
       { href: "/solutions/medical-supplies", label: "Medical & Surgical Supplies", description: "Consumables, surgical products and equipment", icon: "box" },
       { href: "/solutions/hospitals-pharmacies", label: "Hospital & Pharmacy Solutions", description: "Procurement, ordering and supply coordination", icon: "hospital" },
       { href: "/solutions/warehouse-inventory", label: "Warehouse & Inventory Management", description: "Stock records, allocation and replenishment", icon: "warehouse" },
+      { href: "/service-areas", label: "Service Areas in Maharashtra", description: "Pune, Nashik, Kolhapur, Jalgaon and other focus markets", icon: "pin" },
     ],
   },
   { href: "/technology", label: "Technology Platform", shortLabel: "Technology" },
@@ -181,6 +193,7 @@ export const footerNavigation = {
   ],
   company: [
     { href: "/about", label: "About Us" },
+    { href: "/service-areas", label: "Service Areas" },
     { href: "/technology", label: "Technology Platform", shortLabel: "Technology" },
     { href: "/products", label: "Products" },
     { href: "/partners", label: "Supply Partners" },

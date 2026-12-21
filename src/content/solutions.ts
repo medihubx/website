@@ -256,7 +256,7 @@ export const solutionAreas: SolutionArea[] = [
     meta: {
       title: "Surgical Consumables & Medical Supplies Distributor",
       description:
-        "Medical consumables, surgical supplies, hospital consumables and healthcare equipment for hospitals and healthcare institutions, with procurement support.",
+        "Medical consumable and surgical supplies for hospitals, nursing homes and clinics in Pune and across Maharashtra, with institutional procurement support.",
     },
     header: {
       eyebrow: "Medical & Surgical Supplies",
@@ -350,7 +350,7 @@ export const solutionAreas: SolutionArea[] = [
     meta: {
       title: "Hospital Medicine Supplier & Pharmacy Supply",
       description:
-        "Medicine and medical supply coordination for hospitals, pharmacies and healthcare institutions: procurement requests, order coordination and supply confirmation.",
+        "Pharma distributor for hospitals, clinics and pharmacies in Maharashtra: procurement requests, order coordination and supply confirmation, managed from Pune.",
     },
     header: {
       eyebrow: "Hospital & Pharmacy Solutions",
@@ -422,7 +422,7 @@ export const solutionAreas: SolutionArea[] = [
         "Tracking procurement requests through each stage",
         "Checking product and stock information",
         "Coordinating orders with the warehouse",
-        "Following delivery coordination, where supported",
+        "Following delivery coordination",
       ],
       image: img.nurseComputer,
     },
@@ -620,7 +620,7 @@ export const platformFlow: (CopyPoint & { icon: IconName; support: string })[] =
   { title: "Warehouse & inventory", body: "Stock is received, recorded and stored.", support: "Product-wise stock records", icon: "warehouse" },
   { title: "Order processing", body: "Customer orders are confirmed and allocated.", support: "Order entry, confirmation and allocation", icon: "clipboard" },
   { title: "Hospital / pharmacy", body: "Customers receive and acknowledge supply.", support: "Order status for the customer, where enabled", icon: "hospital" },
-  { title: "Delivery coordination", body: "Dispatch and receipt are coordinated.", support: "Delivery coordination records, where supported", icon: "truck" },
+  { title: "Delivery coordination", body: "Dispatch and receipt are coordinated.", support: "Delivery coordination records", icon: "truck" },
 ];
 
 /* ------------------------------------------------------------------------ */
@@ -629,18 +629,21 @@ export const platformFlow: (CopyPoint & { icon: IconName; support: string })[] =
 
 /**
  * Modules of MedihubX's web-based supply-chain application.
- * Every status is "to-confirm" until MedihubX verifies the module in the live
- * system. Change to "confirmed" (removes the label) or "proposed" as appropriate.
+ * "confirmed": MedihubX confirmed (22 Dec 2026) that the application supports this business area:
+ *   hospital and pharmacy order management, warehouse management, medicine stock management, inventory
+ *   coordination, product management, procurement coordination, and delivery management / supply coordination.
+ *   Descriptions stay at the level of the business area; do not add specific features until each is verified.
+ * "to-confirm": not yet confirmed. Change to "confirmed" or "proposed" once MedihubX verifies it.
  */
 export const platformModules: Capability[] = [
-  { title: "Order management", body: "Recording, confirming and following customer orders from request to completion.", icon: "clipboard", status: "to-confirm" },
-  { title: "Product catalog management", body: "Maintaining product information, categories and codes in one place.", icon: "layers", status: "to-confirm" },
-  { title: "Inventory & stock management", body: "Product-wise stock records updated as stock is received, allocated and issued.", icon: "chart", status: "to-confirm" },
-  { title: "Warehouse management", body: "Coordinating receipt, storage, allocation and dispatch activities.", icon: "warehouse", status: "to-confirm" },
-  { title: "Hospital procurement", body: "Capturing hospital requirements and procurement requests with their approval stages.", icon: "hospital", status: "to-confirm" },
-  { title: "Pharmacy ordering", body: "A structured route for pharmacies to place and track regular orders.", icon: "store", status: "to-confirm" },
+  { title: "Hospital & pharmacy order management", body: "Recording customer orders from hospitals and pharmacies and following them from request to completion.", icon: "clipboard", status: "confirmed" },
+  { title: "Product management", body: "Maintaining product information and categories in one place.", icon: "layers", status: "confirmed" },
+  { title: "Medicine stock management", body: "Product-wise records of medicine stock as it is received, allocated and issued.", icon: "chart", status: "confirmed" },
+  { title: "Inventory coordination", body: "Keeping stock positions aligned between the warehouse, the operations team and customer orders.", icon: "network", status: "confirmed" },
+  { title: "Warehouse management", body: "Coordinating receipt, storage, allocation and dispatch activities.", icon: "warehouse", status: "confirmed" },
+  { title: "Procurement coordination", body: "Capturing hospital and pharmacy requirements and coordinating procurement against them.", icon: "hospital", status: "confirmed" },
+  { title: "Delivery management & supply coordination", body: "Coordinating and recording the dispatch and receipt of customer orders.", icon: "truck", status: "confirmed" },
   { title: "Supplier coordination", body: "Recording supplier details, purchase requirements and inbound supply.", icon: "factory", status: "to-confirm" },
-  { title: "Delivery management", body: "Coordinating and recording dispatch and receipt of customer orders.", icon: "truck", status: "to-confirm" },
   { title: "Business operations dashboard", body: "An overview of orders, stock and activity for the operations team.", icon: "network", status: "to-confirm" },
 ];
 
@@ -650,5 +653,5 @@ export const platformHighlights: (CopyPoint & { icon: IconName })[] = [
   { title: "Stock & inventory", body: "Product-wise stock records the team can rely on.", icon: "chart" },
   { title: "Warehouse coordination", body: "Orders allocated and prepared with the warehouse.", icon: "warehouse" },
   { title: "Procurement workflows", body: "Requests captured with clear stages and confirmations.", icon: "hospital" },
-  { title: "Delivery coordination", body: "Dispatch and receipt coordinated, where supported.", icon: "truck" },
+  { title: "Delivery coordination", body: "Dispatch and receipt of customer orders coordinated and recorded.", icon: "truck" },
 ];

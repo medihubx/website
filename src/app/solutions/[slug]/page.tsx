@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/Icon";
 import { Notice } from "@/components/Notice";
 import { PageHeader } from "@/components/PageHeader";
+import { ServiceAreaStrip } from "@/components/ServiceAreaStrip";
 import { ServiceCard } from "@/components/ServiceCard";
 import { SolutionFeature } from "@/components/SolutionFeature";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -251,6 +252,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         </div>
       </section>
 
+      <ServiceAreaStrip topic={area.name} />
       <FaqSection group={area.slug} />
       <CtaBand
         title={cta.title}

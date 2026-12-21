@@ -41,13 +41,13 @@ Pharmarack is also registered in Pune. Consistent naming helps search engines ke
 
 | Type | Where | Notes |
 |---|---|---|
-| Organization | Home page | `@id`, name, legalName, alternateName, logo, description, foundingDate, CIN as `identifier`, address, email, telephone, contactPoint, knowsAbout. No ratings or reviews (self-serving reviews are ineligible). Add `taxID` (GSTIN) and `sameAs` only with real values. |
+| Organization | Home page | `@id`, name, legalName, alternateName, logo, description, foundingDate, CIN as `identifier`, address, email, telephone, contactPoint, knowsAbout. No ratings or reviews (self-serving reviews are ineligible). `areaServed`: Maharashtra plus the 11 focus-market cities (approved 22 Dec 2026). `taxID` (GSTIN) and licence `identifier`s are added automatically once `company.gstin` / `company.drugLicences` are filled in; `sameAs` only with real profiles. |
 | WebSite | Home page | Links to the Organization by `@id`, `inLanguage: en-IN`. |
 | BreadcrumbList | Every inner page | Mirrors the visible breadcrumbs. |
 | FAQPage | Pages with FAQ sections | Matches the visible questions exactly. Google stopped showing FAQ rich results on 7 May 2026, so this is semantic markup only and no rich result is expected. |
 | Article | Article pages | Placeholder articles are noindex. Real articles should add an author and dates only when they are genuine. |
 | Product | **Not used** | Product snippets need offers, reviews or ratings. The catalogue has no prices or reviews and none may be invented. |
-| LocalBusiness / WholesaleStore | **Not used yet** | Add only after the business confirms the office is a real place where customers can be served, ideally once a Google Business Profile exists. |
+| LocalBusiness / WholesaleStore | **Not used yet** (and never on city pages, where MedihubX has no premises) | Add only after the business confirms the office is a real place where customers can be served, ideally once a Google Business Profile exists. |
 
 You can validate the markup with Google's Rich Results Test and the Schema.org validator once the site is live.
 
@@ -94,3 +94,9 @@ It is a community proposal (llmstxt.org). Google says Search does not use it, an
 - Google, Product snippets: https://developers.google.com/search/docs/appearance/structured-data/product-snippet
 - llms.txt proposal: https://llmstxt.org
 - CDSCO guidance documents: https://cdsco.gov.in/opencms/opencms/en/Acts-and-rules/Guidance-documents
+
+## 8. Regional answers (added 22 Dec 2026)
+
+- Each Maharashtra city page answers the questions buyers there actually search (from autocomplete patterns), for example "Is Ahilyanagar the same as Ahmednagar?" and "Who supplies surgical items to hospitals in Kolhapur?". Answers are short, factual and state coverage honestly.
+- Local facts are written as plain statements with a linked official source (Government of Maharashtra district list, FDA Maharashtra directory, DMER, institution websites), which makes them easy for answer engines to quote and verify.
+- The hub page carries a Maharashtra FAQ (areas served, premises, FDA Maharashtra's role) and `llms.txt` lists every service-area page. Details: MAHARASHTRA-SEO.md.

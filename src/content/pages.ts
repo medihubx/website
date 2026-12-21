@@ -21,12 +21,17 @@ export const homeCopy = {
   seo: {
     title: "Pharmaceutical Distribution Company in Pune | MedihubX",
     description:
-      "MedihubX is a Pune-based pharmaceutical distribution and healthcare supply-chain company supplying medicines and medical supplies to hospitals and pharmacies.",
+      "MedihubX is a Pune-based pharmaceutical distribution company supplying medicines and medical supplies to hospitals and pharmacies across Maharashtra.",
   },
   hero: {
     eyebrow: "Pune, Maharashtra · B2B pharmaceutical distribution",
     title: "Pharmaceutical Distribution & Healthcare Supply Chain Solutions",
     body: "From our office in Pimpri-Chinchwad, Pune, MedihubX connects pharmacies, hospitals, healthcare institutions and supply partners through medicines distribution, medical and surgical supplies, warehouse and inventory management, and coordinated order and delivery operations.",
+  },
+  areas: {
+    eyebrow: "Service areas",
+    title: "Serving hospitals and pharmacies across Maharashtra",
+    body: "From Pimpri-Chinchwad, MedihubX coordinates medicine and medical supply for buyers in ten focus markets across Western and North Maharashtra. Each market has a page with local information and answers to common questions.",
   },
   overview: {
     eyebrow: "What we do",

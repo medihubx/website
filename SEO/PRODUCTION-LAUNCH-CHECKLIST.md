@@ -72,6 +72,9 @@ Work through this list before and just after the site goes live at https://medih
 - [ ] **Google Business Profile:** create one only if customers can actually visit or contact the Kasarwadi office, using exactly the same name, address and phone as the site. Add real photos of the office.
 - [ ] **Profiles:** create LinkedIn and other real company profiles, then add their URLs to `siteConfig.social` so they appear in the footer and in Organization `sameAs`.
 - [ ] **Directories:** keep any IndiaMART or similar listings consistent with the website details.
+- [ ] **Directory listings for the target markets:** list genuinely on IndiaMART, Justdial and TradeIndia with the same name, address and phone numbers, linking to the matching `/service-areas` page. Directories dominate local results (see SEO/MAHARASHTRA-SEO.md).
+- [ ] **Do not** create Google Business Profiles or directory addresses for cities where MedihubX has no premises.
+- [ ] **Licences and GSTIN:** when issued, add them to `company.drugLicences` and `company.gstin` in `src/config/site.ts`, rebuild and re-upload.
 
 ## 7. First 90 days
 

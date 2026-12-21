@@ -88,7 +88,7 @@ path in `src/content/solutions.ts` or the page that uses it.
 | `partners-handshake.webp` | Two business partners shaking hands at a table | Supply Partners banner | https://images.unsplash.com/photo-1758519288905-38b7b00c1023 |
 | `partners-manufacturing.webp` | Industrial machinery in a facility | Supply Partners section | https://unsplash.com/photos/K-AGcjpmU-c |
 | `hero-warehouse.webp` | Warehouse shelving with cartons | Insights banner | https://unsplash.com/photos/jcav1COVvOc |
-| `contact-support-team.webp` | Support team members wearing headsets (monitor logo blurred) | Contact banner | https://images.unsplash.com/photo-1766066014237-00645c74e9c6 |
+| `contact-support-team-india.webp` | Indian support team members wearing headsets (replaced the earlier support-team photo on 22 Dec 2026 for Indian-market relevance) | Contact banner | https://unsplash.com/photos/mHusyBu4bxM (photo by Charanjeet Dhiman) |
 | `pallet-stacks.webp` | Stacked shipping pallets | Placeholder article: pharmaceutical distribution | https://images.unsplash.com/photo-1631630935045-bcf9f5872335 |
 | `pharmacy-shelf-bottles.webp` | Medicine bottles, out of focus | Placeholder article: pharmacy replenishment | https://images.unsplash.com/photo-1586015555751-63bb77f4322a |
 | `clinic-staff-documents.webp` | Clinic staff reviewing documents | Placeholder article: institutional procurement | https://images.unsplash.com/photo-1606318313647-137d1f3b4d3c |

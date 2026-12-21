@@ -23,7 +23,9 @@ They search in English using Indian trade terms, for example "pharma distributor
 | Products | Show the categories MedihubX handles | Searchable catalogue (sample entries are noindex) | Connect real product data (see README → CMS) |
 | Supply Partners | Attract manufacturers and distributors | Partner types, process, form, FAQ | Add the onboarding documents list |
 | Insights | Informational content hub | Layout with placeholder articles (noindex) | Publish the first articles in the calendar below |
-| Contact | Convert | Form, phone, email, map | — |
+| Contact | Convert | Form, phone, email, map, links to service areas | — |
+| Service areas hub | "pharma distributors in maharashtra" | Map, regions, links to every city page, FAQ | Add verified delivery arrangements when confirmed |
+| 8 city pages | "pharma distributors in <city>" (one primary each) | Local context, sourced public facts, city FAQs, links to solutions | Add real local information over time; never add unverified premises or delivery promises |
 
 ## Internal linking rules
 
@@ -31,6 +33,7 @@ They search in English using Indian trade terms, for example "pharma distributor
 - FAQ answers mention the relevant service in plain words. When articles are published, each one must link to **one** primary solution page and to the contact page.
 - Use descriptive link text, for example "pharmaceutical distribution services", never "click here".
 - Don't create several pages targeting the same primary keyword (see KEYWORD-RESEARCH.md map).
+- City pages link to the four solution pages; solution pages and Contact link back through the "across Maharashtra" strip. Articles that mention a city should link to that city's page.
 
 ## Editorial standards (every article)
 

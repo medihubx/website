@@ -1,5 +1,6 @@
 import { siteUrl } from "@/config/public-env";
 import { phoneNumbers, siteConfig } from "@/config/site";
+import { locationHref, serviceLocations } from "@/content/locations";
 import { solutionAreas } from "@/content/solutions";
 
 /**
@@ -27,6 +28,10 @@ export function GET() {
     "## Solutions",
     ...solutionAreas.map((a) => `- [${a.name}](${link(`/solutions/${a.slug}`)}): ${a.summary}`),
     `- [Technology platform](${link("/technology")}): How the company's web-based application supports orders, stock and warehouse coordination.`,
+    "",
+    "## Service areas (Maharashtra focus markets; supply coordinated from Pune and confirmed per inquiry)",
+    `- [All service areas](${link("/service-areas")}): How MedihubX works with buyers outside Pune.`,
+    ...serviceLocations.map((l) => `- [${l.name}](${link(locationHref(l.slug))}): ${l.summary}`),
     "",
     "## Company",
     `- [About MedihubX](${link("/about")}): Purpose, mission, values, directors and registered company details.`,

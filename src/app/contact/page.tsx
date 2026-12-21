@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import { UrlInquiryForm } from "@/components/UrlInquiryForm";
 import { OfficeMap } from "@/components/OfficeMap";
+import { ServiceAreaStrip } from "@/components/ServiceAreaStrip";
 import { PageHeader } from "@/components/PageHeader";
 import { inquirySubmissionEnabled } from "@/config/env";
 import { mapLinks, phoneNumbers, siteConfig, telHref } from "@/config/site";
@@ -13,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Contact MedihubX in Kasarwadi, Pune for bulk medicine, medical supply and hospital procurement inquiries or supply partnerships. Call +91 70406 36354.",
   path: "/contact",
-  image: { src: "/images/contact-support-team.webp", alt: "Customer support team members wearing headsets at their desks" },
+  image: { src: "/images/contact-support-team-india.webp", alt: "Support team members wearing headsets, smiling at their desks" },
 });
 
 export default function ContactPage() {
@@ -26,7 +27,7 @@ export default function ContactPage() {
         title="Let’s talk about your supply requirements"
         lead={contactCopy.intro.body}
         breadcrumbs={[{ label: "Contact Us" }]}
-        image={{ src: "/images/contact-support-team.webp", position: "center 30%" }}
+        image={{ src: "/images/contact-support-team-india.webp", position: "center 40%" }}
       />
 
       {/* Primary contact channels */}
@@ -138,6 +139,7 @@ export default function ContactPage() {
           </div>
         </section>
       )}
+      <ServiceAreaStrip topic="Supply inquiries" />
     </>
   );
 }

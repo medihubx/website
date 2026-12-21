@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/config/public-env";
 import { privacyPolicy, termsOfUse } from "@/content/legal";
+import { locationHref, serviceLocations } from "@/content/locations";
 import { solutionAreas } from "@/content/solutions";
 import { getArticles, getProducts } from "@/lib/content";
 
@@ -21,6 +22,8 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/solutions", priority: 0.8 },
   { path: "/technology", priority: 0.8 },
   { path: "/partners", priority: 0.8 },
+  { path: "/service-areas", priority: 0.8 },
+  ...serviceLocations.map((l) => ({ path: locationHref(l.slug), priority: 0.7 })),
   { path: "/about", priority: 0.7 },
   { path: "/contact", priority: 0.7 },
   { path: "/products", priority: 0.6 },

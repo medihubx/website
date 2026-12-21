@@ -99,6 +99,8 @@ const required = [
   "partners/index.html",
   "insights/index.html",
   "contact/index.html",
+  "service-areas/index.html",
+  "service-areas/nashik/index.html",
   "privacy-policy/index.html",
   "terms-and-conditions/index.html",
 ];

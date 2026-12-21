@@ -128,6 +128,8 @@ Competitors/sites reviewed: IndiaMART (Pune & Mumbai city pages), OkCredit blog,
 
 ## (E) Regional
 
+> **Updated 22 Dec 2026:** Maharashtra city keywords now have their own pages under `/service-areas`. The per-city research and the final keyword-to-page map are in [MAHARASHTRA-KEYWORDS.md](MAHARASHTRA-KEYWORDS.md) and [MAHARASHTRA-SEO.md](MAHARASHTRA-SEO.md). Where the table below suggests a Pune keyword for `/` or `/about`, the Pune & Pimpri-Chinchwad page is now the primary target.
+
 | Keyword | Group | Search intent | Suggested target page | Priority | Evidence/source | Volume |
 |---|---|---|---|---|---|---|
 | medicine distributors in Pune | E | Commercial | / (secondary) | High | GAC 'pharma distributors in pune'; 'medicine distributor' | unverified |

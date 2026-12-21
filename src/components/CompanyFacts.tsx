@@ -18,6 +18,21 @@ export function CompanyFacts() {
           { label: "Paid-up capital", value: company.paidUpCapital },
         ]
       : []),
+    ...(company.gstin ? [{ label: "GSTIN", value: <span className="mono">{company.gstin}</span> }] : []),
+    ...company.drugLicences.map((l) => ({
+      label: `Drug licence (${l.form})`,
+      value: (
+        <>
+          <span className="mono">{l.number}</span>
+          {l.validUntil && (
+            <>
+              {" "}
+              · valid until <time dateTime={l.validUntil}>{formatDate(l.validUntil)}</time>
+            </>
+          )}
+        </>
+      ),
+    })),
   ];
   return (
     <dl className="spec-list facts">

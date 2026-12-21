@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FaqSection } from "@/components/FaqSection";
+import { MaharashtraMap } from "@/components/MaharashtraMap";
+import { locationHref, regions, serviceLocations } from "@/content/locations";
 import { CtaBand } from "@/components/CtaBand";
 import { Ecosystem } from "@/components/Ecosystem";
 import { Icon } from "@/components/Icon";
@@ -228,6 +230,40 @@ export default function HomePage() {
       </section>
 
       {/* 7 · Partnership CTA */}
+      <section className="section section--alt" aria-labelledby="areas-title">
+        <div className="container split loc-intro">
+          <div className="stack-lg">
+            <div className="stack">
+              <p className="eyebrow">{homeCopy.areas.eyebrow}</p>
+              <h2 id="areas-title">{homeCopy.areas.title}</h2>
+              <p className="lead">{homeCopy.areas.body}</p>
+            </div>
+            {(["western", "north"] as const).map((r) => (
+              <div key={r} className="stack">
+                <h3 className="loc-sub">{regions[r].name}</h3>
+                <ul className="loc-links" style={{ listStyle: "none" }}>
+                  {serviceLocations
+                    .filter((l) => l.region === r)
+                    .map((l) => (
+                      <li key={l.slug}>
+                        <Link href={locationHref(l.slug)} className="chip">
+                          <Icon name="pin" size={14} /> {l.name}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+            <div>
+              <Link href="/service-areas" className="btn">
+                All service areas <Icon name="arrow" className="arrow" />
+              </Link>
+            </div>
+          </div>
+          <MaharashtraMap />
+        </div>
+      </section>
+
       <FaqSection group="home" />
       <script
         type="application/ld+json"

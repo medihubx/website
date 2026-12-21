@@ -67,6 +67,7 @@ src/
     services/               Services overview
     solutions/              Solutions overview
     solutions/[slug]/       The 4 solution pages (generated from src/content/solutions.ts)
+    service-areas/          Maharashtra hub + [city] pages (generated from src/content/location-data.ts)
     technology/             Technology Platform
     products/ [slug]/       Catalog and product detail (+ loading/error states)
     partners/               Supply Partners (+ partner inquiry form)
@@ -204,7 +205,9 @@ The Contact page (`/contact`) and Supply Partners page (`/partners`) share one a
 | `/products/[slug]` | Breadcrumbs, only fields present in the data, inquiry button that carries the product, related products |
 | `/partners` | Partner audiences, collaboration opportunities, 4-step supplier process, verified partners (none by default), partner inquiry form |
 | `/insights`, `/insights/[slug]` | Category filter (`?category=`), article detail with share links, Article JSON-LD and related articles |
-| `/contact` | Contact cards, inquiry form, Google Map |
+| `/contact` | Contact cards, inquiry form, Google Map, links to service areas |
+| `/service-areas` | Maharashtra hub: schematic map, Western and North Maharashtra groups, how buyers outside Pune are served, FAQ |
+| `/service-areas/[city]` | 8 location pages generated from `src/content/location-data.ts`: Pune & Pimpri-Chinchwad, Ahilyanagar (Ahmednagar), Nashik, Dhule & Nandurbar, Jalgaon, Kolhapur, Satara, Sangli (& Miraj). Each has its own copy, sourced local facts and FAQs |
 | `/privacy-policy`, `/terms-and-conditions` | Draft legal structures (noindex until approved) |
 | `/sitemap.xml`, `/robots.txt`, `/opengraph-image` | Generated |
 
@@ -252,12 +255,15 @@ The full SEO, GEO and AEO documentation is in the **`SEO/`** folder:
 | `SEO/CONTENT-STRATEGY.md` | Page purposes, editorial standards, 30-article calendar |
 | `SEO/IMAGE-ASSETS.md` | Every image, its source, licence and placement |
 | `SEO/PRODUCTION-LAUNCH-CHECKLIST.md` | Search Console, Bing, Analytics and launch steps |
+| `SEO/MAHARASHTRA-SEO.md` | Regional SEO: what was built for the ten Maharashtra focus markets and why |
+| `SEO/MAHARASHTRA-KEYWORDS.md`, `SEO/MAHARASHTRA-CITY-FACTS.md` | City keyword research and sourced local facts behind the location pages |
 
 In the code:
 - Unique title, description, canonical URL, Open Graph and Twitter/X metadata on every page (`pageMetadata()` in `src/lib/seo.ts`). Every page has a share image; pages without their own use the generated brand card.
 - Sample products and placeholder articles are `noindex` and left out of the sitemap until real content is connected.
 - Structured data: Organization and WebSite on the home page (`src/lib/structured-data.ts`), BreadcrumbList on inner pages, FAQPage matching the visible FAQs, Article on article pages. No Product, review or rating markup.
-- FAQ sections on 7 pages (`src/content/faqs.ts`).
+- FAQ sections on the home, solution, technology, partner and service-area pages (`src/content/faqs.ts`, city FAQs in `src/content/location-data.ts`).
+- Regional SEO: `/service-areas` and 8 city pages, linked from the header, footer, home, solution and contact pages. Organization `areaServed` lists Maharashtra and the focus-market cities. City pages never claim local premises or delivery times.
 - `sitemap.xml`, `robots.txt` (explicit search, AI-search and AI-training crawler groups), `llms.txt`, a 404 page with `noindex`, and `lang="en-IN"`.
 - Search Console and Bing verification tags from environment variables, and optional Google Analytics 4 that loads only after visitor consent.
 - Indexing stays off until `ALLOW_INDEXING=true`.
@@ -292,6 +298,7 @@ On a Node host (Vercel, Netlify, a VPS running `npm start`), run `npm ci && npm 
 
 - [ ] Legal review of Privacy Policy and Terms and Conditions → `approved: true`
 - [ ] Licences and authorisations confirmed for regulated healthcare activities; `needsConfirmation` flags resolved
+- [ ] Drug licence numbers and GSTIN added to `company.drugLicences` / `company.gstin` in `src/config/site.ts` once issued (they then appear on the About page and in structured data)
 - [ ] Each technology platform module and warehouse capability checked against the live application; statuses updated
 - [ ] Mission and vision wording approved by the directors
 - [ ] Product categories reviewed per operating region

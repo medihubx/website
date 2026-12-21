@@ -44,6 +44,11 @@ export const faqs = {
           "MedihubX (Medihubx Private Limited) has its office at Gera Imperium Gateway, Kasarwadi, near Nashik Phata metro station, Pimpri-Chinchwad, Pune, Maharashtra 411034. The company is registered with the Registrar of Companies, Pune (CIN U86100PN2026PTC260375).",
       },
       {
+        question: "Which areas does MedihubX serve?",
+        answer:
+          "MedihubX's focus markets are in Maharashtra: Pune and Pimpri-Chinchwad, Ahilyanagar (Ahmednagar), Nashik, Dhule, Nandurbar, Jalgaon, Satara, Sangli and Kolhapur. Supply is coordinated from the Pimpri-Chinchwad office and confirmed for each inquiry; MedihubX has no branches or warehouses in other cities.",
+      },
+      {
         question: "Who can work with MedihubX?",
         answer:
           "Businesses in the healthcare supply chain: retail and hospital pharmacies, hospitals, clinics and other healthcare institutions on the buying side, and pharmaceutical manufacturers, distributors and medical supply companies on the supply side. MedihubX does not serve individual patients.",
@@ -236,6 +241,37 @@ export const faqs = {
         question: "Does submitting a partner inquiry create a partnership?",
         answer:
           "No. An inquiry starts a conversation. MedihubX does not list or describe any company as a partner unless a partnership has been agreed and confirmed.",
+      },
+    ],
+  },
+  serviceAreas: {
+    title: "Maharashtra service areas: common questions",
+    items: [
+      {
+        question: "Which parts of Maharashtra does MedihubX work with?",
+        answer:
+          "MedihubX's focus markets are Pune and Pimpri-Chinchwad, Ahilyanagar (Ahmednagar), Nashik, Dhule, Jalgaon, Nandurbar, Satara, Sangli and Kolhapur. Supply to any specific location is confirmed for each inquiry.",
+      },
+      {
+        question: "Does MedihubX have offices or warehouses outside Pune?",
+        answer:
+          "No. MedihubX's office is in Kasarwadi, Pimpri-Chinchwad, Pune. Supply to other cities is coordinated from there, with delivery arrangements agreed for each order.",
+      },
+      {
+        question: "Who issues drug licences to pharmacies and distributors in Maharashtra?",
+        answer:
+          "In Maharashtra, licences for the sale and distribution of drugs under the Drugs and Cosmetics Act, 1940 are issued by the state's Food and Drugs Administration (FDA), Maharashtra, through its divisional and district offices.",
+        source: { label: "Food and Drugs Administration, Maharashtra", href: "https://fda.maharashtra.gov.in/" },
+      },
+      {
+        question: "Can buyers outside these ten markets contact MedihubX?",
+        answer:
+          "Yes. Send an inquiry with your location and requirements. MedihubX will tell you honestly whether it can support supply to your area before anything proceeds.",
+      },
+      {
+        question: "What should a hospital or pharmacy in another city include in an inquiry?",
+        answer:
+          "The products or categories needed, approximate quantities, how often you order, your delivery address, and your drug licence details if you are buying regulated medicines.",
       },
     ],
   },

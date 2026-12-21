@@ -1,5 +1,6 @@
 import { siteUrl } from "@/config/public-env";
 import { phoneNumbers, siteConfig } from "@/config/site";
+import { serviceLocations } from "@/content/locations";
 
 /**
  * Company (Organization) and WebSite structured data. Rendered on the home page, as Google recommends;
@@ -17,7 +18,16 @@ export const organizationJsonLd = {
   logo: `${siteUrl}/brand/logo-mark-512.png`,
   description: siteConfig.description,
   foundingDate: company.incorporationDate,
-  identifier: { "@type": "PropertyValue", propertyID: "CIN", value: company.cin },
+  identifier: [
+    { "@type": "PropertyValue", propertyID: "CIN", value: company.cin },
+    ...company.drugLicences.map((l) => ({ "@type": "PropertyValue", propertyID: `Drug licence (${l.form})`, value: l.number })),
+  ],
+  ...(company.gstin ? { taxID: company.gstin } : {}),
+  // Focus markets approved by MedihubX (supply confirmed per inquiry; no premises outside Pune).
+  areaServed: [
+    { "@type": "State", name: "Maharashtra", containedInPlace: { "@type": "Country", name: "India" } },
+    ...serviceLocations.flatMap((l) => l.cities).map((name) => ({ "@type": "City", name })),
+  ],
   // Subject areas the company works in (descriptive, not a claim of licences or coverage).
   knowsAbout: [
     "Pharmaceutical distribution",
