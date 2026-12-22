@@ -186,6 +186,11 @@ export default function AboutPage() {
             <p className="small leadership__hint">Select a director to read their message.</p>
           </div>
           <LeadershipShowcase directors={directors} companyName={siteConfig.legalName} />
+          <p>
+            <Link href="/leadership" className="btn btn--on-dark">
+              View the leadership portfolio
+            </Link>
+          </p>
         </div>
       </section>
 

@@ -147,7 +147,7 @@ export const aboutCopy = {
   },
   leadership: {
     title: "Leadership",
-    body: "MedihubX is led by a board of four directors who share a commitment to responsible, transparent and well-run healthcare supply.",
+    body: "MedihubX is led by a board of five directors who share a commitment to responsible, transparent and well-run healthcare supply.",
   },
 } as const;
 

@@ -25,6 +25,7 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/service-areas", priority: 0.8 },
   ...serviceLocations.map((l) => ({ path: locationHref(l.slug), priority: 0.7 })),
   { path: "/about", priority: 0.7 },
+  { path: "/leadership", priority: 0.7 },
   { path: "/contact", priority: 0.7 },
   { path: "/products", priority: 0.6 },
   { path: "/insights", priority: 0.5 },

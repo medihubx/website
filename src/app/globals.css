@@ -2810,7 +2810,7 @@ a.chip {
 @media (min-width: 1000px) {
   .leaders__tabs {
     grid-auto-flow: row;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     overflow: visible;
   }
 }
@@ -2896,8 +2896,12 @@ a.chip {
 }
 .leader-card__name {
   font-weight: 700;
-  font-size: var(--step-1);
-  line-height: 1.2;
+  font-size: clamp(0.8rem, 0.75vw + 0.2rem, 0.95rem);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  display: flex;
+  align-items: flex-end;
+  min-height: 2.5em;
 }
 .leader-card__role {
   font-size: 0.85rem;
@@ -4703,3 +4707,107 @@ html.has-dialog {
 .lead-dialog__form .field--phone { order: -3; }
 .lead-dialog__form .field--inquiryType { order: -2; }
 .lead-dialog__form .field--organization { order: -1; }
+
+/* ---------- Leadership portfolio page ---------- */
+.portfolio-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.portfolio-card {
+  display: grid;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.portfolio-card__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--navy);
+}
+.portfolio-card__photo img {
+  object-fit: cover;
+  object-position: center top;
+}
+.portfolio-card__initials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 700;
+}
+.portfolio-card__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  align-content: start;
+}
+.portfolio-card__name {
+  margin: 0;
+  font-size: var(--step-2);
+  color: var(--ink);
+}
+.portfolio-card__designation {
+  margin: 0;
+  color: var(--teal);
+  font-weight: 600;
+}
+.portfolio-card__tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.portfolio-card__tags li {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.portfolio-card__title {
+  margin: var(--space-2) 0 0;
+  font-size: var(--step-1);
+  color: var(--ink);
+}
+.portfolio-card__text {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.portfolio-back {
+  margin-top: var(--space-6);
+}
+
+/* Portfolio: number and single-line expertise */
+.portfolio-card__no {
+  margin: 0;
+  color: var(--teal);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.portfolio-card__expertise {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.portfolio-card__expertise span {
+  font-weight: 700;
+  color: var(--ink);
+}

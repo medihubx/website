@@ -118,7 +118,9 @@ export const siteConfig = {
   } satisfies ContactDetails as ContactDetails,
 
   /** Official social accounts only. Leave empty until they exist. */
-  social: [] as SocialLink[],
+  social: [
+    { label: "Instagram", href: "https://www.instagram.com/medihubx/" },
+  ] as SocialLink[],
 
   /**
    * Regions MedihubX operates in. Product categories and claims must be reviewed

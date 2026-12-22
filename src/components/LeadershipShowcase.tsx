@@ -102,7 +102,7 @@ export function LeadershipShowcase({ directors, companyName }: { directors: Dire
             <figcaption className="leader-panel__sign">
               <strong>{current.name}</strong>
               <span>
-                {current.role}, {companyName}
+                {current.designation}, {companyName}
               </span>
             </figcaption>
             {!current.messageApproved && <EditorialNote>Draft message — awaiting approval by {firstName}</EditorialNote>}
