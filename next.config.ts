@@ -29,8 +29,13 @@ const isStaticExport = process.env.STATIC_EXPORT === "true";
  * - Images: self, data/blob URLs and any CMS image hosts.
  * Add hosts here if you introduce analytics, a CAPTCHA or other third-party services.
  */
-/** Google Analytics 4 hosts, allowed only when a measurement ID is configured. */
-const gaOn = Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim());
+/**
+ * Google Analytics 4 / Tag Manager hosts. Allowed when GA4 is configured or GTM is active
+ * (GTM is on by default with the MedihubX container; NEXT_PUBLIC_GTM_ID=off disables it).
+ */
+const gtmRaw = (process.env.NEXT_PUBLIC_GTM_ID ?? "").trim().toUpperCase();
+const gtmOn = gtmRaw !== "OFF";
+const gaOn = Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim()) || gtmOn;
 const gaScript = gaOn ? " https://www.googletagmanager.com" : "";
 const gaConnect = gaOn ? " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" : "";
 

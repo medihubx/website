@@ -39,9 +39,14 @@ export function hasAnalyticsConsent(): boolean {
   }
 }
 
+/**
+ * Sends an event to Google Tag Manager (via the dataLayer, so GTM triggers can use it) and,
+ * when GA4 is configured directly, to Google Analytics too. Does nothing without consent.
+ */
 export function track(event: AnalyticsEvent, params: Params = {}): void {
-  if (typeof window === "undefined" || typeof window.gtag !== "function" || !hasAnalyticsConsent()) return;
+  if (typeof window === "undefined" || !hasAnalyticsConsent() || !window.dataLayer) return;
   const clean: Params = {};
   for (const [k, v] of Object.entries(params)) if (v !== undefined) clean[k] = typeof v === "string" ? v.slice(0, 100) : v;
-  window.gtag("event", event, clean);
+  window.dataLayer.push({ event, ...clean });
+  if (typeof window.gtag === "function") window.gtag("event", event, clean);
 }

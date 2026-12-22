@@ -105,7 +105,8 @@ See `.env.example` for the full annotated list. None are required for local demo
 | `ALLOW_INDEXING` | `false` | When not `true`, `robots.txt` disallows everything and pages send `noindex`. |
 | `GOOGLE_SITE_VERIFICATION` | — | Google Search Console HTML-tag token (only the `content` value). |
 | `BING_SITE_VERIFICATION` | — | Bing Webmaster Tools `msvalidate.01` token. |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | — | Google Analytics 4 ID (`G-…`). Unset: no analytics and no consent banner. Set: consent banner, GA4 after "Accept", CSP updated automatically. |
+| `NEXT_PUBLIC_GTM_ID` | `GTM-PVZDP7NH` | Google Tag Manager container. Loads after "Accept" in the consent banner. Set another `GTM-…` ID to change it, or `off` to disable. |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | — | Google Analytics 4 ID (`G-…`), loaded directly after "Accept". Leave empty if GA4 is already a tag inside GTM, so events are not counted twice. |
 | `NEXT_PUBLIC_SHOW_EDITORIAL_NOTES` | `true` | Shows the on-page "Draft" and "Needs confirmation" labels. |
 | `CONTENT_SOURCE` | `demo` | `demo` = bundled sample data; `api` = your CMS/API. |
 | `CONTENT_API_URL` | — | Base URL of the content API (required when `CONTENT_SOURCE=api`). Server-only. |

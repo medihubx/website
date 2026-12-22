@@ -42,6 +42,8 @@ export interface PostalAddress {
   countryCode: string;
   /** Text used to locate the office on Google Maps. */
   mapQuery: string;
+  /** Google Maps embed URL of the official Google Business Profile listing (shown on the map). */
+  mapEmbedUrl?: string;
 }
 
 export interface SocialLink {
@@ -61,7 +63,9 @@ const officeAddress: PostalAddress = {
   postalCode: "411034",
   country: "India",
   countryCode: "IN",
-  mapQuery: "Gera's Imperium Gateway A, Nashik Phata, Kasarwadi, Pimpri-Chinchwad, Pune, Maharashtra 411034",
+  mapQuery: "MedihubX Private Limited, Gera Imperium Gateway, Kasarwadi, Pimpri-Chinchwad, Pune, Maharashtra 411034",
+  mapEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d121038.18718170756!2d73.7518284461311!3d18.55404052519544!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b905779a83d5%3A0xb956c51425972d8e!2sMedihubX%20Private%20Limited!5e0!3m2!1sen!2sin!4v1797951709919!5m2!1sen!2sin",
 };
 
 export const siteConfig = {

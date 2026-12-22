@@ -18,3 +18,18 @@ export const inquiryEndpoint = publicInquiryEndpoint ?? "/api/inquiry";
  */
 const rawGa = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim().toUpperCase();
 export const gaMeasurementId = rawGa && /^G-[A-Z0-9]{4,}$/.test(rawGa) ? rawGa : undefined;
+
+/** Default MedihubX Google Tag Manager container (public ID, safe in the browser). */
+export const DEFAULT_GTM_CONTAINER_ID = "GTM-PVZDP7NH";
+
+/**
+ * Google Tag Manager container ID (e.g. "GTM-XXXXXXX"). Defaults to the MedihubX container.
+ * Set NEXT_PUBLIC_GTM_ID to another container, or to "off" to disable GTM.
+ * Like GA4, GTM loads only after the visitor accepts in the consent banner.
+ */
+const rawGtm = process.env.NEXT_PUBLIC_GTM_ID?.trim().toUpperCase();
+export const gtmContainerId: string | undefined =
+  rawGtm === "OFF" ? undefined : rawGtm && /^GTM-[A-Z0-9]{4,}$/.test(rawGtm) ? rawGtm : DEFAULT_GTM_CONTAINER_ID;
+
+/** True when any tag manager or analytics ID is active (shows the consent banner). */
+export const analyticsEnabled = Boolean(gaMeasurementId || gtmContainerId);

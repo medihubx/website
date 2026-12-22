@@ -58,8 +58,9 @@ if (!existsSync(join(out, "index.html"))) fail("Static export missing: out/index
 
 step("Adding Hostinger files (.htaccess, inquiry.php)");
 cpSync(join(root, "hosting", "hostinger"), out, { recursive: true });
-if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim()) {
-  // Allow Google Analytics 4 in the Content-Security-Policy (it loads only after visitor consent).
+const gtmRaw = (process.env.NEXT_PUBLIC_GTM_ID ?? "").trim().toUpperCase();
+if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || gtmRaw !== "OFF") {
+  // Allow Google Analytics 4 / Tag Manager in the Content-Security-Policy (they load only after visitor consent).
   const htPath = join(out, ".htaccess");
   const ga = " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
   const ht = readFileSync(htPath, "utf8")

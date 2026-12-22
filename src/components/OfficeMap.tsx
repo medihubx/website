@@ -13,7 +13,7 @@ export function OfficeMap({ address, title }: { address: PostalAddress; title: s
     <div className="map-card">
       <div className="map-card__frame">
         <iframe
-          src={links.embed}
+          src={address.mapEmbedUrl ?? links.embed}
           title={`Map showing ${title}`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
