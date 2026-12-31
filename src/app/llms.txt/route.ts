@@ -44,7 +44,7 @@ export function GET() {
     ...phoneNumbers().map((p) => `- Phone: ${p}`),
     "",
     "## Optional",
-    `- [Product catalogue](${link("/products")}): Product categories handled; entries currently shown are samples, not a live inventory.`,
+    `- [Product catalogue](${link("/products")}): Trade catalogue for licensed pharmacies, hospitals and distributors. It shows no prices or stock levels; availability is confirmed on inquiry.`,
     `- [Insights](${link("/insights")}): Articles on pharmaceutical distribution and healthcare supply chains.`,
     "",
   ];

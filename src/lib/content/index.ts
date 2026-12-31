@@ -3,31 +3,20 @@ import { cache } from "react";
 import { serverEnv } from "@/config/env";
 import { demoArticles } from "@/data/demo/articles";
 import { demoPartners } from "@/data/demo/partners";
-import { demoProducts } from "@/data/demo/products";
-import type { Article, ContentSourceKind, Partner, Product, SourcedResult } from "@/lib/types";
+import type { Article, ContentSourceKind, Partner, SourcedResult } from "@/lib/types";
 import { fetchCollection } from "./api-client";
-import { normalizeArticle, normalizePartner, normalizeProduct } from "./normalize";
+import { normalizeArticle, normalizePartner } from "./normalize";
 
 /**
  * Content access layer. Pages call these functions only — never the demo
  * data or the API client directly — so switching CONTENT_SOURCE requires no
- * page changes.
+ * page changes. The product catalog is separate: see src/lib/catalog.ts.
  */
 
 const source: ContentSourceKind = serverEnv.contentSource;
 const isPublished = (item: { published?: boolean; status?: string }) =>
   item.published !== false && (item.status === undefined || item.status === "active");
 const defined = <T,>(v: T | undefined): v is T => v !== undefined;
-
-export const getProducts = cache(async (): Promise<SourcedResult<Product[]>> => {
-  const raw = source === "api" ? (await fetchCollection("products")).map(normalizeProduct).filter(defined) : demoProducts;
-  return { data: raw.filter(isPublished), source };
-});
-
-export const getProductBySlug = cache(async (slug: string): Promise<SourcedResult<Product | undefined>> => {
-  const { data } = await getProducts();
-  return { data: data.find((p) => p.slug === slug), source };
-});
 
 function byDateDesc(a: Article, b: Article) {
   if (a.publishedAt && b.publishedAt) return b.publishedAt.localeCompare(a.publishedAt);

@@ -59,14 +59,21 @@ with FileZilla (hPanel → Files → FTP Accounts shows the login details).
 1. **SSL:** hPanel → Security → **SSL** → make sure a certificate is active for
    `medihubx.com` and `www.medihubx.com`. The `.htaccess` file already forces HTTPS
    and redirects `www.medihubx.com` to `medihubx.com`.
-2. **Email for the form:** hPanel → **Emails** → make sure the mailbox
-   `info@medihubx.com` exists and receives mail.
-   The form sends **from** `no-reply@medihubx.com` (a domain address, so it isn't
-   flagged as spoofed). Change these in the top of `inquiry.php` if needed.
+2. **Email for the form:** enquiries go to `info@medihubx.com`, a Microsoft 365 (Outlook)
+   mailbox. Set up the account that sends them:
+   1. In File Manager, open the folder that contains `public_html` and create
+      `medihubx-private` there, **next to** `public_html`, not inside it.
+   2. In it, create `mail-config.php` with the contents of `hosting/mail-config.example.php`
+      and fill in the sending account and its password. Never commit or email this file.
+   3. Gmail: turn on 2-Step Verification and use an **App password**. Microsoft 365: an admin
+      must allow **Authenticated SMTP** for the mailbox (off by default, and due to be retired).
+
+   Without `mail-config.php` the form uses PHP's basic `mail()` from `no-reply@medihubx.com`,
+   which Microsoft may reject because the domain's SPF record allows only Microsoft.
 3. **PHP version:** hPanel → Advanced → **PHP Configuration** → PHP 8.1 or newer
    (7.4+ works).
-4. **Email deliverability (recommended):** hPanel → Emails → DNS settings — confirm
-   SPF, DKIM and DMARC records are set for `medihubx.com`, so inquiry emails don't land in spam.
+4. **DNS:** managed at GoDaddy, not Hostinger. Don't change the MX records: they point to
+   Microsoft 365. Keep only one SPF (`v=spf1`) record.
 5. **CDN / caching:** if Hostinger CDN or LiteSpeed cache is on, **purge the cache**
    after each upload.
 
@@ -91,7 +98,9 @@ with FileZilla (hPanel → Files → FTP Accounts shows the login details).
 - rejects bots (hidden honeypot field, minimum fill time of 2.5 s) and only accepts posts from the site itself;
 - limits each visitor to 5 inquiries per 10 minutes;
 - emails a plain-text summary to `info@medihubx.com` with **Reply-To** set to the sender;
-- stores nothing except short-lived rate-limit counters (hashed IP addresses) in the server's temp folder.
+- first saves a backup copy of each valid inquiry to `medihubx-private/enquiries-YYYY-MM.csv`, outside the public website (the folder is created automatically). These files hold personal data: limit who can open them and delete old months;
+- sends through the account in `medihubx-private/mail-config.php`; failures are listed in `medihubx-private/send-errors.log` with the inquiry's reference;
+- keeps short-lived rate-limit counters (hashed IP addresses) in the server's temp folder.
 
 If the email cannot be sent, the visitor sees an error that gives them `info@medihubx.com` to email directly. They are never told it was sent.
 

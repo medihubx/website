@@ -1,4 +1,4 @@
-import type { Article, MediaImage, Partner, Product, ProductStatus } from "@/lib/types";
+import type { Article, MediaImage, Partner } from "@/lib/types";
 
 /**
  * Defensive normalisers: convert unknown API records into typed models and
@@ -31,24 +31,6 @@ function required(r: Rec, keys: string[]): Record<string, string> | undefined {
     out[k] = value;
   }
   return out;
-}
-
-export function normalizeProduct(v: unknown): Product | undefined {
-  if (!isRec(v)) return undefined;
-  const req = required(v, ["id", "slug", "name", "category", "description"]);
-  if (!req) return undefined;
-  return {
-    id: req.id!,
-    slug: req.slug!,
-    name: req.name!,
-    category: req.category!,
-    description: req.description!,
-    manufacturer: str(v.manufacturer),
-    productCode: str(v.productCode),
-    images: Array.isArray(v.images) ? v.images.map(image).filter((i): i is MediaImage => Boolean(i)) : [],
-    status: productStatus(v.status),
-    published: optBool(v.published),
-  };
 }
 
 export function normalizeArticle(v: unknown): Article | undefined {
@@ -85,6 +67,3 @@ export function normalizePartner(v: unknown): Partner | undefined {
   };
 }
 
-function productStatus(v: unknown): ProductStatus | undefined {
-  return v === "active" || v === "draft" || v === "archived" ? v : undefined;
-}

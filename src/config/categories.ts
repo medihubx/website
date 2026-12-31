@@ -1,7 +1,8 @@
 import type { ArticleCategory, ProductCategory } from "@/lib/types";
 
 /**
- * Product categories shown in the catalog filters.
+ * Broad supply areas shown on the solution pages.
+ * The product catalog has its own, more specific categories in src/config/catalog.ts.
  *
  * Remove or disable categories MedihubX does not supply, and confirm with MedihubX's
  * compliance/regulatory adviser which healthcare categories may be marketed in each
@@ -58,10 +59,6 @@ export const productCategories: ConfiguredProductCategory[] = [
 ];
 
 export const enabledProductCategories = productCategories.filter((c) => c.enabled);
-
-export function getProductCategory(slug: string): ConfiguredProductCategory | undefined {
-  return productCategories.find((c) => c.slug === slug);
-}
 
 /** Insights categories. */
 export const articleCategories: ArticleCategory[] = [

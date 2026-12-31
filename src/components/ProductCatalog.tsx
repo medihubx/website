@@ -1,184 +1,195 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useDeferredValue, useMemo, useState } from "react";
-import type { Product, ProductCategory } from "@/lib/types";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { getCatalogCategory } from "@/config/catalog";
+import type { CatalogProduct } from "@/lib/types";
 import { Icon } from "./Icon";
 import { ProductCard } from "./ProductCard";
-import { productInquiryType } from "@/lib/inquiry";
 
-interface ProductCatalogProps {
-  products: Product[];
-  categories: ProductCategory[];
-  isSample: boolean;
-}
+const PAGE_SIZE = 24;
 
-function normalise(s: string) {
-  return s.toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
-}
+const normalise = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "");
 
-export function ProductCatalog({ products, categories, isSample }: ProductCatalogProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+/** "oladix 5" also finds "OLADIX-5": punctuation counts as a space. */
+const toTerms = (s: string) => normalise(s).split(/[^a-z0-9.]+/).filter(Boolean);
 
-  const initialCategory = searchParams.get("category") ?? "";
-  const [query, setQuery] = useState(searchParams.get("q") ?? "");
-  const [category, setCategory] = useState(categories.some((c) => c.slug === initialCategory) ? initialCategory : "");
-  const deferredQuery = useDeferredValue(query);
-
-  function syncUrl(next: { q?: string; category?: string }) {
-    const params = new URLSearchParams(searchParams.toString());
-    const q = next.q ?? query;
-    const cat = next.category ?? category;
-    if (q.trim()) params.set("q", q.trim());
-    else params.delete("q");
-    if (cat) params.set("category", cat);
-    else params.delete("category");
-    const qs = params.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-  }
-
-  const searchIndex = useMemo(
-    () =>
-      products.map((p) => ({
-        product: p,
-        text: normalise([p.name, p.description, p.manufacturer, p.productCode].filter(Boolean).join(" ")),
-      })),
-    [products],
+function SearchField({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
+  return (
+    <div className="field">
+      <label htmlFor="catalog-search">{label}</label>
+      <div className="catalog-search">
+        <Icon name="search" />
+        <input
+          id="catalog-search"
+          className="input"
+          type="search"
+          value={value}
+          placeholder="Brand or composition"
+          autoComplete="off"
+          onChange={(e) => onChange(e.target.value)}
+        />
+      </div>
+    </div>
   );
+}
 
-  const terms = normalise(deferredQuery).split(/\s+/).filter(Boolean);
-  const matchesQuery = (text: string) => terms.every((t) => text.includes(t));
+/** Search box, dosage-form filter and product grid for a list of products. */
+export function ProductList({ products }: { products: CatalogProduct[] }) {
+  const [query, setQuery] = useState("");
+  return <Results products={products} query={query} onQuery={setQuery} label="Search in this category" />;
+}
 
-  const queryMatches = searchIndex.filter((e) => matchesQuery(e.text)).map((e) => e.product);
-  const results = category ? queryMatches.filter((p) => p.category === category) : queryMatches;
-  const counts = new Map<string, number>();
-  for (const p of queryMatches) counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
+/**
+ * Search across the whole catalog. `children` (the category list) shows until
+ * someone searches; only then is the full product data downloaded.
+ */
+export function CatalogSearch({ total, children }: { total: number; children: React.ReactNode }) {
+  const [query, setQuery] = useState("");
+  const [products, setProducts] = useState<CatalogProduct[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const active = toTerms(query).length > 0;
 
-  const activeCategory = categories.find((c) => c.slug === category);
-  const hasFilters = Boolean(query.trim() || category);
-
-  function clearAll() {
-    setQuery("");
-    setCategory("");
-    router.replace(pathname, { scroll: false });
-  }
+  useEffect(() => {
+    if (!active || products) return;
+    let cancelled = false;
+    import("@/data/catalog/products.json")
+      .then((m) => {
+        if (!cancelled) setProducts(m.default as CatalogProduct[]);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [active, products]);
 
   return (
-    <div>
-      <form className="catalog-toolbar" role="search" aria-label="Product catalog" onSubmit={(e) => e.preventDefault()}>
-        <div className="field">
-          <label htmlFor="catalog-search">Search products</label>
-          <div style={{ position: "relative" }}>
-            <Icon name="search" style={{ position: "absolute", left: "0.85rem", top: "50%", transform: "translateY(-50%)", color: "var(--muted)" }} />
-            <input
-              id="catalog-search"
-              className="input"
-              type="search"
-              value={query}
-              placeholder="Name, description, manufacturer or code"
-              autoComplete="off"
-              style={{ paddingLeft: "2.4rem" }}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                syncUrl({ q: e.target.value });
-              }}
-            />
+    <Results
+      products={products ?? []}
+      query={query}
+      onQuery={setQuery}
+      label={`Search all ${total.toLocaleString("en-IN")} products`}
+      showCategory
+      // Results stays mounted either way, so the search box keeps focus while the data loads.
+      placeholder={
+        active && products ? undefined : (
+          <>
+            <p className="catalog-status" role="status">
+              {active && (failed ? "Search could not be loaded. Refresh the page, or choose a category below." : "Searching…")}
+            </p>
+            {children}
+          </>
+        )
+      }
+    />
+  );
+}
+
+interface ResultsProps {
+  products: CatalogProduct[];
+  query: string;
+  onQuery: (query: string) => void;
+  label: string;
+  showCategory?: boolean;
+  /** Shown instead of results, e.g. before a search starts. */
+  placeholder?: React.ReactNode;
+}
+
+function Results({ products, query, onQuery, label, showCategory, placeholder }: ResultsProps) {
+  const deferredQuery = useDeferredValue(query);
+  const [form, setForm] = useState("");
+  // The "show more" count belongs to one search; a new search or filter starts from the first page.
+  const [more, setMore] = useState({ key: "", pages: 1 });
+
+  const index = useMemo(
+    () => products.map((p) => ({ p, words: ` ${toTerms(`${p.name} ${p.composition} ${p.company} ${p.form}`).join(" ")}` })),
+    [products],
+  );
+  const terms = toTerms(deferredQuery);
+  const matches = index.filter((e) => terms.every((t) => e.words.includes(` ${t}`))).map((e) => e.p);
+
+  const forms = [...new Set(products.map((p) => p.form))].sort();
+  const results = form ? matches.filter((p) => p.form === form) : matches;
+
+  const key = `${form}|${terms.join(" ")}`;
+  const pages = more.key === key ? more.pages : 1;
+  const shown = results.slice(0, pages * PAGE_SIZE);
+
+  const clear = () => {
+    setForm("");
+    onQuery("");
+  };
+
+  return (
+    <div className="catalog">
+      <form className="catalog-toolbar" role="search" onSubmit={(e) => e.preventDefault()}>
+        <SearchField value={query} onChange={onQuery} label={label} />
+        {!placeholder && forms.length > 1 && (
+          <div className="field">
+            <label htmlFor="catalog-form">Type</label>
+            <select id="catalog-form" className="select" value={form} onChange={(e) => setForm(e.target.value)}>
+              <option value="">All types</option>
+              {forms.map((f) => (
+                <option key={f}>{f}</option>
+              ))}
+            </select>
           </div>
-        </div>
-        <div className="field">
-          <label htmlFor="catalog-category">Category</label>
-          <select
-            id="catalog-category"
-            className="select"
-            value={category}
-            onChange={(e) => {
-              setCategory(e.target.value);
-              syncUrl({ category: e.target.value });
-            }}
-          >
-            <option value="">All categories</option>
-            {categories.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="category-chips" role="group" aria-label="Quick category filter">
-          <button
-            type="button"
-            className="chip"
-            aria-pressed={category === ""}
-            onClick={() => {
-              setCategory("");
-              syncUrl({ category: "" });
-            }}
-          >
-            All <span className="chip__count">{queryMatches.length}</span>
-          </button>
-          {categories.map((c) => (
-            <button
-              key={c.slug}
-              type="button"
-              className="chip"
-              aria-pressed={category === c.slug}
-              onClick={() => {
-                setCategory(c.slug);
-                syncUrl({ category: c.slug });
-              }}
-            >
-              {c.name} <span className="chip__count">{counts.get(c.slug) ?? 0}</span>
-            </button>
-          ))}
-        </div>
+        )}
       </form>
 
-      <div className="catalog-status">
-        <p role="status" aria-live="polite">
-          {results.length === 1 ? "1 product" : `${results.length} products`}
-          {activeCategory ? ` in ${activeCategory.name}` : ""}
-          {deferredQuery.trim() ? ` matching “${deferredQuery.trim()}”` : ""}
-        </p>
-        {hasFilters && (
-          <button type="button" className="btn btn--link" onClick={clearAll}>
-            Clear search and filters
-          </button>
-        )}
-      </div>
-
-      {results.length > 0 ? (
-        <ul className="grid grid--3" style={{ listStyle: "none" }}>
-          {results.map((p) => (
-            <li key={p.id}>
-              <ProductCard product={p} isSample={isSample} headingLevel={2} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="empty-state">
-          <Icon name="search" size={28} />
-          <h2 style={{ fontSize: "var(--step-2)" }}>No products match your search</h2>
-          <p>
-            Try different keywords or another category. If you can&apos;t find what you need, MedihubX may still be able to source it — send
-            us an inquiry.
-          </p>
-          <div className="btn-row" style={{ justifyContent: "center" }}>
-            {hasFilters && (
-              <button type="button" className="btn" onClick={clearAll}>
+      {placeholder ?? (
+        <>
+          <div className="catalog-status">
+            <p role="status">
+              {results.length === 0
+                ? "No products found"
+                : results.length === 1
+                  ? "1 product"
+                  : `Showing ${shown.length} of ${results.length.toLocaleString("en-IN")} products`}
+            </p>
+            {(form || query.trim()) && (
+              <button type="button" className="btn btn--link" onClick={clear}>
                 Clear search and filters
               </button>
             )}
-            <Link
-              href={`/contact?type=${activeCategory ? productInquiryType(activeCategory.slug) : "general"}${query.trim() ? `&interest=${encodeURIComponent(query.trim())}` : activeCategory ? `&interest=${encodeURIComponent(activeCategory.name)}` : ""}`}
-              className="btn btn--primary"
-            >
-              Ask MedihubX to source it
-            </Link>
           </div>
-        </div>
+
+          {results.length > 0 ? (
+            <ul className="catalog-grid">
+              {shown.map((p) => (
+                <li key={p.id}>
+                  <ProductCard product={p} categoryName={showCategory ? getCatalogCategory(p.category)?.name : undefined} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="empty-state">
+              <Icon name="search" size={28} />
+              <h2 style={{ fontSize: "var(--step-2)" }}>No products match your search</h2>
+              <p>Try another spelling or the composition name. If it isn&apos;t listed, MedihubX may still be able to source it.</p>
+              <Link
+                href={`/contact?type=pharmaceutical-supply${query.trim() ? `&interest=${encodeURIComponent(query.trim().slice(0, 200))}` : ""}`}
+                className="btn btn--primary"
+              >
+                Ask MedihubX to source it
+              </Link>
+            </div>
+          )}
+
+          {shown.length < results.length && (
+            <div className="catalog-more">
+              <button type="button" className="btn" onClick={() => setMore({ key, pages: pages + 1 })}>
+                Show more products
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

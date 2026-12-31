@@ -12,8 +12,7 @@ export class ContentConfigurationError extends Error {
  * Fetch JSON from the configured content API.
  *
  * Expected endpoints (see README → "Connecting a CMS or API"):
- *   GET {CONTENT_API_URL}/products   -> Product[]  (or { data: Product[] })
- *   GET {CONTENT_API_URL}/articles   -> Article[]
+ *   GET {CONTENT_API_URL}/articles   -> Article[]  (or { data: Article[] })
  *   GET {CONTENT_API_URL}/partners   -> Partner[]
  *
  * Adapt this function (or the normalisers) if your CMS uses a different shape.

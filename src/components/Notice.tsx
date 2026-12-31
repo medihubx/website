@@ -24,13 +24,10 @@ export function Notice({ tone = "warning", title, children, role, id, className 
 }
 
 /** Shown wherever bundled sample content is displayed. */
-export function DemoContentNotice({ kind }: { kind: "products" | "articles" }) {
+export function DemoContentNotice() {
   return (
-    <Notice title={kind === "products" ? "Sample catalog" : "Placeholder articles"}>
-      {kind === "products"
-        ? "These entries are demonstration data, not real products. No catalog data source is connected yet. "
-        : "These articles are layout placeholders, not MedihubX news or announcements. "}
-      Connect a content source to replace them (see the README).
+    <Notice title="Placeholder articles">
+      These articles are layout placeholders, not MedihubX news or announcements. Connect a content source to replace them (see the README).
     </Notice>
   );
 }

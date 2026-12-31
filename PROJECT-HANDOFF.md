@@ -26,7 +26,7 @@ This file is the complete brief for continuing work on this website in a new ses
 | Target markets (approved) | Maharashtra: Pune, Pimpri-Chinchwad, Ahilyanagar (Ahmednagar), Nashik, Dhule, Nandurbar, Jalgaon, Kolhapur, Satara, Sangli |
 | Application modules confirmed | Hospital and pharmacy order management, warehouse management, medicine stock management, inventory coordination, product management, procurement coordination, delivery management. Still "to be confirmed": supplier coordination, operations dashboard |
 
-**Still missing (do not invent):** drug licence numbers, GSTIN, Google Search Console / Bing / Google Analytics codes, real product data, business hours, social accounts, real team/office/warehouse photos.
+**Still missing (do not invent):** drug licence numbers, GSTIN, Google Search Console / Bing / Google Analytics codes, business hours, social accounts, real team/office/warehouse photos.
 
 ---
 
@@ -35,7 +35,8 @@ This file is the complete brief for continuing work on this website in a new ses
 - Never invent licences, certifications, GSTIN, customers, partners, statistics, prices, stock levels, delivery times, branches or warehouses. Supply to any location is "confirmed per inquiry".
 - No checkout, cart, prices or "live stock". The site is for B2B enquiries only. No medical advice.
 - Forms must never fake success. Without a configured endpoint they show "Demo mode".
-- Sample products and placeholder articles stay labelled as samples. Privacy and Terms stay drafts until legal review.
+- **Product catalog (owner's decisions, Jan 2027):** list products from all suppliers; never publish MRP or trade rates; label it for licensed trade buyers only; keep `/products` pages out of Google (noindex, not in the sitemap) until the drug licence is published and an adviser has checked it. No health claims. `Medihubx Shop/` holds confidential supplier price lists: it is git-ignored, never commit it.
+- Placeholder articles stay labelled as samples. Privacy and Terms stay drafts until legal review.
 - The website must look like a B2B pharmaceutical distribution company, not an IT company, hospital or online pharmacy.
 - Photos: real, licensed (Unsplash License, CC0, CC BY/BY-SA with credit), no readable brand logos (blur or crop them), no AI-looking people presented as real, one unique photo per page slot. Record every photo in `SEO/IMAGE-ASSETS.md`. Never present stock people as MedihubX staff.
 - Director messages are drafts until each director approves their own.
@@ -52,18 +53,19 @@ This file is the complete brief for continuing work on this website in a new ses
 - **Next.js 16 (App Router) + React 19 + TypeScript**, plain CSS in `src/app/globals.css`. Read `AGENTS.md` before writing Next.js code (this Next.js version has breaking changes; docs are in `node_modules/next/dist/docs/`).
 - `src/config/site.ts`: company facts, contact numbers, WhatsApp, navigation, footer links, licences/GSTIN fields.
 - `src/content/`: page copy (`pages.ts`), solutions (`solutions.ts`), FAQs (`faqs.ts`), leadership (`leadership.ts`), service areas (`locations.ts`, `location-data.ts`).
-- `src/data/demo/`: sample products and placeholder articles (clearly labelled).
+- `src/data/catalog/products.json`: the 1,770 catalog products (edit here to add, change or remove one). Categories are in `src/config/catalog.ts`; pack photos are `public/images/catalog/{id}.webp`, used when the product has `"image": true`.
+- `src/data/demo/`: placeholder articles (clearly labelled).
 - `src/components/`: shared UI. Key ones: `SiteHeader`, `SiteFooter`, `PageHeader` (photo banners with optional credit), `InquiryForm` (full and `compact` mode), `LeadDialog` (site-wide "Get a Quote" pop-up, open with `openLeadForm()`), `FloatingActions` (WhatsApp button, "Enquire Now" tab, mobile Call/WhatsApp/Enquire bar), `LeadershipShowcase`, `MaharashtraMap`.
 - `src/lib/seo.ts` and `src/lib/structured-data.ts`: metadata and JSON-LD (Organization, WebSite, BreadcrumbList, FAQPage, Article).
 - `public/images/` (page photos), `public/images/products/`, `public/images/areas/` (service-area photos), `public/team/` (director photos), `public/brand/` (logo files). Original logo PDF and director photos are in `logo/`.
-- `hosting/hostinger/`: `inquiry.php` (emails form submissions to info@medihubx.com, with spam checks) and `.htaccess`.
+- `hosting/hostinger/`: `inquiry.php` (saves a private backup of each enquiry, then emails it to info@medihubx.com, a Microsoft 365 mailbox) and `.htaccess`. The sending login and backups live on the server in `medihubx-private/`, next to `public_html`; template: `hosting/mail-config.example.php`.
 - `SEO/`: audit, keyword research, Maharashtra SEO, competitor research, GEO/AEO strategy, content calendar, image inventory, production launch checklist.
 
 ---
 
 ## 4. Pages
 
-Home, About (company details, directors, map), Leadership (`/leadership`, director portfolio), Solutions: Pharmaceutical Distribution, Medical & Surgical Supplies, Hospitals & Pharmacies, Warehouse & Inventory; Technology Platform; Products (searchable demo catalog + detail pages); Supply Partners (partner form); Insights (placeholder articles, hidden from search); Contact (cards, map, form, WhatsApp); Service Areas hub + 8 city pages (Pune & Pimpri-Chinchwad, Ahilyanagar, Nashik, Dhule & Nandurbar, Jalgaon, Kolhapur, Satara, Sangli); Privacy Policy and Terms (drafts, noindex); 404; sitemap.xml, robots.txt, llms.txt.
+Home, About (company details, directors, map), Leadership (`/leadership`, director portfolio), Solutions: Pharmaceutical Distribution, Medical & Surgical Supplies, Hospitals & Pharmacies, Warehouse & Inventory; Technology Platform; Products (trade catalog: search across all products, plus 19 category pages; no single-product pages); Supply Partners (partner form); Insights (placeholder articles, hidden from search); Contact (cards, map, form, WhatsApp); Service Areas hub + 8 city pages (Pune & Pimpri-Chinchwad, Ahilyanagar, Nashik, Dhule & Nandurbar, Jalgaon, Kolhapur, Satara, Sangli); Privacy Policy and Terms (drafts, noindex); 404; sitemap.xml, robots.txt, llms.txt.
 
 ---
 
@@ -106,7 +108,8 @@ Nothing has been uploaded by Claude; the owner uploads the zip.
 | `bba19fc` | Optional enquiry message, simpler quick quote form |
 | `bf42af2` | Google Tag Manager, Google Business Profile map |
 | `5371d7e` | Instagram link, fifth director, `/leadership` page |
-| (31 Dec 2026) | Nilesh Auti's profile and photo hidden |
+| `8f2945d` | Nilesh Auti's profile and photo hidden |
+| (1 Jan 2027) | Product catalog by category with icons; enquiry form sends by SMTP and keeps a private backup |
 
 Git remote: `origin` = https://github.com/medihubx/website.git (branch `main`).
 
@@ -118,7 +121,7 @@ Git remote: `origin` = https://github.com/medihubx/website.git (branch `main`).
 2. Add drug licence numbers and GSTIN when issued (`company.drugLicences`, `company.gstin` in `src/config/site.ts`).
 3. Add Google Search Console, Bing and GA4 codes (environment variables; see `SEO/PRODUCTION-LAUNCH-CHECKLIST.md`) and submit the sitemap.
 4. Create a Google Business Profile for the Kasarwadi office, plus genuine IndiaMART / Justdial listings with identical details.
-5. Replace sample products with real product data; replace placeholder articles with approved articles.
+5. Confirm the brochure differences in `Medihubx Shop/TO-CONFIRM.md` with the suppliers; get photos for products without one; replace placeholder articles with approved articles.
 6. Legal review of Privacy Policy and Terms; directors approve their messages; then hide editorial labels (`NEXT_PUBLIC_SHOW_EDITORIAL_NOTES=false`).
 7. Replace stock photos with real MedihubX team, office and warehouse photos when available.
 8. Confirm the last two application modules (supplier coordination, operations dashboard).

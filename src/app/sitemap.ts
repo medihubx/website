@@ -3,7 +3,7 @@ import { siteUrl } from "@/config/public-env";
 import { privacyPolicy, termsOfUse } from "@/content/legal";
 import { locationHref, serviceLocations } from "@/content/locations";
 import { solutionAreas } from "@/content/solutions";
-import { getArticles, getProducts } from "@/lib/content";
+import { getArticles } from "@/lib/content";
 
 /** Generated at build time (works for both Node hosting and the static export). */
 export const dynamic = "force-static";
@@ -27,7 +27,7 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/about", priority: 0.7 },
   { path: "/leadership", priority: 0.7 },
   { path: "/contact", priority: 0.7 },
-  { path: "/products", priority: 0.6 },
+  // /products and its category pages are noindex (trade catalog), so they are not listed.
   { path: "/insights", priority: 0.5 },
   ...(privacyPolicy.approved ? [{ path: "/privacy-policy", priority: 0.2 }] : []),
   ...(termsOfUse.approved ? [{ path: "/terms-and-conditions", priority: 0.2 }] : []),
@@ -40,13 +40,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const entries: MetadataRoute.Sitemap = staticRoutes.map(({ path, priority }) => ({ url: url(path), changeFrequency: "monthly", priority }));
 
-  // Products and articles are listed only when they come from a real content source:
+  // Articles are listed only when they come from a real content source:
   // sample/demo entries are noindex and must not be submitted to search engines.
   try {
-    const [products, articles] = await Promise.all([getProducts(), getArticles()]);
-    if (products.source !== "demo") {
-      for (const p of products.data) entries.push({ url: url(`/products/${p.slug}`), changeFrequency: "weekly", priority: 0.5 });
-    }
+    const articles = await getArticles();
     if (articles.source !== "demo") {
       for (const a of articles.data)
         entries.push({

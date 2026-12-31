@@ -1,31 +1,45 @@
+import Image from "next/image";
 import Link from "next/link";
-import { getProductCategory } from "@/config/categories";
-import type { Product } from "@/lib/types";
+import type { CatalogProduct } from "@/lib/types";
 import { Icon } from "./Icon";
-import { ProductImage } from "./ProductImage";
 
-export function ProductCard({ product, isSample, headingLevel = 3 }: { product: Product; isSample: boolean; headingLevel?: 2 | 3 }) {
-  const category = getProductCategory(product.category);
-  const Heading = `h${headingLevel}` as const;
+/** The contact form accepts up to 200 characters in this field. */
+function inquiryHref(p: CatalogProduct) {
+  const interest = [p.name, p.pack, p.company].filter(Boolean).join(" · ").slice(0, 200);
+  return `/contact?type=pharmaceutical-supply&interest=${encodeURIComponent(interest)}`;
+}
+
+export function ProductCard({ product: p, categoryName }: { product: CatalogProduct; categoryName?: string }) {
   return (
-    <article className="card card--link product-card">
-      <ProductImage image={product.images[0]} name={product.name} />
-      <div className="meta-row">
-        {category && <span className="badge badge--accent">{category.name}</span>}
-        {isSample && <span className="badge badge--sample">Sample entry</span>}
+    <article className="card catalog-card">
+      <div className="catalog-card__media">
+        {p.image ? (
+          <Image src={`/images/catalog/${p.id}.webp`} alt={`${p.name} pack`} width={440} height={320} sizes="(min-width: 960px) 25vw, 50vw" />
+        ) : (
+          <span className="catalog-card__no-photo">
+            <Icon name="pill" size={26} />
+            Photo on request
+          </span>
+        )}
       </div>
-      <Heading>
-        <Link href={`/products/${product.slug}`} className="card__link">
-          {product.name}
-        </Link>
-      </Heading>
-      <p className="small">{product.description.length > 140 ? `${product.description.slice(0, 137).trimEnd()}…` : product.description}</p>
-      <div className="card__footer">
-        <span>{product.productCode ? `Code ${product.productCode}` : product.manufacturer ?? ""}</span>
-        <span aria-hidden="true" style={{ color: "var(--accent)", display: "inline-flex", alignItems: "center", gap: "0.3rem", fontWeight: 600 }}>
-          View details <Icon name="arrow" className="arrow" size={14} />
-        </span>
-      </div>
+      <p className="catalog-card__form">{categoryName ? `${categoryName} · ${p.form}` : p.form}</p>
+      <h3>{p.name}</h3>
+      <p className="small catalog-card__composition">{p.composition}</p>
+      <dl className="catalog-card__facts">
+        {p.pack && (
+          <div>
+            <dt>Pack</dt>
+            <dd>{p.pack}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Company</dt>
+          <dd>{p.company}</dd>
+        </div>
+      </dl>
+      <Link href={inquiryHref(p)} className="btn btn--sm" prefetch={false} aria-label={`Request a quote for ${p.name}`}>
+        Request a quote <Icon name="arrow" className="arrow" size={14} />
+      </Link>
     </article>
   );
 }

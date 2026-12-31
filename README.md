@@ -69,7 +69,7 @@ src/
     solutions/[slug]/       The 4 solution pages (generated from src/content/solutions.ts)
     service-areas/          Maharashtra hub + [city] pages (generated from src/content/location-data.ts)
     technology/             Technology Platform
-    products/ [slug]/       Catalog and product detail (+ loading/error states)
+    products/ [category]/   Trade catalog and category pages (+ loading/error states)
     partners/               Supply Partners (+ partner inquiry form)
     insights/ [slug]/       Media & Insights listing and article detail
     contact/                Contact Us / inquiry form / map
@@ -79,7 +79,8 @@ src/
   components/               Reusable UI (header, footer, cards, form, banners…)
   config/                   site.ts (company facts, nav), categories.ts, env
   content/                  Editable copy: pages, solutions, leadership, legal
-  data/demo/                Demo products and placeholder articles (demo only)
+  data/demo/                Placeholder articles (demo only)
+  data/catalog/             Product catalog data
   lib/                      Types, content services, inquiry model, SEO helpers
 public/
   brand/                    Logo assets
@@ -141,17 +142,13 @@ Typed integration services for products, articles and partners live in `src/lib/
 1. Expose three JSON endpoints (any headless CMS, a small backend, or a serverless function):
 
    ```
-   GET {CONTENT_API_URL}/products   -> Product[]   (or { "data": Product[] })
-   GET {CONTENT_API_URL}/articles   -> Article[]
+   GET {CONTENT_API_URL}/articles   -> Article[]   (or { "data": Article[] })
    GET {CONTENT_API_URL}/partners   -> Partner[]
    ```
 
    Shapes are defined in `src/lib/types.ts`:
 
    ```ts
-   Product { id, slug, name, category /* category slug */, description,
-             manufacturer?, productCode?, images: { src, alt }[],
-             status? /* "active" | "draft" | "archived" — listing status, NOT stock */, published? }
    Article { id, slug, title, excerpt, body /* paragraphs separated by blank lines */,
              category, author?, publishedAt? /* ISO date, only if real */, image?, published? }
    Partner { id, name, description, logo?, website?, verified /* must be true to display */ }
@@ -162,9 +159,10 @@ Typed integration services for products, articles and partners live in `src/lib/
 3. If your CMS uses a different shape, adapt `src/lib/content/api-client.ts` (request/auth) or `src/lib/content/normalize.ts` (field mapping). Records missing required fields are dropped rather than rendered broken; `published: false` and non-`active` `status` records are hidden; partners are shown only when `verified: true`.
 
 Notes:
+- Products do not come from this API. They are in `src/data/catalog/products.json`, with categories in `src/config/catalog.ts`.
 - The catalog never shows prices, stock or availability. If you later add such fields, only display them when they come from a real, live system.
-- Content refreshes every `CONTENT_REVALIDATE_SECONDS`. Fetches are tagged `content:products` / `content:articles` / `content:partners` if you want to add on-demand revalidation via a CMS webhook.
-- If the API is unreachable, the catalog and Insights pages show an error state with a retry button; detail pages that weren't pre-built are rendered on demand.
+- Content refreshes every `CONTENT_REVALIDATE_SECONDS`. Fetches are tagged `content:articles` / `content:partners` if you want to add on-demand revalidation via a CMS webhook.
+- If the API is unreachable, the Insights pages show an error state with a retry button; detail pages that weren't pre-built are rendered on demand.
 
 ## Inquiry forms
 
@@ -205,8 +203,8 @@ The Contact page (`/contact`) and Supply Partners page (`/partners`) share one a
 | `/solutions/hospitals-pharmacies` | 6-step order workflow, who we support, how the application supports the workflow |
 | `/solutions/warehouse-inventory` | 8 warehouse and inventory functions, technology support, proposed and configurable capabilities |
 | `/technology` | Technology Platform: positioning (not SaaS), 6-stage workflow with application support, 9 modules with status labels, illustrative interface |
-| `/products` | Search and category filters (URL-synced, e.g. `?category=hospital-supplies&q=linen`), empty state. Categories: pharmaceutical medicines, surgical products, medical consumables, hospital supplies, healthcare equipment |
-| `/products/[slug]` | Breadcrumbs, only fields present in the data, inquiry button that carries the product, related products |
+| `/products` | Trade catalog: search across all products, category list, trade-only notice (noindex) |
+| `/products/[category]` | Products in one category with search, type filter, "show more" and a quote link that carries the product (noindex) |
 | `/partners` | Partner audiences, collaboration opportunities, 4-step supplier process, verified partners (none by default), partner inquiry form |
 | `/insights`, `/insights/[slug]` | Category filter (`?category=`), article detail with share links, Article JSON-LD and related articles |
 | `/contact` | Contact cards, inquiry form, Google Map, links to service areas |

@@ -24,26 +24,23 @@ export interface ProductCategory {
   description: string;
 }
 
-/**
- * Catalog listing lifecycle. This is NOT stock or availability — it only
- * controls whether an entry is listed. Only "active" entries are shown.
- */
-export type ProductStatus = "active" | "draft" | "archived";
-
-export interface Product {
+/** One entry in src/data/catalog/products.json. Never add prices, trade rates or stock here. */
+export interface CatalogProduct {
+  /** Unique; also the photo's file name in public/images/catalog. */
   id: string;
-  slug: string;
+  /** Brand name as printed by the supplier. */
   name: string;
-  /** Category slug; must match a configured ProductCategory. */
+  composition: string;
+  /** Pack size as printed by the supplier. Empty when the supplier does not state it. */
+  pack: string;
+  /** Dosage form, e.g. "Tablets". */
+  form: string;
+  /** Slug of a category in src/config/catalog.ts. */
   category: string;
-  description: string;
-  manufacturer?: string;
-  productCode?: string;
-  images: MediaImage[];
-  /** Listing status (not stock). Defaults to "active". */
-  status?: ProductStatus;
-  /** Entries with `published: false` are never shown. Defaults to true. */
-  published?: boolean;
+  /** Company whose list the product comes from. */
+  company: string;
+  /** True when public/images/catalog/{id}.webp exists. */
+  image?: true;
 }
 
 export interface ArticleCategory {

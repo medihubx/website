@@ -28,7 +28,7 @@ export default async function InsightsPage() {
       />
       <section className="section section--tight">
         <div className="container stack-lg">
-          {isPlaceholder && <DemoContentNotice kind="articles" />}
+          {isPlaceholder && <DemoContentNotice />}
           <InsightsList articles={articles} categories={articleCategories} isPlaceholder={isPlaceholder} />
         </div>
       </section>

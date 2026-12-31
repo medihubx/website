@@ -147,3 +147,11 @@ the source is the Unsplash image ID.
 
 Rejected for products: photos with readable brand names on packaging (a sterile
 instrument-pack photo and a vial photo), and photos of identifiable patients.
+
+## Product catalog pack photos
+
+`public/images/catalog/*.webp` (515 files): real pack photos cropped from the Psychocare product and
+cardiac-diabetic brochures supplied to MedihubX. The owner confirmed permission to list these products.
+The `products/*` stock photos above belonged to the old sample products and are no longer shown.
+
+`public/images/categories/*.svg` (19 files): original illustrations drawn for MedihubX, one per catalog category.

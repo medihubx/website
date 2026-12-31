@@ -10,3 +10,9 @@ next-env.d.ts
 npm-debug.log*
 .DS_Store
 /deploy/
+
+# Real login of the enquiry sending account - never commit
+mail-config.php
+
+# Supplier price lists and brochures (contain confidential trade rates) - never commit
+/Medihubx Shop/

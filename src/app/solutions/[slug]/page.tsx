@@ -13,6 +13,7 @@ import { SolutionFeature } from "@/components/SolutionFeature";
 import { StatusBadge } from "@/components/StatusBadge";
 import { SupplyFlow } from "@/components/SupplyFlow";
 import { enabledProductCategories } from "@/config/categories";
+import { productInquiryType } from "@/lib/inquiry";
 import { getSolutionArea, solutionAreas, solutionHref } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
 
@@ -219,7 +220,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
                 <li key={c.slug}>
                   <article className="card card--link">
                     <h3>
-                      <Link href={`/products?category=${c.slug}`} className="card__link">
+                      <Link href={c.slug === "medicines" ? "/products" : `/contact?type=${productInquiryType(c.slug)}&interest=${encodeURIComponent(c.name)}`} className="card__link">
                         {c.name}
                       </Link>
                     </h3>

@@ -29,7 +29,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^services/?$ /solutions/ [L,R=301]
   RewriteRule ^solutions/healthcare/?$ /solutions/pharmaceutical-distribution/ [L,R=301]
   RewriteRule ^solutions/technology/?$ /technology/ [L,R=301]
-  RewriteRule ^products/sample-suture-material/?$ /products/sample-sterilisation-pouches/ [L,R=301]
+  RewriteRule ^products/sample-.*$ /products/ [L,R=301]
   RewriteRule ^media/?$ /insights/ [L,R=301]
   RewriteRule ^media/([^/]+)/?$ /insights/$1/ [L,R=301]
   RewriteRule ^privacy/?$ /privacy-policy/ [L,R=301]
@@ -55,6 +55,13 @@ ErrorDocument 404 /404.html
   # Add hosts here if you introduce analytics, a CAPTCHA or other third-party services.
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self' https://maps.google.com https://www.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
   Header unset X-Powered-By
+</IfModule>
+
+# --- Trade catalog: keep pages and pack photos out of search engines -----
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/(products|images/catalog)(/|$)#">
+    Header set X-Robots-Tag "noindex"
+  </If>
 </IfModule>
 
 # --- Caching -------------------------------------------------------------
