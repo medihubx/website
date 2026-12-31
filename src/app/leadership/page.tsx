@@ -21,7 +21,7 @@ export default function LeadershipPage() {
       <PageHeader
         eyebrow="Board of directors"
         title="Leadership team"
-        lead={`${siteConfig.legalName} is led by five directors, each responsible for a specific part of the business.`}
+        lead={`${siteConfig.legalName} is led by its board of directors, each responsible for a specific part of the business.`}
         breadcrumbs={[{ label: "About Us", href: "/about" }, { label: "Leadership" }]}
         image={{ src: "/images/about-team-meeting.webp", position: "center 35%" }}
       />

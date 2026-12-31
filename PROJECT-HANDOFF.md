@@ -1,6 +1,6 @@
 # MedihubX website — project handoff (read this first)
 
-**Last updated:** 22 December 2026 (commit `58ff3be`).
+**Last updated:** 31 December 2026.
 
 This file is the complete brief for continuing work on this website in a new session. Start a new session with:
 
@@ -16,7 +16,7 @@ This file is the complete brief for continuing work on this website in a new ses
 | CIN | U86100PN2026PTC260375 (registration no. 260375) |
 | Incorporated | 16 September 2026, Registrar of Companies Pune; private, non-government company |
 | Share capital | ₹1,00,000 authorised and paid-up (stored but hidden: `showShareCapital` in `src/config/site.ts`) |
-| Directors shown | Kautuk Maruti Nilkar, Prashant Madhav Satpute, Nilesh Sambhaji Auti, **Abhijeet Santosh Runwal** (shown instead of the MCA-listed Santosh Suganchand Runwal, at the owner's request) |
+| Directors shown | Prashant Madhav Satpute, **Abhijeet Santosh Runwal** (shown instead of the MCA-listed Santosh Suganchand Runwal, at the owner's request), Abhijeet Kundanrao Jadhav, Kautuk Maruti Nilkar (in this order). **Nilesh Sambhaji Auti is hidden** at the owner's request (31 Dec 2026): entry commented out in `src/content/leadership.ts`, photo kept in `logo/nilesh-auti.webp` |
 | Office | Office no. 509, 5th floor, A-Building, Gera Imperium Gateway, near Nashik Phata metro station, Kasarwadi, Pimpri-Chinchwad, Pune, Maharashtra 411034 |
 | Email | info@medihubx.com |
 | Phones | +91 70406 36354 (main), +91 94200 05362 (second) |
@@ -63,7 +63,7 @@ This file is the complete brief for continuing work on this website in a new ses
 
 ## 4. Pages
 
-Home, About (company details, directors, map), Solutions: Pharmaceutical Distribution, Medical & Surgical Supplies, Hospitals & Pharmacies, Warehouse & Inventory; Technology Platform; Products (searchable demo catalog + detail pages); Supply Partners (partner form); Insights (placeholder articles, hidden from search); Contact (cards, map, form, WhatsApp); Service Areas hub + 8 city pages (Pune & Pimpri-Chinchwad, Ahilyanagar, Nashik, Dhule & Nandurbar, Jalgaon, Kolhapur, Satara, Sangli); Privacy Policy and Terms (drafts, noindex); 404; sitemap.xml, robots.txt, llms.txt.
+Home, About (company details, directors, map), Leadership (`/leadership`, director portfolio), Solutions: Pharmaceutical Distribution, Medical & Surgical Supplies, Hospitals & Pharmacies, Warehouse & Inventory; Technology Platform; Products (searchable demo catalog + detail pages); Supply Partners (partner form); Insights (placeholder articles, hidden from search); Contact (cards, map, form, WhatsApp); Service Areas hub + 8 city pages (Pune & Pimpri-Chinchwad, Ahilyanagar, Nashik, Dhule & Nandurbar, Jalgaon, Kolhapur, Satara, Sangli); Privacy Policy and Terms (drafts, noindex); 404; sitemap.xml, robots.txt, llms.txt.
 
 ---
 
@@ -103,8 +103,12 @@ Nothing has been uploaded by Claude; the owner uploads the zip.
 | `bf14ca4` | Unique photo per page; SEO, GEO (AI search) and AEO (FAQs) work |
 | `09fe530` | Maharashtra service-area pages and regional SEO |
 | `58ff3be` | WhatsApp button, "Get a Quote" pop-up, mobile action bar, service-area photos |
+| `bba19fc` | Optional enquiry message, simpler quick quote form |
+| `bf42af2` | Google Tag Manager, Google Business Profile map |
+| `5371d7e` | Instagram link, fifth director, `/leadership` page |
+| (31 Dec 2026) | Nilesh Auti's profile and photo hidden |
 
-There is no git remote yet.
+Git remote: `origin` = https://github.com/medihubx/website.git (branch `main`).
 
 ---
 

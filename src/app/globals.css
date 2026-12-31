@@ -2810,7 +2810,7 @@ a.chip {
 @media (min-width: 1000px) {
   .leaders__tabs {
     grid-auto-flow: row;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     overflow: visible;
   }
 }

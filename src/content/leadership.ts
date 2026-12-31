@@ -56,20 +56,22 @@ export const directors: Director[] = [
     ],
     messageApproved: false,
   },
-  {
-    id: "nilesh-auti",
-    name: "Nilesh Sambhaji Auti",
-    role: "Director",
-    designation: "Director – Sales & Marketing",
-    expertise: "Business Development, Sales & Market Strategy",
-    photo: { src: "/team/nilesh-auti.webp", alt: "Portrait of Nilesh Sambhaji Auti", width: 800, height: 1000 },
-    messageTitle: "Partnerships built on trust",
-    message: [
-      "Pharmaceutical supply runs on trust between suppliers and the pharmacies, hospitals and institutions that depend on them. Our sales and business development work starts with understanding what each customer needs.",
-      "We aim to offer clear, reliable terms in every partnership, and to grow only as fast as we can keep our commitments.",
-    ],
-    messageApproved: false,
-  },
+  // HIDDEN at the company's request (31 Dec 2026). To show again: uncomment this entry, move
+  // logo/nilesh-auti.webp back to public/team/, and set .leaders__tabs to 5 columns in globals.css.
+  // {
+  //   id: "nilesh-auti",
+  //   name: "Nilesh Sambhaji Auti",
+  //   role: "Director",
+  //   designation: "Director – Sales & Marketing",
+  //   expertise: "Business Development, Sales & Market Strategy",
+  //   photo: { src: "/team/nilesh-auti.webp", alt: "Portrait of Nilesh Sambhaji Auti", width: 800, height: 1000 },
+  //   messageTitle: "Partnerships built on trust",
+  //   message: [
+  //     "Pharmaceutical supply runs on trust between suppliers and the pharmacies, hospitals and institutions that depend on them. Our sales and business development work starts with understanding what each customer needs.",
+  //     "We aim to offer clear, reliable terms in every partnership, and to grow only as fast as we can keep our commitments.",
+  //   ],
+  //   messageApproved: false,
+  // },
   {
     id: "abhijeet-runwal",
     name: "Abhijeet Santosh Runwal",
